@@ -38,7 +38,7 @@ The owner can deploy custom rules (a [Move contract](https://github.com/evefront
 - **Gated access** — only characters that meet certain conditions can deposit or withdraw.
 - **Extension-to-owned** — the extension can deposit items into a specific player’s owned inventory (e.g. async delivery, guild hangars, rewards); the recipient does not need to be the transaction sender.
 
-The extension uses the same pattern as the [Gate](../gate/README.md): the owner authorizes a contract type on the storage unit, and that contract’s logic runs when players interact. For API details and build steps, see the [Storage Unit Build Guide](./build.md).
+The extension uses a typed-witness pattern: the owner authorizes a contract type on the storage unit, and that contract’s logic runs when players interact. For API details and build steps, see the [Storage Unit Build Guide](./build.md).
 
 ## Next Steps
 

@@ -14,6 +14,7 @@
 
 * [Introduction to Smart Contracts](smart-contracts/introduction-to-smart-contracts.md)
 * [EVE Frontier World Explainer](smart-contracts/eve-frontier-world-explainer.md)
+* [Modular Architecture](smart-contracts/modular-architecture.md)
 * [Object Model](smart-contracts/object-model.md)
 * [Ownership Model](smart-contracts/ownership-model.md)
 * [Move Patterns in Frontier](smart-contracts/move-patterns-in-frontier.md)
@@ -24,10 +25,6 @@
 * [Network Node](smart-assemblies/network-node.md)
 * [Storage Unit](smart-assemblies/storage-unit/README.md)
   * [Build](smart-assemblies/storage-unit/build.md)
-* [Turret](smart-assemblies/turret/README.md)
-  * [Build](smart-assemblies/turret/build.md)
-* [Gate](smart-assemblies/gate/README.md)
-  * [Build](smart-assemblies/gate/build.md)
 
 ## dApps
 

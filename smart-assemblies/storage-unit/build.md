@@ -5,7 +5,7 @@ Step-by-step instructions for building a custom Storage Unit extension. For conc
 ## Prerequisites
 
 - Follow [environment-setup](../../quickstart/environment-setup.md)
-- For typed-witness and publish flow, see the [Gate build guide](../gate/build.md) and [builder-scaffold](https://github.com/evefrontier/builder-scaffold) — use them as the source of truth for setup and build steps.
+- For the publish flow, see [builder-scaffold](https://github.com/evefrontier/builder-scaffold) — use it as the source of truth for setup and build steps.
 
 ## High-level steps
 
