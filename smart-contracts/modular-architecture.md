@@ -3,6 +3,8 @@
 {% hint style="warning" %}
 This page describes the **v1 world contracts**, which currently live on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev). Links point to `dev` until v1 is merged to `main`. Names and signatures may still change.
 
+This is early documentation for contracts still in development and may contain errors. Where it disagrees with the code on `dev`, the code is correct.
+
 v1 runs on **Sui testnet**. Builders will get access through **Liminality**, the public test server (the `ptu` tier), running the latest contracts. Packages are published under [MVR](https://www.moveregistry.com/) names of the form `@evefrontier/world-<package>-<tier>`, for example `@evefrontier/world-core-ptu`.
 {% endhint %}
 
