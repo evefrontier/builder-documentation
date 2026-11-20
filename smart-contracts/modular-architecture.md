@@ -5,10 +5,10 @@ This page describes the **v1 world contracts**, which currently live on the [`de
 
 This is early documentation for contracts still in development and may contain errors. Where it disagrees with the code on `dev`, the code is correct.
 
-v1 runs on **Sui testnet**. Builders will get access through **Liminality**, the public test server (the `ptu` tier), running the latest contracts. Packages are published under [MVR](https://www.moveregistry.com/) names of the form `@evefrontier/world-<package>-<tier>`, for example `@evefrontier/world-core-ptu`.
+v1 runs on **Sui testnet**. Builders will get access through **Liminality**, the public test server, running the latest contracts. Liminality runs in the `ptu` **tier**: a complete deployment of the game's services and contracts, separate from other tiers such as `live`. Each tier publishes its own copy of the packages under [MVR](https://www.moveregistry.com/) names of the form `@evefrontier/world-<package>-<tier>`, for example `@evefrontier/world-core-ptu` (the `live` tier has no suffix). Use the MVR name rather than a package ID: the name resolves to the right package for that tier. The `ptu` names will appear once v1 is published there.
 {% endhint %}
 
-The v1 world contracts replace fixed assembly types (a `Gate` object, a `StorageUnit` object, each with its own hard-coded API) with **one small base object that gains behavior by having components installed on it**. What an assembly can do, and the rules for doing it, are configured on-chain rather than written into the assembly's type.
+In the previous design, each assembly type, such as a gate or a storage unit, had its own object type and API. In v1, there is **one small base object**. It gets its behavior from the **components** installed on it. What an assembly can do, and the rules for doing it, are configured on-chain rather than written into the assembly's type.
 
 The architecture in short:
 
@@ -79,7 +79,7 @@ Assembly entity  = Entity + Layout + Inventory + PowerGrid + …   ("Creation" i
 
 [`action.move`](https://github.com/evefrontier/world-contracts/blob/dev/contracts/core/sources/action.move)
 
-An `Action` is a **named, ordered list of requirements** that an entity exposes, such as `deposit_fuel` or `exchange tickets for fuel`. An action runs no logic itself. It only describes what must be satisfied.
+An `Action` is a **named, ordered list of requirements** that an entity exposes, such as `deposit_fuel` or `mytribe_ticket_for_fuel`. An action runs no logic itself. It only describes what must be satisfied.
 
 ### Request
 
@@ -95,9 +95,9 @@ A `Requirement` is one typed rule on an action. It carries:
 
 - **`type_name`**: which handler may satisfy it, for example `inventory::Deposit`.
 - **`component_id`** (optional): which installed component it targets. Rules that don't target a component, such as an admin or sponsor approval, leave this empty.
-- **`data`**: the rule's configuration, BCS-encoded, for example the item type and minimum and maximum quantity.
+- **`data`**: the rule's settings, for example the item type and minimum and maximum quantity, stored as bytes in Sui's [BCS](https://docs.sui.io/concepts/sui-move-concepts/bcs) encoding.
 
-Requirements are built with `requirement::from_config<T>(component_id, config)`. The type `T` of the config is recorded as the requirement's identity.
+Requirements are built with `requirement::from_config<T: drop>(component_id: Option<u64>, config: T)`. The type `T` of the config becomes the requirement's type. It is recorded with the package's original ID, so requirements keep working after the package is upgraded.
 
 ---
 
@@ -116,15 +116,15 @@ flowchart TD
     More --> Complete["entity.complete_request(request)<br/>aborts if anything is left"]
 ```
 
-1. The transaction calls `entity.interact(name)`. The entity looks up the action and returns a `Request` holding a copy of its requirements. The entity is **locked** while the request is in flight.
-2. The transaction calls the handler for each requirement, **in the order the action declares them**. Each handler pops the next requirement, checks it is the type it owns, enforces the rule's data, and then changes state.
+1. The transaction calls `entity.interact(name)`. The entity looks up the action and returns a `Request` holding a copy of its requirements. The entity is **locked** until the request completes, so a transaction can have only one open request per entity at a time.
+2. The transaction calls the handler for each requirement, **in the order the action declares them**. Each handler takes the next requirement, checks it is the type it owns, enforces the rule's data, and then changes state.
 3. The transaction calls `entity.complete_request(request)`, which aborts unless no requirements remain, and unlocks the entity.
 
 All of this happens in one [programmable transaction block (PTB)](https://docs.sui.io/concepts/transactions/prog-txn-blocks).
 
 ### Who can satisfy a requirement
 
-A handler pops its requirement with `request::take_next<T>`, which needs a `std::internal::Permit<T>`. Only the module that defines `T` can create that permit, so **only the module that defines a requirement type can satisfy it**. For example, an `inventory::Deposit` requirement can only be satisfied by calling `inventory::deposit`, which enforces the deposit rules. Your own package can't mark that requirement as done and skip those rules.
+A handler takes its requirement with `request::take_next<T>`, which needs a `std::internal::Permit<T>`. Only the module that defines `T` can create that permit, so **only the module that defines a requirement type can satisfy it**. For example, an `inventory::Deposit` requirement can only be satisfied by calling `inventory::deposit`, which enforces the deposit rules. Your own package can't mark that requirement as done and skip those rules.
 
 The handler doesn't choose which component it touches. `entity::component_mut` reads the component ID from the **requirement**, not from the handler's arguments, so a requirement scoped to storage `02` can never be used to change storage `01`.
 
@@ -135,7 +135,7 @@ The same rule lets builders add their own conditions. `requirement::from_config<
 - **Access rules**: only characters on your allowlist may use the action. Your package keeps the list in its own object, and the handler checks the caller against it.
 - **Fees**: the action only completes if the player pays, for example by passing a `Coin` to your handler.
 
-Your handler can only satisfy its own requirement type. It can't read or change another package's components (that needs the component type's `Permit`), so a builder rule can **allow or block** an action but can't move items or change power itself. The built-in requirements in the same action do that.
+Your handler can only satisfy its own requirement type. It can read other packages' components through their public view functions (for example `inventory::balance_of`), but it can't change them (that needs the component type's `Permit`). So a builder rule can **allow or block** an action but can't move items or change power itself. The built-in requirements in the same action do that.
 
 {% hint style="info" %}
 Builder-defined requirement types are supported in Cycle 8. An official example is planned; this page will link to it when it's available.
@@ -143,9 +143,11 @@ Builder-defined requirement types are supported in Cycle 8. An official example 
 
 ### Follow-up requirements
 
-A handler can add new requirements to the request while it runs. `take_next` returns a `Frame` alongside the requirement. The handler pushes follow-ups into the frame with `request::require`, then puts them back on the request with `request::enqueue`. Follow-ups are satisfied next, before the action's remaining requirements.
+A handler can add new requirements to the request while it runs. `take_next` returns a `Frame` alongside the requirement. The handler pushes follow-ups into the frame with `request::require`, then puts them back on the request with `request::enqueue`. Follow-ups are satisfied next, before the action's remaining requirements. If one handler queues several follow-ups, they are satisfied in **reverse** order: the last one queued comes first.
 
 For example, `inventory::deposit` and `inventory::withdraw` each queue an "online" requirement for the inventory module, which the transaction satisfies by calling `grid_load::assert_online`. That way a storage module that has no power cannot be used, without the inventory package needing to know how power works.
+
+Power checks, including `assert_online`, abort with `ENoShell` until the game has seated a **Shell** in the assembly's `Layout`. So an assembly without a Shell can't switch anything on or use its inventory.
 
 ---
 
@@ -158,7 +160,7 @@ An entity keeps two separate sets of actions:
 | **Owner actions** | `entity::enable_action` | `entity::disable_action` | The entity's owner (holder of its current `AccessCap`) |
 | **Admin actions** | `entity::enable_admin_action` | `entity::disable_admin_action` | A game admin |
 
-The two sets are stored separately, but `interact` takes only a name and looks in the admin actions first. So an admin action **shadows** an owner action with the same name: the owner action is stored but can never be reached.
+The two sets are stored separately, but `interact` takes only a name and looks in the admin actions first. So an admin action **hides** (shadows) an owner action with the same name: the owner action is stored but can never be reached.
 
 {% hint style="warning" %}
 **Don't reuse the game's action names.** The game enables admin actions on assemblies, including `layout`, `deposit_fuel`, `set_power_grid`, `set_generator`, `set_desired_state`, `set_priority`, `bridge_in_<id>`, and `bridge_out_<id>`. To stay safe:
@@ -214,18 +216,18 @@ let action = action::new(vector[
     ),
 ]);
 
-let mut request = entity.enable_action(b"exchange tickets for fuel".to_string(), action, ctx);
+let mut request = entity.enable_action(b"mytribe_ticket_for_fuel".to_string(), action, ctx);
 entity.verify_owner(&mut request, &access_cap);
 entity.complete_request(request);
 ```
 
-**Use.** A player runs the action in one PTB:
+**Use.** A player runs the action in one PTB. The code shows only the calls on the structure; the note after the diagram lists what a complete transaction also needs.
 
 ```move
-let mut request = entity.interact(b"exchange tickets for fuel".to_string(), ctx);
+let mut request = entity.interact(b"mytribe_ticket_for_fuel".to_string(), ctx);
 
 // Requirement 1: Deposit. Queues an "online" follow-up for the storage module.
-inventory::deposit(&mut entity, &mut request, ticket, ctx);
+inventory::deposit(&mut entity, &mut request, ticket);
 grid_load::assert_online(&mut entity, &mut request, &clock);
 
 // Requirement 2: Withdrawal. Also queues an "online" follow-up.
@@ -242,7 +244,7 @@ sequenceDiagram
     participant Inventory as Inventory component
     participant Grid as Power grid
 
-    PTB->>Entity: interact("exchange tickets for fuel")
+    PTB->>Entity: interact("mytribe_ticket_for_fuel")
     Entity-->>PTB: Request [Deposit(ticket ×1), Withdrawal(fuel ×1)]
     PTB->>Inventory: deposit(ticket)
     Inventory-->>PTB: Deposit satisfied, Online queued
@@ -257,7 +259,12 @@ sequenceDiagram
 If the player deposits the wrong item or quantity, calls the handlers out of order, or skips one, the transaction aborts and nothing changes.
 
 {% hint style="info" %}
-Inventory `deposit` and `withdraw` also check that the player is **docked** at the structure, using a server-signed docking proof verified earlier in the same transaction (`docking::verify`). See [ADR-0004: Interaction proofs](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0004-interaction-proofs.md).
+**What the example leaves out.** An on-chain `Item` can't be created or thrown away freely: only `withdraw` creates one, and only `deposit` accepts one. In a real transaction:
+
+- the `ticket` must first be withdrawn from the player's own ship's inventory, and
+- the withdrawn `fuel` must be deposited somewhere, such as the player's ship, or the transaction aborts.
+
+**Docking.** `deposit` only accepts an item that came from the same entity or from an entity **docked** with it, such as the player's ship docked at the structure (`entity::assert_docked`). Docking is recorded on both entities by the game (`entity::dock`, admin-only). `withdraw` has no docking check, because the item it returns can only leave the transaction through a `deposit`.
 {% endhint %}
 
 {% hint style="info" %}
@@ -272,7 +279,7 @@ Because an action is data, a client can read its requirements and build the matc
 
 1. Read the action with `entity::owner_action(name)` or `entity::admin_action(name)`, then its requirements with `action::requirements`. They come back in **reverse** declaration order: the last one is handed out first. `owner_action_names` and `admin_action_names` list what an entity exposes.
 2. Map each requirement type to its handler call (for example `inventory::Deposit` → `inventory::deposit`).
-3. Build a PTB: `interact`, then the handler calls in order (including any follow-ups the handlers queue), then `complete_request`.
+3. Build a PTB: `interact`, then the handler calls in order (including any follow-ups the handlers queue, which come in reverse order of queuing), then `complete_request`.
 
 Two TypeScript packages help:
 
@@ -303,7 +310,7 @@ The flexibility comes with costs that builders should know about:
 
 - **Clients must understand requirement order.** A PTB has to call handlers in exactly the order the action declares, including follow-ups queued by handlers.
 - **Requirement data is BCS bytes.** Configuration is stored encoded, so tools need the config type to decode it.
-- **Component IDs are part of action configuration.** An action targets specific component slots, so slot IDs and who controls them matter.
+- **Component IDs are part of action configuration.** An action targets specific components by ID, so those IDs, and who controls the components, matter.
 
 ---
 
