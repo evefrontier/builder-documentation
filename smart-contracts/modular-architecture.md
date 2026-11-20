@@ -2,11 +2,13 @@
 
 {% hint style="warning" %}
 This page describes the **v1 world contracts**, which currently live on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev). Links point to `dev` until v1 is merged to `main`. Names and signatures may still change.
+
+v1 runs on **Sui testnet**. Builders will get access through **Liminality**, the public test server (the `ptu` tier), running the latest contracts. Packages are published under [MVR](https://www.moveregistry.com/) names of the form `@evefrontier/world-<package>-<tier>`, for example `@evefrontier/world-core-ptu`.
 {% endhint %}
 
 The v1 world contracts replace fixed assembly types (a `Gate` object, a `StorageUnit` object, each with its own hard-coded API) with **one small base object that gains behavior by having components installed on it**. What an assembly can do, and the rules for doing it, are configured on-chain rather than written into the assembly's type.
 
-The architecture in one sentence:
+The architecture in short:
 
 > A small base **Entity** installs typed **Components** and exposes named **Actions**. Interacting with an action creates a **Request** carrying an ordered list of **Requirements**, which component handlers must satisfy one at a time before the request can complete.
 
@@ -26,7 +28,7 @@ In the previous design, each assembly type owned its own object layout and API (
 2. **New behavior.** New game rules usually meant changing the core assembly code.
 3. **Composition.** Rules were tied to specific assembly functions, so they could not be reused or combined across actions.
 
-The v1 model keeps the base object small, adds behavior by installing components, and makes rules data that can be attached to actions.
+The v1 model keeps the base object small, adds behavior by installing components, and stores each action's rules as a list of requirements on the entity, so an owner can change them without publishing new code.
 
 | Previous model | v1 model |
 | --- | --- |
@@ -43,7 +45,7 @@ The v1 model keeps the base object small, adds behavior by installing components
 
 [`entity.move`](https://github.com/evefrontier/world-contracts/blob/dev/contracts/core/sources/entity.move)
 
-`Entity` is the base shared object. There is **one** `Entity` type: a character, a ship, or a storage unit differ only in which components are installed.
+`Entity` is the base shared object. Characters, ships, and storage units are all the same `Entity` type. What makes each one different is the components installed on it.
 
 {% hint style="info" %}
 **Terminology.** In-game things players build are **assemblies**. Assemblies with propulsion are **ships** (or vessels); those without are **structures**. The contracts call an assembly a **Creation**: an `Entity` with a `Layout` component from the [`creation` package](https://github.com/evefrontier/world-contracts/tree/dev/contracts/creation/sources), which groups its modules into sections.
@@ -54,7 +56,7 @@ The entity stays small. Components and actions are stored as [dynamic fields](ht
 An entity plays one of two roles:
 
 - **Assembly**: a ship or structure in space, such as a ship, a storage unit, or a power station (a *Creation* in the code).
-- **Principal**: an account-like actor that owns access capabilities, such as a Character or a Tribe.
+- **Principal**: an account-like actor that holds access capabilities (`AccessCap`s), such as a Character. An assembly's `AccessCap` is kept on its owner's character.
 
 ### Component
 
@@ -62,7 +64,7 @@ An entity plays one of two roles:
 
 `Component<T>` wraps typed state `T` installed on an entity, for example `Component<Inventory>` or `Component<Identity>`. Each component is stored under a `u64` **component ID**, so one entity can host several components of the same type (storage `01` and storage `02`). Well-known single components such as identity derive their ID from a name with `component::id_from_name`.
 
-A **game module** is a player-facing component, such as Inventory or a power grid. Not every component is a game module: Identity is a component, but it is not a fitting.
+Some components are **game modules**: parts that players see and use on an assembly, such as an inventory (`Inventory`) or a thruster (stored as a `GenericModule`). `Identity` is a component but not a game module. A game module is unrelated to a Move `module`.
 
 Components hold data only. Behavior comes from actions, requests, requirements, and the handler functions in the component's package.
 
@@ -99,7 +101,7 @@ Requirements are built with `requirement::from_config<T>(component_id, config)`.
 
 ## How an action runs
 
-The invariant is:
+One rule applies to every action:
 
 > **An action completes only when every requirement has been satisfied.**
 
@@ -120,9 +122,22 @@ All of this happens in one [programmable transaction block (PTB)](https://docs.s
 
 ### Who can satisfy a requirement
 
-A handler pops its requirement with `request::take_next<T>`, which needs a `std::internal::Permit<T>`. Only the module that defines `T` can create that permit, so **only the package that defines a requirement type can satisfy it**. Nobody else can tick the box for `inventory::Deposit`.
+A handler pops its requirement with `request::take_next<T>`, which needs a `std::internal::Permit<T>`. Only the module that defines `T` can create that permit, so **only the module that defines a requirement type can satisfy it**. For example, an `inventory::Deposit` requirement can only be satisfied by calling `inventory::deposit`, which enforces the deposit rules. Your own package can't mark that requirement as done and skip those rules.
 
 The handler doesn't choose which component it touches. `entity::component_mut` reads the component ID from the **requirement**, not from the handler's arguments, so a requirement scoped to storage `02` can never be used to change storage `01`.
+
+### Your own requirement types
+
+The same rule lets builders add their own conditions. `requirement::from_config<T>` is public, and owner actions accept any requirement, so your package can define a requirement type, a handler that satisfies it, and add it to an action on an assembly you own. For example:
+
+- **Access rules**: only characters on your allowlist may use the action. Your package keeps the list in its own object, and the handler checks the caller against it.
+- **Fees**: the action only completes if the player pays, for example by passing a `Coin` to your handler.
+
+Your handler can only satisfy its own requirement type. It can't read or change another package's components (that needs the component type's `Permit`), so a builder rule can **allow or block** an action but can't move items or change power itself. The built-in requirements in the same action do that.
+
+{% hint style="info" %}
+Builder-defined requirement types are supported in Cycle 8. An official example is planned; this page will link to it when it's available.
+{% endhint %}
 
 ### Follow-up requirements
 
@@ -141,7 +156,16 @@ An entity keeps two separate sets of actions:
 | **Owner actions** | `entity::enable_action` | `entity::disable_action` | The entity's owner (holder of its current `AccessCap`) |
 | **Admin actions** | `entity::enable_admin_action` | `entity::disable_admin_action` | A game admin |
 
-`interact` looks in the admin actions first, so an admin action **shadows** an owner action with the same name. Give your actions names that no admin action uses, or they can't be reached.
+The two sets are stored separately, but `interact` takes only a name and looks in the admin actions first. So an admin action **shadows** an owner action with the same name: the owner action is stored but can never be reached.
+
+{% hint style="warning" %}
+**Don't reuse the game's action names.** The game enables admin actions on assemblies, including `layout`, `deposit_fuel`, `set_power_grid`, `set_generator`, `set_desired_state`, `set_priority`, `bridge_in_<id>`, and `bridge_out_<id>`. To stay safe:
+
+- **Prefix your action names**, for example `mytribe_exchange`.
+- **Check first** with `entity::has_admin_action(name)` before enabling an action.
+
+The game can add admin actions later (for example `bridge_in_<id>` when a storage module is installed), so a prefix is safer than checking once.
+{% endhint %}
 
 Every lifecycle operation is itself gated by a request. For example, `enable_action` returns a request carrying an owner requirement, which you satisfy with `entity.verify_owner(&mut request, &cap)`:
 
@@ -162,7 +186,7 @@ The other lifecycle operations are admin-gated:
 | Enable or disable an **admin** action | Admin |
 | Delete an entity | Admin (all components must be uninstalled first) |
 
-In practice, the game creates entities and installs components, and **owners configure what their assemblies do by enabling actions** built from the requirements those components provide. Ownership and `AccessCap` are covered in [Ownership Model](ownership-model.md).
+In practice, the game creates entities and installs components, and **owners configure what their assemblies do by enabling actions** built from the requirements those components provide, plus any [requirement types of their own](#your-own-requirement-types). In Cycle 8, builders add requirements; they don't install components. Ownership and `AccessCap` are covered in [Ownership Model](ownership-model.md).
 
 ---
 
@@ -234,17 +258,28 @@ If the player deposits the wrong item or quantity, calls the handlers out of ord
 Inventory `deposit` and `withdraw` also check that the player is **docked** at the structure, using a server-signed docking proof verified earlier in the same transaction (`docking::verify`). See [ADR-0004: Interaction proofs](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0004-interaction-proofs.md).
 {% endhint %}
 
+{% hint style="info" %}
+**Deposit is not bridging.** `deposit` and `withdraw` move on-chain items in and out of an assembly's inventory. Moving items between the game and the chain is **bridging** (`game_item_to_chain_inventory`, `chain_item_to_game_inventory`). The game does that through its own `bridge_in_<id>` and `bridge_out_<id>` actions when a player moves items in the client.
+{% endhint %}
+
 ---
 
 ## Calling actions from a client
 
 Because an action is data, a client can read its requirements and build the matching PTB:
 
-1. Read the action's requirements from the entity's dynamic fields (owner and admin actions are stored separately).
+1. Read the action with `entity::owner_action(name)` or `entity::admin_action(name)`, then its requirements with `action::requirements`. They come back in **reverse** declaration order: the last one is handed out first. `owner_action_names` and `admin_action_names` list what an entity exposes.
 2. Map each requirement type to its handler call (for example `inventory::Deposit` → `inventory::deposit`).
 3. Build a PTB: `interact`, then the handler calls in order (including any follow-ups the handlers queue), then `complete_request`.
 
-The [`@evefrontier/world-sdk`](https://github.com/evefrontier/world-contracts/tree/dev/sdk/world-sdk) TypeScript package provides helpers for these calls, such as `interact`, `enableAction`, `verifyOwner`, and `completeRequest`.
+Two TypeScript packages help:
+
+- [`@evefrontier/world-sdk`](https://github.com/evefrontier/world-contracts/tree/dev/sdk/world-sdk) builds the contract calls, such as `interact`, `enableAction`, `verifyOwner`, and `completeRequest`.
+- [`@evefrontier/dapp-kit`](../tools/dapp-kit.md) handles the wallet connection (EVE Vault), sponsored transactions, and reading data in React dApps.
+
+{% hint style="info" %}
+**Who pays gas:** in Cycle 8, a player using a builder's action pays the gas themselves. Fenris sponsors only game actions, such as bridging items, depositing fuel, and switching modules on or off from the game client.
+{% endhint %}
 
 ---
 
