@@ -165,7 +165,7 @@ inventory::withdraw_requirement(
 | Event | Amounts | Notes |
 | --- | --- | --- |
 | `FuelAdded` | `amount`, `resulting_*` at 1e9 | |
-| `FuelWithdrawn` | `quantity`, `remaining` at 1e9 | Fuel taken for a warp |
+| `FuelWithdrawn` | `quantity`, `remaining` at 1e9 | Fuel taken for a warp. `fuel_bay_id` is set when the fuel came from one bay. `remaining` is always what the whole pool of that fuel type holds after, not one bay |
 | `FuelSiphoned` | `quantity` and stats at 1e9 | Also carries `tenant` |
 | `FuelLoadDestroyed` | `quantity` and stats at 1e9 | |
 | `ItemMinted`, `ItemBurned`, `ItemDeposited`, `ItemWithdrawn` | `quantity` in base units | `key: VariantKey` replaces the type ID |
