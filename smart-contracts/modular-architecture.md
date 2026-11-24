@@ -259,17 +259,31 @@ sequenceDiagram
 If the player deposits the wrong item or quantity, calls the handlers out of order, or skips one, the transaction aborts and nothing changes.
 
 {% hint style="info" %}
-**What the example leaves out.** An on-chain `Item` can't be created or thrown away freely: only `withdraw` creates one, and only `deposit` accepts one. In a real transaction:
+**What the example leaves out.** An on-chain `Item` can't be created or thrown away freely: only `withdraw` creates one, and only `deposit` accepts one. So in the same transaction the ticket must come out of the player's ship, and the fuel must go back into it. See [The complete transaction](#the-complete-transaction).
 
-- the `ticket` must first be withdrawn from the player's own ship's inventory, and
-- the withdrawn `fuel` must be deposited somewhere, such as the player's ship, or the transaction aborts.
-
-**Docking.** `deposit` only accepts an item that came from the same entity or from an entity **docked** with it, such as the player's ship docked at the structure (`entity::assert_docked`). Docking is recorded on both entities by the game (`entity::dock`, admin-only). `withdraw` has no docking check, because the item it returns can only leave the transaction through a `deposit`.
+**Docking.** `deposit` only accepts an item that came from the same entity or from an entity **docked** with it, such as the player's ship docked at the structure (`entity::assert_docked`). When a player docks their ship in the game, the game records the docking on both entities on-chain (`entity::dock`, which only the game can call). `withdraw` has no docking check, because the item it returns can only leave the transaction through a `deposit`.
 {% endhint %}
 
 {% hint style="info" %}
 **Deposit is not bridging.** `deposit` and `withdraw` move on-chain items in and out of an assembly's inventory. Moving items between the game and the chain is **bridging** (`game_item_to_chain_inventory`, `chain_item_to_game_inventory`). The game does that through its own `bridge_in_<id>` and `bridge_out_<id>` actions when a player moves items in the client.
 {% endhint %}
+
+### The complete transaction
+
+The player's ship has its own inventory, and the player owns the ship. To move items in and out of it, the player enables two owner actions on their ship, once:
+
+- **withdraw**: the owner requirement, then a withdraw requirement with no item limits.
+- **deposit**: the owner requirement, then a deposit requirement with no item limits.
+
+Then one PTB runs three requests in turn:
+
+1. **On the ship:** `interact` with the ship's withdraw action, `verify_owner` with the ship's `AccessCap`, `withdraw` the ticket, then `complete_request`.
+2. **On the structure:** `interact("mytribe_ticket_for_fuel")`, `deposit` the ticket, `withdraw` the fuel, then `complete_request`. This action has no owner requirement, so any player can use it.
+3. **On the ship:** `interact` with the ship's deposit action, `verify_owner`, `deposit` the fuel, then `complete_request`.
+
+Each `deposit` and `withdraw` is followed by its `grid_load::assert_online` check. Each request locks a different entity, so the three can share one transaction. The ship must be docked at the structure; one docking covers items moving in both directions.
+
+The world SDK's [inventory swap test](https://github.com/evefrontier/world-contracts/blob/dev/sdk/world-sdk/src/__integration__/inventory-swap.test.ts) runs this flow end to end, including the cases that abort when the ship isn't docked. In that test the ships are storage units, because there is no ship module yet.
 
 ---
 
@@ -287,7 +301,7 @@ Two TypeScript packages help:
 - [`@evefrontier/dapp-kit`](../tools/dapp-kit.md) handles the wallet connection (EVE Vault), sponsored transactions, and reading data in React dApps.
 
 {% hint style="info" %}
-**Who pays gas:** in Cycle 8, a player using a builder's action pays the gas themselves. Fenris sponsors only game actions, such as bridging items, depositing fuel, and switching modules on or off from the game client.
+**Who pays gas:** in Cycle 8, a player using a builder's action pays the gas themselves. Fenris sponsors only game actions, such as bridging items, depositing fuel, and switching modules on or off.
 {% endhint %}
 
 ---
@@ -316,6 +330,7 @@ The flexibility comes with costs that builders should know about:
 
 ## See also
 
+- [Modularity Use Cases](modularity-use-cases.md): what builders can make with this in Cycle 8
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)
 - [`CONTEXT.md`: domain vocabulary](https://github.com/evefrontier/world-contracts/blob/dev/CONTEXT.md)
 - [Move Patterns in Frontier](move-patterns-in-frontier.md)
