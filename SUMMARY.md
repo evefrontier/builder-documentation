@@ -16,6 +16,7 @@
 * [EVE Frontier World Explainer](smart-contracts/eve-frontier-world-explainer.md)
 * [Modular Architecture](smart-contracts/modular-architecture.md)
 * [Modularity Use Cases](smart-contracts/modularity-use-cases.md)
+* [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md)
 * [Object Model](smart-contracts/object-model.md)
 * [Ownership Model](smart-contracts/ownership-model.md)
 * [Move Patterns in Frontier](smart-contracts/move-patterns-in-frontier.md)

@@ -198,21 +198,23 @@ In practice, the game creates entities and installs components, and **owners con
 
 This example from ADR-0002 shows how an owner can turn a storage unit into a vending machine without any new contract code.
 
-**Setup.** The structure has an `Inventory` component installed under component ID `STORAGE_01`. The owner enables an action with two requirements: deposit exactly one ticket, then withdraw exactly one fuel.
+**Setup.** The structure has an `Inventory` component installed under component ID `STORAGE_01`. The owner enables an action with two requirements: deposit exactly one ticket, then withdraw exactly 10 kg of fuel. Fuel is counted by mass, in base units of 1e-9 kg (see [Items, Fuel and Units](items-fuel-and-units.md)). The withdraw requirement names no variant, so the player chooses which variant of fuel they take; name one with `variant_id` to give out one exact grade.
 
 ```move
 let action = action::new(vector[
     inventory::deposit_requirement(
         STORAGE_01,
         option::some(TICKET_TYPE_ID), // item type
+        option::none(),               // variant: any variant of the type
         option::some(1),              // min quantity
         option::some(1),              // max quantity
     ),
     inventory::withdraw_requirement(
         STORAGE_01,
         option::some(FUEL_TYPE_ID),
-        option::some(1),
-        option::some(1),
+        option::none(),
+        option::some(10_000_000_000), // 10 kg
+        option::some(10_000_000_000),
     ),
 ]);
 
@@ -231,7 +233,9 @@ inventory::deposit(&mut entity, &mut request, ticket);
 grid_load::assert_online(&mut entity, &mut request, &clock);
 
 // Requirement 2: Withdrawal. Also queues an "online" follow-up.
-let fuel = inventory::withdraw(&mut entity, &mut request, FUEL_TYPE_ID, 1, ctx);
+// Items are found by variant key: tenant, type ID, variant ID.
+let fuel_key = variant::new_key(TENANT, FUEL_TYPE_ID, FUEL_VARIANT_ID);
+let fuel = inventory::withdraw(&mut entity, &mut request, fuel_key, 10_000_000_000, ctx);
 grid_load::assert_online(&mut entity, &mut request, &clock);
 
 entity.complete_request(request);
@@ -245,11 +249,11 @@ sequenceDiagram
     participant Grid as Power grid
 
     PTB->>Entity: interact("mytribe_ticket_for_fuel")
-    Entity-->>PTB: Request [Deposit(ticket ×1), Withdrawal(fuel ×1)]
+    Entity-->>PTB: Request [Deposit(ticket ×1), Withdrawal(fuel 10 kg)]
     PTB->>Inventory: deposit(ticket)
     Inventory-->>PTB: Deposit satisfied, Online queued
     PTB->>Grid: assert_online
-    PTB->>Inventory: withdraw(fuel, 1)
+    PTB->>Inventory: withdraw(fuel, 10 kg)
     Inventory-->>PTB: fuel item, Online queued
     PTB->>Grid: assert_online
     PTB->>Entity: complete_request

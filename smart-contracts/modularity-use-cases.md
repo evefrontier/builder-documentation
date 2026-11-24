@@ -24,7 +24,7 @@ Builder work falls into three kinds:
 
 **Goal:** players hand over one item and get another back from your storage, with no code of your own.
 
-Build an owner action from the inventory package's requirements. The [ticket-for-fuel example](modular-architecture.md#example-exchange-tickets-for-fuel) shows the full setup: one `inventory::deposit_requirement` for the item you accept, then one `inventory::withdraw_requirement` for the item you give. Each requirement sets the item type and the minimum and maximum quantity, so the action enforces the price for you.
+Build an owner action from the inventory package's requirements. The [ticket-for-fuel example](modular-architecture.md#example-exchange-tickets-for-fuel) shows the full setup: one `inventory::deposit_requirement` for the item you accept, then one `inventory::withdraw_requirement` for the item you give. Each requirement sets the item type, optionally one variant of it, and the minimum and maximum quantity, so the action enforces the price for you. Quantities are in base units: a number of items, or 1e-9 kg for items counted by mass, such as fuel. See [Items, Fuel and Units](items-fuel-and-units.md).
 
 Things to know:
 
@@ -90,8 +90,8 @@ How it works:
 ```move
 let action = action::new(vector[
     tribe_gate::tribe_only_requirement(MY_TRIBE_ID),
-    inventory::deposit_requirement(STORAGE_01, option::some(TICKET_TYPE_ID), option::some(1), option::some(1)),
-    inventory::withdraw_requirement(STORAGE_01, option::some(FUEL_TYPE_ID), option::some(1), option::some(1)),
+    inventory::deposit_requirement(STORAGE_01, option::some(TICKET_TYPE_ID), option::none(), option::some(1), option::some(1)),
+    inventory::withdraw_requirement(STORAGE_01, option::some(FUEL_TYPE_ID), option::none(), option::some(10_000_000_000), option::some(10_000_000_000)),
 ]);
 ```
 
@@ -200,8 +200,8 @@ How it works:
 ```move
 let action = action::new(vector[
     allowlist_gate::on_allowlist_requirement(MY_ALLOWLIST_ID),
-    inventory::deposit_requirement(STORAGE_01, option::some(TICKET_TYPE_ID), option::some(1), option::some(1)),
-    inventory::withdraw_requirement(STORAGE_01, option::some(FUEL_TYPE_ID), option::some(1), option::some(1)),
+    inventory::deposit_requirement(STORAGE_01, option::some(TICKET_TYPE_ID), option::none(), option::some(1), option::some(1)),
+    inventory::withdraw_requirement(STORAGE_01, option::some(FUEL_TYPE_ID), option::none(), option::some(10_000_000_000), option::some(10_000_000_000)),
 ]);
 ```
 
@@ -211,6 +211,7 @@ Enable it as an owner action with a prefixed name, as before. To change who's al
 
 ### Other rules you can write
 
+- **Item properties:** take the item and its `&Variant`, check that `variant.key()` matches the item's key, read a property with `variant::value_u64`, then pass the same item to `inventory::deposit` in the same call. See [Items, Fuel and Units](items-fuel-and-units.md#items-and-variants).
 - **Fee:** take a `Coin` in your handler and transfer it to the owner. The action only completes if the payment goes through.
 - **Opening hours or cooldowns:** pass the Sui `Clock` to your handler and check the time.
 
@@ -260,7 +261,6 @@ Ideas: a stock dashboard for your shop, a low-fuel alert, a sales history, or a 
 - **Installing components** is admin-only. Builders add requirements; the game installs modules.
 - **Recording docking:** players dock their ship in the game, and the game records the docking on-chain. A builder's package can't record or remove a docking.
 - **Builder actions are not sponsored**; the player pays.
-- **Item traits** from Digital Chemistry: on-chain items record a type ID, quantity, and volume, with no separate trait data.
 
 ---
 
