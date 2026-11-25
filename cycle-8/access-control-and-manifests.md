@@ -66,4 +66,3 @@ Later versions may add a separate manifest for each permission (boarding, cargo 
 
 - [Modular Architecture](modular-architecture.md)
 - [Modularity Use Cases](modularity-use-cases.md)
-- [Ownership Model](ownership-model.md)

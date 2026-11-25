@@ -6,6 +6,14 @@
 * [Smart Infrastructure](welcome/smart-infrastructure.md)
 * [Sui & Move Fundamentals](welcome/sui-and-move-fundamentals.md)
 
+## From Cycle 8
+
+* [From Cycle 8](cycle-8/README.md)
+  * [Modular Architecture](cycle-8/modular-architecture.md)
+  * [Modularity Use Cases](cycle-8/modularity-use-cases.md)
+  * [Items, Fuel and Units](cycle-8/items-fuel-and-units.md)
+  * [Access Control and Manifests](cycle-8/access-control-and-manifests.md)
+
 ## Quickstart
 
 * [Environment Setup](quickstart/environment-setup.md)

@@ -53,7 +53,7 @@ The v1 model keeps the base object small, adds behavior by installing components
 **Terminology.** In-game things players build are **assemblies**. Assemblies with propulsion are **ships** (or vessels); those without are **structures**. The contracts call an assembly a **Creation**: an `Entity` with a `Layout` component from the [`creation` package](https://github.com/evefrontier/world-contracts/tree/dev/contracts/creation/sources), which groups its modules into sections.
 {% endhint %}
 
-The entity stays small. Components and actions are stored as [dynamic fields](https://docs.sui.io/concepts/dynamic-fields), so installing new behavior never changes the entity's type. Its object ID is derived deterministically from an in-game ID and tenant through the `ObjectRegistry`, so each in-game object maps to exactly one entity (see [Object Model](object-model.md)).
+The entity stays small. Components and actions are stored as [dynamic fields](https://docs.sui.io/concepts/dynamic-fields), so installing new behavior never changes the entity's type. Its object ID is derived deterministically from an in-game ID and tenant through the `ObjectRegistry`, so each in-game object maps to exactly one entity (see [Object Model](../smart-contracts/object-model.md)).
 
 An entity plays one of two roles:
 
@@ -85,7 +85,7 @@ An `Action` is a **named, ordered list of requirements** that an entity exposes,
 
 [`request.move`](https://github.com/evefrontier/world-contracts/blob/dev/contracts/core/sources/request.move)
 
-A `Request` is the checklist for **one** action invocation within one transaction. It is a [hot potato](move-patterns-in-frontier.md#hot-potato): it has no `copy`, `drop`, or `store` abilities. Once a request is created, the transaction must satisfy every requirement on it and complete it, or the whole transaction aborts.
+A `Request` is the checklist for **one** action invocation within one transaction. It is a [hot potato](../smart-contracts/move-patterns-in-frontier.md#hot-potato): it has no `copy`, `drop`, or `store` abilities. Once a request is created, the transaction must satisfy every requirement on it and complete it, or the whole transaction aborts.
 
 ### Requirement
 
@@ -190,7 +190,7 @@ The other lifecycle operations are admin-gated:
 | Enable or disable an **admin** action | Admin |
 | Delete an entity | Admin (all components must be uninstalled first) |
 
-In practice, the game creates entities and installs components, and **owners configure what their assemblies do by enabling actions** built from the requirements those components provide, plus any [requirement types of their own](#your-own-requirement-types). In Cycle 8, builders add requirements; they don't install components. Ownership and `AccessCap` are covered in [Ownership Model](ownership-model.md).
+In practice, the game creates entities and installs components, and **owners configure what their assemblies do by enabling actions** built from the requirements those components provide, plus any [requirement types of their own](#your-own-requirement-types). In Cycle 8, builders add requirements; they don't install components. Ownership works through the entity's `AccessCap`; see [Owner actions and admin actions](#owner-actions-and-admin-actions).
 
 ---
 
@@ -338,5 +338,4 @@ The flexibility comes with costs that builders should know about:
 - [Access Control and Manifests](access-control-and-manifests.md): planned shared access to assemblies
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)
 - [`CONTEXT.md`: domain vocabulary](https://github.com/evefrontier/world-contracts/blob/dev/CONTEXT.md)
-- [Move Patterns in Frontier](move-patterns-in-frontier.md)
-- [Ownership Model](ownership-model.md)
+- [Move Patterns in Frontier](../smart-contracts/move-patterns-in-frontier.md)
