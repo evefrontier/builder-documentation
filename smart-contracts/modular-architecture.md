@@ -335,6 +335,7 @@ The flexibility comes with costs that builders should know about:
 ## See also
 
 - [Modularity Use Cases](modularity-use-cases.md): what builders can make with this in Cycle 8
+- [Access Control and Manifests](access-control-and-manifests.md): planned shared access to assemblies
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)
 - [`CONTEXT.md`: domain vocabulary](https://github.com/evefrontier/world-contracts/blob/dev/CONTEXT.md)
 - [Move Patterns in Frontier](move-patterns-in-frontier.md)

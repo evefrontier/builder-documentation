@@ -235,7 +235,7 @@ The grid has no built-in order for switching modules off (a "shed order"), so de
 The game enables actions for power on every assembly, including `set_desired_state`, which switches a module on or off. (`set_priority` also exists. Currently the grid stores each module's priority but doesn't use it when sharing out power; your own script can read it to decide what to switch off first.) These handlers queue an **owner** requirement, so only the holder of the assembly's `AccessCap` can complete them. That means:
 
 - **The owner can automate their own assemblies**, for example with a script that reads the grid and switches modules in priority order.
-- **The owner currently can't hand this to other players** through an action of their own, because the owner check still applies.
+- **The owner currently can't hand this to other players** through an action of their own, because the owner check still applies. Sharing an assembly with other players through a manifest is planned; see [Access Control and Manifests](access-control-and-manifests.md).
 - **The owner pays gas** for changes made by their own script. The same change made through Fenris's own tools, such as the game client, is sponsored.
 
 Useful views in the `power` package: `power_grid::module_statuses`, `power_grid::projected_status`, and `power_grid::projected_fuel`.
@@ -261,11 +261,13 @@ Ideas: a stock dashboard for your shop, a low-fuel alert, a sales history, or a 
 - **Installing components** is admin-only. Builders add requirements; the game installs modules.
 - **Recording docking:** players dock their ship in the game, and the game records the docking on-chain. A builder's package can't record or remove a docking.
 - **Builder actions are not sponsored**; the player pays.
+- **Shared access:** only the owner can operate an assembly's built-in actions. Sharing access through a manifest is planned but not built yet; see [Access Control and Manifests](access-control-and-manifests.md).
 
 ---
 
 ## See also
 
 - [Modular Architecture](modular-architecture.md)
+- [Access Control and Manifests](access-control-and-manifests.md) (planned)
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)
 - [ADR-0005: Power network](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0005-onchain-power-network.md)
