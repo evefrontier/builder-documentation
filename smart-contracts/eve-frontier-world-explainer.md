@@ -155,7 +155,7 @@ To support mechanics that require information asymmetry (e.g., hidden bases):
 - [Move Patterns in Frontier](move-patterns-in-frontier.md) — Key patterns used in the world contracts.
 
 **Start Building** :
-- Assembly-specific build guides: [Storage Unit](../smart-assemblies/storage-unit/README.md)
+- Assembly-specific build guides: [Storage Unit](../smart-assemblies/storage-unit/README.md), [Gate](../smart-assemblies/gate/README.md), [Turret](../smart-assemblies/turret/README.md) 
 - [Interfacing with the EVE Frontier World](../tools/interfacing-with-the-eve-frontier-world.md) — How to read and write on-chain state.
 
 **Reference** 

@@ -42,3 +42,5 @@ Check out the available Smart Assemblies for inspiration, or dive into tutorials
 Explore:
 
 * [Smart Storage Unit](../smart-assemblies/storage-unit/README.md) — store, automate, trade
+* [Smart Turret](../smart-assemblies/turret/README.md) — defend, alert, customize
+* [Smart Gate](../smart-assemblies/gate/README.md) — transport, restrict, innovate
