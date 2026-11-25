@@ -138,7 +138,7 @@ The same rule lets builders add their own conditions. `requirement::from_config<
 Your handler can only satisfy its own requirement type. It can read other packages' components through their public view functions (for example `inventory::balance_of`), but it can't change them (that needs the component type's `Permit`). So a builder rule can **allow or block** an action but can't move items or change power itself. The built-in requirements in the same action do that.
 
 {% hint style="info" %}
-Builder-defined requirement types are supported in Cycle 8. An official example is planned; this page will link to it when it's available.
+[Modularity Use Cases](modularity-use-cases.md#2-gated-actions-with-your-own-requirement) has two complete requirement types, a tribe check and an allowlist, with setup steps and the transaction a player sends.
 {% endhint %}
 
 ### Follow-up requirements
