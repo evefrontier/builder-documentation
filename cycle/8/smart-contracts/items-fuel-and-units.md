@@ -1,7 +1,7 @@
 # Items, Fuel and Units
 
 {% hint style="warning" %}
-Starting with Cycle 8, items are identified by **variant** and every amount uses one base unit, 1e9. This page describes the v1 contracts on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev), which are still in development. Where this page disagrees with the code on `dev`, the code is correct.
+In Cycle 8, items are identified by **variant** and every amount uses one base unit, 1e9. This page describes the v1 contracts on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev), which are still in development. Where this page disagrees with the code on `dev`, the code is correct.
 {% endhint %}
 
 This page is a reference for builders who write fuel, power or inventory rules, or read events. It assumes you have read [Modular Architecture](modular-architecture.md).

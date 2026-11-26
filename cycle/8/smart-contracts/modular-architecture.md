@@ -5,7 +5,7 @@ This page describes the **v1 world contracts**, which currently live on the [`de
 
 This is early documentation for contracts still in development and may contain errors. Where it disagrees with the code on `dev`, the code is correct.
 
-v1 runs on **Sui testnet**. Builders will get access through **Liminality**, the public test server, running the latest contracts. Liminality runs in the `ptu` **tier**: a complete deployment of the game's services and contracts, separate from other tiers such as `live`. Each tier publishes its own copy of the packages under [MVR](https://www.moveregistry.com/) names of the form `@evefrontier/world-<package>-<tier>`, for example `@evefrontier/world-core-ptu` (the `live` tier has no suffix). Use the MVR name rather than a package ID: the name resolves to the right package for that tier. The `ptu` names will appear once v1 is published there.
+v1 runs on **Sui testnet**. To build against it, use **Stillness**, the game's server, which runs on Sui testnet, or run your own **localnet** with the Sui tooling (see [Environment Setup](../quickstart/environment-setup.md)). Stillness publishes the packages under [MVR](https://www.moveregistry.com/) names of the form `@evefrontier/world-<package>`, for example `@evefrontier/world-core`. Use the MVR name rather than a package ID: the name resolves to the right package. The v1 names will appear once v1 is published on Stillness.
 {% endhint %}
 
 In the previous design, each assembly type, such as a gate or a storage unit, had its own object type and API. In v1, there is **one small base object**. It gets its behavior from the **components** installed on it. What an assembly can do, and the rules for doing it, are configured on-chain rather than written into the assembly's type.
@@ -53,7 +53,7 @@ The v1 model keeps the base object small, adds behavior by installing components
 **Terminology.** In-game things players build are **assemblies**. Assemblies with propulsion are **ships** (or vessels); those without are **structures**. The contracts call an assembly a **Creation**: an `Entity` with a `Layout` component from the [`creation` package](https://github.com/evefrontier/world-contracts/tree/dev/contracts/creation/sources), which groups its modules into sections.
 {% endhint %}
 
-The entity stays small. Components and actions are stored as [dynamic fields](https://docs.sui.io/concepts/dynamic-fields), so installing new behavior never changes the entity's type. Its object ID is derived deterministically from an in-game ID and tenant through the `ObjectRegistry`, so each in-game object maps to exactly one entity (see [Object Model](../smart-contracts/object-model.md)).
+The entity stays small. Components and actions are stored as [dynamic fields](https://docs.sui.io/concepts/dynamic-fields), so installing new behavior never changes the entity's type. Its object ID is derived deterministically from an in-game ID and tenant through the `ObjectRegistry`, so each in-game object maps to exactly one entity (see [Object Model](object-model.md)).
 
 An entity plays one of two roles:
 
@@ -85,7 +85,7 @@ An `Action` is a **named, ordered list of requirements** that an entity exposes,
 
 [`request.move`](https://github.com/evefrontier/world-contracts/blob/dev/contracts/core/sources/request.move)
 
-A `Request` is the checklist for **one** action invocation within one transaction. It is a [hot potato](../smart-contracts/move-patterns-in-frontier.md#hot-potato): it has no `copy`, `drop`, or `store` abilities. Once a request is created, the transaction must satisfy every requirement on it and complete it, or the whole transaction aborts.
+A `Request` is the checklist for **one** action invocation within one transaction. It is a [hot potato](move-patterns-in-frontier.md#hot-potato): it has no `copy`, `drop`, or `store` abilities. Once a request is created, the transaction must satisfy every requirement on it and complete it, or the whole transaction aborts.
 
 ### Requirement
 
@@ -338,4 +338,4 @@ The flexibility comes with costs that builders should know about:
 - [Access Control and Manifests](access-control-and-manifests.md): planned shared access to assemblies
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)
 - [`CONTEXT.md`: domain vocabulary](https://github.com/evefrontier/world-contracts/blob/dev/CONTEXT.md)
-- [Move Patterns in Frontier](../smart-contracts/move-patterns-in-frontier.md)
+- [Move Patterns in Frontier](move-patterns-in-frontier.md)
