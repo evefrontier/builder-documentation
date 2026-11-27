@@ -21,7 +21,7 @@ Every step checks its own result: it prints balances before and after, checks th
 
 You should know the ideas in [Modular Architecture](modular-architecture.md): entities, components, actions, requests, and requirements.
 
-**The code** is in [builder-scaffold, in `examples/trading-post` on the `EF-21185-builder-examples` branch](https://github.com/evefrontier/builder-scaffold/tree/EF-21185-builder-examples/examples/trading-post). All the code is already written. You don't type anything into files: in each step you run the commands shown, and the code blocks show what those commands do. Each code block starts with a comment naming the file it comes from, and blocks marked *simplified* leave parts out. To try a trade of your own, edit the trades in [`scripts/src/examples/rules.ts`](https://github.com/evefrontier/builder-scaffold/blob/EF-21185-builder-examples/examples/trading-post/scripts/src/examples/rules.ts) and run the step again.
+**The code** is in [builder-scaffold, in `examples/trading-post` on the `cycle-8` branch](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/trading-post). All the code is already written. You don't type anything into files: in each step you run the commands shown, and the code blocks show what those commands do. Each code block starts with a comment naming the file it comes from, and blocks marked *simplified* leave parts out. To try a trade of your own, edit the trades in [`scripts/src/examples/rules.ts`](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/scripts/src/examples/rules.ts) and run the step again.
 
 ---
 
@@ -65,13 +65,13 @@ You need [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs
 The commands are the same on macOS, Linux and Windows. On Windows, use either [WSL 2](https://learn.microsoft.com/windows/wsl/install) with the repository in your WSL home folder (not under `/mnt/c`), or a native checkout on an NTFS drive. FAT32 and exFAT drives don't work. Windows is not yet tested.
 
 ```bash
-git clone -b EF-21185-builder-examples https://github.com/evefrontier/builder-scaffold.git
+git clone -b cycle-8 https://github.com/evefrontier/builder-scaffold.git
 cd builder-scaffold/examples/trading-post
 pnpm localnet:start
 pnpm install
 ```
 
-`localnet:start` runs a world-contracts **snapshot image**: a local Sui network in Docker with the world contracts already deployed. The image is set in [`world.env`](https://github.com/evefrontier/builder-scaffold/blob/EF-21185-builder-examples/examples/trading-post/world.env). The first run downloads it (about 2 GB). When it's done:
+`localnet:start` runs a world-contracts **snapshot image**: a local Sui network in Docker with the world contracts already deployed. The image is set in [`world.env`](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/world.env). The first run downloads it (about 2 GB). When it's done:
 
 - the network's RPC is at `http://127.0.0.1:9000`
 - `vendor/localnet/world.json` lists the deployed packages
@@ -81,7 +81,7 @@ pnpm install
 `pnpm localnet:stop` removes the network. The next start begins again from the snapshot.
 
 {% hint style="info" %}
-**Running your own world contracts.** To try the tutorial against changed world contracts, build your own snapshot image and set `WORLD_IMAGE` to its tag in a `world.local.env` file next to `world.env`. The [example's README](https://github.com/evefrontier/builder-scaffold/tree/EF-21185-builder-examples/examples/trading-post#the-local-network) shows how. Building a snapshot image locally is not yet documented in world-contracts.
+**Running your own world contracts.** To try the tutorial against changed world contracts, build your own snapshot image and set `WORLD_IMAGE` to its tag in a `world.local.env` file next to `world.env`. The [example's README](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/trading-post#the-local-network) shows how. Building a snapshot image locally is not yet documented in world-contracts.
 {% endhint %}
 
 The network has public test accounts. This tutorial uses three players:
@@ -115,7 +115,7 @@ docked both ships at the trading post
 sent 1,000 EVE to each player
 ```
 
-Afterwards the trading post holds 100 parts, each ship holds 100 ore, and each buyer has 1,000 EVE. The script is in [`scripts/src/game/setup.ts`](https://github.com/evefrontier/builder-scaffold/blob/EF-21185-builder-examples/examples/trading-post/scripts/src/game/setup.ts) if you want to see what the game does. Builders never call these functions.
+Afterwards the trading post holds 100 parts, each ship holds 100 ore, and each buyer has 1,000 EVE. The script is in [`scripts/src/game/setup.ts`](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/scripts/src/game/setup.ts) if you want to see what the game does. Builders never call these functions.
 
 {% hint style="info" %}
 There is no ship module yet, so on localnet the ships are storage units, as in world-contracts' own tests. The items are made up for the example: ore is type `100001` and parts are type `100002`, both in tenant `local` with variant ID `0` (a type with no variants), counted by units. On a real server the game registers the variants; on localnet the stand-in registers these two and a fuel.
@@ -316,7 +316,7 @@ The game's requirements say *what* an action does. Your own requirement type can
 
 ### The Move code
 
-[`move/trade/sources/allowlist.move`](https://github.com/evefrontier/builder-scaffold/blob/EF-21185-builder-examples/examples/trading-post/move/trade/sources/allowlist.move):
+[`move/trade/sources/allowlist.move`](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/move/trade/sources/allowlist.move):
 
 ```move
 module trade::allowlist;
@@ -557,7 +557,7 @@ The last check builds the same trade for `PLAYER_C`, who is docked with ore but 
 
 ### The Move code
 
-[`move/trade/sources/payment.move`](https://github.com/evefrontier/builder-scaffold/blob/EF-21185-builder-examples/examples/trading-post/move/trade/sources/payment.move):
+[`move/trade/sources/payment.move`](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/move/trade/sources/payment.move):
 
 ```move
 module trade::payment;
@@ -780,7 +780,7 @@ More ideas are on [Modularity Use Cases](modularity-use-cases.md).
 
 ### On a public server
 
-The v1 contracts are not yet on a public server. The scripts already take `--network testnet` and read a config file with your own object IDs ([`scripts/testnet.example.json`](https://github.com/evefrontier/builder-scaffold/blob/EF-21185-builder-examples/examples/trading-post/scripts/testnet.example.json)), but that path is not yet verified. On a real server:
+The v1 contracts are not yet on a public server. The scripts already take `--network testnet` and read a config file with your own object IDs ([`scripts/testnet.example.json`](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/scripts/testnet.example.json)), but that path is not yet verified. On a real server:
 
 - skip `game:setup`: the game creates, powers, and loads your assemblies, and records docking when you dock
 - use the variant keys of real items (your server's tenant, the type ID, and the variant ID) instead of the made-up ore and parts
@@ -816,4 +816,4 @@ If the scripts can't find `world.json`, start the network with `pnpm localnet:st
 - [Items, Fuel and Units](items-fuel-and-units.md)
 - [ADR-0003: On-Chain Inventory: Airlock Model](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0003-onchain-inventory-design.md)
 - [ADR-0006: NeoTypes on chain](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0006-neotypes-on-chain.md)
-- [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/EF-21185-builder-examples/examples/trading-post)
+- [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/trading-post)
