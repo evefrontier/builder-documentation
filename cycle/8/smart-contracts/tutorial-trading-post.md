@@ -60,7 +60,7 @@ The buyer signs it, so the buyer pays the gas. Each request locks a different en
 
 ## Step 0: Set up
 
-You need [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 24 or later, and [pnpm](https://pnpm.io/installation). The [Sui CLI](https://docs.sui.io/guides/developer/getting-started/sui-install) is only needed to run the Move unit tests.
+You need [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 24 or later, and [pnpm](https://pnpm.io/installation). You don't need the Sui CLI: on localnet, the Sui commands run inside the local network's container.
 
 The commands are the same on macOS, Linux and Windows. On Windows, use either [WSL 2](https://learn.microsoft.com/windows/wsl/install) with the repository in your WSL home folder (not under `/mnt/c`), or a native checkout on an NTFS drive. FAT32 and exFAT drives don't work. Windows is not yet tested.
 
@@ -424,7 +424,7 @@ currency = { local = "../../vendor/world-contracts/contracts/currency" }
 
 ### Test and publish
 
-The package has Move unit tests for the allowlist and the payment handler (step 3):
+The package has Move unit tests for the allowlist and the payment handler (step 3). They run with the Sui CLI inside the local network's container:
 
 ```bash
 pnpm move:test
