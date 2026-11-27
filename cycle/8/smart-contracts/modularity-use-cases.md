@@ -6,6 +6,8 @@ This page describes the **v1 world contracts** on the [`dev` branch of world-con
 
 This page shows what builders can make with the v1 contracts as they are today. It assumes you have read [Modular Architecture](modular-architecture.md), which explains entities, components, actions, and requirements.
 
+To build one of these end to end, with code you can run, follow [Tutorial: Trade at a Trading Post](tutorial-trading-post.md). It covers the exchange, an allowlist, and an EVE payment.
+
 Builder work falls into three kinds:
 
 | Kind | What you do | Move code needed? | Who signs and pays gas |
@@ -268,6 +270,7 @@ Ideas: a stock dashboard for your shop, a low-fuel alert, a sales history, or a 
 ## See also
 
 - [Modular Architecture](modular-architecture.md)
+- [Tutorial: Trade at a Trading Post](tutorial-trading-post.md)
 - [Access Control and Manifests](access-control-and-manifests.md) (planned)
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)
 - [ADR-0005: Power network](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0005-onchain-power-network.md)

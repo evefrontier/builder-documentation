@@ -13,6 +13,7 @@
   * [Modular Architecture](cycle/8/smart-contracts/modular-architecture.md)
   * [Modularity Use Cases](cycle/8/smart-contracts/modularity-use-cases.md)
   * [Items, Fuel and Units](cycle/8/smart-contracts/items-fuel-and-units.md)
+  * [Tutorial: Trade at a Trading Post](cycle/8/smart-contracts/tutorial-trading-post.md)
   * [Access Control and Manifests](cycle/8/smart-contracts/access-control-and-manifests.md)
   * [Introduction to Smart Contracts ⚠️](cycle/8/smart-contracts/introduction-to-smart-contracts.md)
   * [EVE Frontier World Explainer ⚠️](cycle/8/smart-contracts/eve-frontier-world-explainer.md)
