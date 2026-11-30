@@ -79,7 +79,7 @@ See [ts-scripts/storage-unit/deposit-to-ephemeral-inventory.ts](https://github.c
 
 ## Reading from the World Contracts
 
-**SuiClient** is the main entry point for read operations in the [TypeScript SDK](https://sdk.mystenlabs.com/typescript). It connects to a Sui full node and exposes methods for querying objects, events, and transactions without submitting any transaction. Use it when you need to read state programmatically — for example, fetching an assembly's current config or checking ownership before building a transaction.
+**SuiGrpcClient** (from `@mysten/sui/grpc`) is the main entry point for read operations in the [TypeScript SDK](https://sdk.mystenlabs.com/typescript). It connects to a Sui full node over gRPC and exposes methods for querying objects and transactions without submitting any transaction. Use it when you need to read state programmatically — for example, fetching an assembly's current config or checking ownership before building a transaction.
 
 ### GraphQL
 
@@ -162,28 +162,28 @@ grpcurl -d '{ "owner": "<Sui_address>" }' <full_node_url>:443 sui.rpc.v2.StateSe
 
 ### Events
 
-State changes emit events on transactions. Use [suix_queryEvents](https://docs.sui.io/guides/developer/accessing-data/using-events) to filter by module, type, or sender:
+State changes emit events on transactions. Query them by type through Sui's [GraphQL](https://docs.sui.io/guides/developer/accessing-data/query-with-graphql) service. An event's type is `<package>::<module>::<Event>`, where `<package>` is the package's original ID:
 
-```bash
-curl -X POST https://fullnode.mainnet.sui.io:443 \
-  -H "Content-Type: application/json" \
-  -d '{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "method": "suix_queryEvents",
-    "params": [{
-      "MoveEventType": "0x...::smartgate::JumpEvent"
-    }, null, 10, false]
-  }'
+```graphql
+{
+  events(first: 20, filter: { type: "<inventory original ID>::item::ItemDeposited" }) {
+    nodes {
+      timestamp
+      contents { json }
+    }
+  }
+}
 ```
 
-World events include `JumpEvent` (gate traversal), inventory updates, and deployment changes. Store and subscribe to events off-chain for dashboards, analytics, or game services.
+We use GraphQL for events and gRPC for reading objects. Every Cycle 8 event is listed in builder-scaffold's [events reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/events.md).
+
+World events include inventory changes, power and fuel changes, and killmails. Store and subscribe to events off-chain for dashboards, analytics, or game services.
 
 ---
 
 ## Reading from the World
 
-- **TypeScript** — [SuiClient](https://sdk.mystenlabs.com/typescript) for objects, events, and transactions.
+- **TypeScript** — [SuiGrpcClient](https://sdk.mystenlabs.com/typescript) for objects and transactions.
 - **GraphQL** — [Query by type, owner, or filters](https://docs.sui.io/guides/developer/accessing-data/query-with-graphql); [Testnet IDE](https://graphql.testnet.sui.io/graphql).
 - **gRPC** — [Higher throughput and streaming](https://docs.sui.io/guides/developer/accessing-data/grpc-overview) (requires gRPC-enabled full node).
-- **Events** — [suix_queryEvents](https://docs.sui.io/guides/developer/accessing-data/using-events) for Move events (e.g. gate jumps, inventory updates).
+- **Events** — [GraphQL `events` queries](https://docs.sui.io/guides/developer/accessing-data/query-with-graphql); see the [events reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/events.md).
