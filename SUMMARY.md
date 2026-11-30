@@ -9,6 +9,8 @@
 ## Cycle 8
 
 * [Cycle 8](cycle/8/README.md)
+  * [Concepts Primer](cycle/8/concepts.md)
+  * [Building with an AI Agent](cycle/8/building-with-an-ai-agent.md)
   * [Environment Setup ⚠️](cycle/8/quickstart/environment-setup.md)
   * [What You Can Build](cycle/8/smart-contracts/modularity-use-cases.md)
   * [Modular Architecture](cycle/8/smart-contracts/modular-architecture.md)

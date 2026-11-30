@@ -25,11 +25,11 @@ Pick the route that sounds most like you. Every route starts with [What You Can 
 ### New to blockchain and dApps
 
 1. [What You Can Build](smart-contracts/modularity-use-cases.md): what you could make for your corner of the game.
-2. [Sui & Move Fundamentals](../../welcome/sui-and-move-fundamentals.md): what a blockchain, an on-chain object and a smart contract are, with links to learn more.
+2. [Concepts Primer](concepts.md): the words these pages use, such as transaction, gas and action, in game terms. [Sui & Move Fundamentals](../../welcome/sui-and-move-fundamentals.md) introduces Sui and Move.
 3. [Modular Architecture](smart-contracts/modular-architecture.md): how ships and structures work on-chain, in plain words.
 4. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): see a complete example run on your own computer. All the code is written; you run commands and watch what happens.
 
-You don't need to read everything before you start. If a word is new, the pages link to an explanation.
+You don't need to read everything before you start. If a word is new, look it up in the [Concepts Primer](concepts.md).
 
 ### Comfortable with Sui, Move and React
 
@@ -38,7 +38,7 @@ You don't need to read everything before you start. If a word is new, the pages 
 
 ### Building with an AI agent
 
-If you use an AI agent such as Claude, at any level of experience:
+If you use an AI agent such as Claude, at any level of experience. [Building with an AI Agent](building-with-an-ai-agent.md) has the full setup, example prompts and safety advice; in short:
 
 1. Read [What You Can Build](smart-contracts/modularity-use-cases.md) first. Knowing what's possible, and what isn't yet, helps you ask for the right things.
 2. Clone [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8) and open it in your agent. Its `AGENTS.md` tells the agent how the repository works, where the examples and reference are, and how to test a change.
@@ -67,11 +67,13 @@ Players build **assemblies**: **ships**, which fly, and **structures**, which do
 
 These pages are written for Cycle 8:
 
-1. [What You Can Build](smart-contracts/modularity-use-cases.md): what the new contracts let you make, in plain words.
-2. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
-3. [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md): item variants, base units, fuel and power.
-4. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): what the trading post example builds, and where to find it.
-5. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): planned shared access to assemblies.
+1. [Concepts Primer](concepts.md): the words these pages use, in game terms.
+2. [Building with an AI Agent](building-with-an-ai-agent.md): set up an agent, work with it, and stay safe.
+3. [What You Can Build](smart-contracts/modularity-use-cases.md): what the new contracts let you make, in plain words.
+4. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
+5. [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md): item variants, base units, fuel and power.
+6. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): what the trading post example builds, and where to find it.
+7. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): planned shared access to assemblies.
 
 ## Pages not yet updated for Cycle 8
 

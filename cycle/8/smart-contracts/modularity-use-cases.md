@@ -106,7 +106,7 @@ If you use an AI agent such as Claude, clone [builder-scaffold](https://github.c
 - "Add a cooldown to the trading post, so each character can trade once an hour."
 - "Build a page that shows my storage's stock and warns me when fuel runs low."
 
-This page's limits apply to whatever the agent builds: if an idea needs something listed under [Current limits](#current-limits), it isn't possible yet.
+This page's limits apply to whatever the agent builds: if an idea needs something listed under [Current limits](#current-limits), it isn't possible yet. [Building with an AI Agent](../building-with-an-ai-agent.md) has the full setup and safety advice.
 
 ---
 

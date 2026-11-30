@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Environment Setup](../../../quickstart/environment-setup.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: setting up builder-scaffold against the new contracts, and checking the Node.js version against it (Node.js 24 is still supported, but Node.js 26 is now the newest LTS).
+This page is a copy of [Environment Setup](../../../quickstart/environment-setup.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: setting up builder-scaffold against the new contracts.
 {% endhint %}
 
 
@@ -139,7 +139,7 @@ sui --version
 For interaction using typescript sdk:
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash && \. "$HOME/.nvm/nvm.sh" && nvm install 24
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash && \. "$HOME/.nvm/nvm.sh" && nvm install 26
 npm install -g pnpm
 ```
 
@@ -198,7 +198,7 @@ sui --version
 For interaction using typescript sdk:
 
 ```sh
-brew install node@24
+brew install node
 npm install -g pnpm
 ```
 
