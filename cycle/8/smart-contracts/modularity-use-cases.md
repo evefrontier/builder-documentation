@@ -15,10 +15,10 @@ This page lists what that lets you build, in plain words. Each idea says whether
 | What you build | Code you write | Who pays the gas | Where to start |
 | --- | --- | --- | --- |
 | [A shop or exchange](#a-shop-or-exchange) | None | The player who trades | [Trading post tutorial](tutorial-trading-post.md), steps 1 and 4 |
-| [Rules about who, when or how much](#rules-about-who-when-or-how-much) | A small Move package | The player who trades | [Trading post tutorial](tutorial-trading-post.md), steps 2 and 3 |
+| [Rules about who, when or how much](#rules-about-who-when-or-how-much) | A small Move package | The player who trades | [Trading post tutorial](tutorial-trading-post.md), steps 2 and 3; [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/writing-rules.md) |
 | [A web page for your structure](#a-web-page-for-your-structure) | A dApp (TypeScript, React) | The player, when they act | [Trading post tutorial](tutorial-trading-post.md), the dApp |
-| [Power automation](#power-automation) | A script | You, the owner | [Modular Architecture](modular-architecture.md) |
-| [Dashboards, alerts and bots](#dashboards-alerts-and-bots) | A script or web page | Nobody, to read; you, to make changes | [Items, Fuel and Units](items-fuel-and-units.md#events) |
+| [Power automation](#power-automation) | A script (TypeScript) | You, the owner | [Power automation example](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/power-automation) |
+| [Dashboards, alerts and bots](#dashboards-alerts-and-bots) | A script or web page | Nobody, to read; you, to make changes | [Dashboard example](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/dashboard) |
 
 **Gas** is the small fee, paid in SUI, that every blockchain transaction costs. Whoever signs a transaction pays it. The game pays for its own actions, such as moving items on-chain or refuelling from the game client, but not for actions builders create.
 
@@ -53,6 +53,8 @@ Rules you can write:
 
 Your rule decides whether the action is allowed. It can't move items or change power itself: the game's rules in the same action do that.
 
+[Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/writing-rules.md), in builder-scaffold, shows how, with the trading post's allowlist and fee as worked examples.
+
 {% hint style="info" %}
 **Tribes may be replaced** by another way of grouping players. A rule based on tribes would change with them, so an allowlist is the safer choice today.
 {% endhint %}
@@ -71,7 +73,7 @@ The trading post tutorial ends with one, ready to run and change.
 
 Each structure's power grid works like the electrics in a building: generators burn fuel, modules such as storage draw power, and if demand is too high the grid **trips** and everything stops until the owner acts. The grid has no built-in order for what to switch off first, so that's up to you.
 
-You can write a script that watches your grid and switches modules on or off in the order you choose. Currently only the owner can do this, so the script runs as you and you pay its gas. Letting other players manage power for you is planned; see [Access Control and Manifests](access-control-and-manifests.md).
+You can write a script that watches your grid and switches modules on or off in the order you choose. The [power automation example](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/power-automation) in builder-scaffold does this: it keeps modules powered in your order, switches each one on only if it fits, and recovers from a trip by switching off what no longer fits. It needs no Move code. Currently only the owner can do this, so the script runs as you and you pay its gas. Letting other players manage power for you is planned; see [Access Control and Manifests](access-control-and-manifests.md).
 
 ---
 
@@ -80,6 +82,8 @@ You can write a script that watches your grid and switches modules on or off in 
 Everything on-chain can be read for free, without a transaction: current stock, fuel left, the grid's state, and a record of every change (an **event**), such as an item deposited or a module switched off.
 
 Ideas: a stock dashboard for your shop, a sales history, a low-fuel alert, or a bot that restocks or switches modules when something happens. A bot that changes anything acts as you, and pays gas like any of your transactions.
+
+The [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/dashboard) in builder-scaffold is a read-only page for stock, fuel, power and recent events, with an alerts script that warns when fuel will run out within two hours, the grid is off, or stock falls below a minimum. The [events reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/events.md) lists every event and how to query them.
 
 ---
 
