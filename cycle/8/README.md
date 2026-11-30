@@ -22,8 +22,8 @@ Players build **assemblies**: **ships**, which fly, and **structures**, which do
 
 These pages are written for Cycle 8:
 
-1. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
-2. [Modularity Use Cases](smart-contracts/modularity-use-cases.md): what you can build, with code.
+1. [What You Can Build](smart-contracts/modularity-use-cases.md): what the new contracts let you make, in plain words.
+2. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
 3. [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md): item variants, base units, and fuel and inventory rules.
 4. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): planned shared access to assemblies.
 

@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Build a Custom Storage Unit Extension](../../../../smart-assemblies/storage-unit/build.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: extensions become requirement types on actions (see [Modularity Use Cases](../../smart-contracts/modularity-use-cases.md)).
+This page is a copy of [Build a Custom Storage Unit Extension](../../../../smart-assemblies/storage-unit/build.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: extensions become requirement types on actions (see [What You Can Build](../../smart-contracts/modularity-use-cases.md)).
 {% endhint %}
 
 

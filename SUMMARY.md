@@ -10,8 +10,8 @@
 
 * [Cycle 8](cycle/8/README.md)
   * [Environment Setup ⚠️](cycle/8/quickstart/environment-setup.md)
+  * [What You Can Build](cycle/8/smart-contracts/modularity-use-cases.md)
   * [Modular Architecture](cycle/8/smart-contracts/modular-architecture.md)
-  * [Modularity Use Cases](cycle/8/smart-contracts/modularity-use-cases.md)
   * [Items, Fuel and Units](cycle/8/smart-contracts/items-fuel-and-units.md)
   * [Tutorial: Trade at a Trading Post](cycle/8/smart-contracts/tutorial-trading-post.md)
   * [Access Control and Manifests](cycle/8/smart-contracts/access-control-and-manifests.md)

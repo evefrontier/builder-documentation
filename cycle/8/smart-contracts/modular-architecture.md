@@ -138,7 +138,7 @@ The same rule lets builders add their own conditions. `requirement::from_config<
 Your handler can only satisfy its own requirement type. It can read other packages' components through their public view functions (for example `inventory::balance_of`), but it can't change them (that needs the component type's `Permit`). So a builder rule can **allow or block** an action but can't move items or change power itself. The built-in requirements in the same action do that.
 
 {% hint style="info" %}
-[Modularity Use Cases](modularity-use-cases.md#2-gated-actions-with-your-own-requirement) has two complete requirement types, a tribe check and an allowlist, with setup steps and the transaction a player sends. [Tutorial: Trade at a Trading Post](tutorial-trading-post.md) builds two more, an allowlist and an EVE payment, as runnable, tested code with a dApp.
+[Tutorial: Trade at a Trading Post](tutorial-trading-post.md) builds two requirement types, an allowlist and an EVE payment, as runnable, tested code with a dApp. [What You Can Build](modularity-use-cases.md#rules-about-who-when-or-how-much) lists other rules you can write.
 {% endhint %}
 
 ### Follow-up requirements
@@ -334,7 +334,7 @@ The flexibility comes with costs that builders should know about:
 
 ## See also
 
-- [Modularity Use Cases](modularity-use-cases.md): what builders can make with this in Cycle 8
+- [What You Can Build](modularity-use-cases.md): what builders can make with this in Cycle 8
 - [Tutorial: Trade at a Trading Post](tutorial-trading-post.md): build a trading post end to end
 - [Access Control and Manifests](access-control-and-manifests.md): planned shared access to assemblies
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)

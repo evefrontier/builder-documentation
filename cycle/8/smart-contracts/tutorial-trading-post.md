@@ -68,7 +68,7 @@ You don't type code into files: all the code is written. In each step you run th
 - **Sales dashboard:** show what sold and when, from the trading post's on-chain events.
 - **Restock alert:** a bot that watches the trading post's stock.
 
-More ideas are on [Modularity Use Cases](modularity-use-cases.md).
+More ideas are on [What You Can Build](modularity-use-cases.md).
 
 ---
 
@@ -76,5 +76,5 @@ More ideas are on [Modularity Use Cases](modularity-use-cases.md).
 
 - [The trading post tutorial in builder-scaffold](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/TUTORIAL.md)
 - [Modular Architecture](modular-architecture.md)
-- [Modularity Use Cases](modularity-use-cases.md)
+- [What You Can Build](modularity-use-cases.md)
 - [Items, Fuel and Units](items-fuel-and-units.md)

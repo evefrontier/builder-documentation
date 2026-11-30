@@ -54,8 +54,8 @@ The owner and the manifest are also planned to be readable on-chain, so a dApp c
 ## What this means for builders now
 
 - **The first version covers the game's own actions**: power, fuel and bringing items on-chain. It isn't planned to cover rules written by builders, so nothing yet lets your own action check "is this character on the assembly's manifest".
-- **For your own actions, keep your own rules.** The [allowlist example](modularity-use-cases.md#example-an-allowlist) works today and doesn't depend on manifests.
-- **Owner-only limits on the current pages still apply** until this ships. For example, the owner can't yet hand power control to other players ([Modularity Use Cases](modularity-use-cases.md#3-power-automation)).
+- **For your own actions, keep your own rules.** An allowlist, like the one in the [trading post tutorial](tutorial-trading-post.md), works today and doesn't depend on manifests.
+- **Owner-only limits on the current pages still apply** until this ships. For example, the owner can't yet hand power control to other players ([What You Can Build](modularity-use-cases.md#power-automation)).
 - **If you index events**, expect `OwnerChanged` and `RulesChanged`, and expect an assembly's owner to change when a different player places their Shell.
 
 Later versions may add a separate manifest for each permission (boarding, cargo in or out, refuelling, fitting) and more than one controller in place of a single owner. None of that is planned for the first version.
@@ -65,4 +65,4 @@ Later versions may add a separate manifest for each permission (boarding, cargo 
 ## See also
 
 - [Modular Architecture](modular-architecture.md)
-- [Modularity Use Cases](modularity-use-cases.md)
+- [What You Can Build](modularity-use-cases.md)

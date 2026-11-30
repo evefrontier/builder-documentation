@@ -197,6 +197,6 @@ To show a mass amount in kg, or a power value in MW, divide by `1_000_000_000`. 
 ## See also
 
 - [Modular Architecture](modular-architecture.md)
-- [Modularity Use Cases](modularity-use-cases.md)
+- [What You Can Build](modularity-use-cases.md)
 - [ADR-0005: Power network](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0005-onchain-power-network.md)
 - [ADR-0006: NeoTypes on chain](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0006-neotypes-on-chain.md)
