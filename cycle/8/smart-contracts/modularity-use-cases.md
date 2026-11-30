@@ -1,7 +1,7 @@
 # What You Can Build
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are not live yet. What's possible may still change. Where this page disagrees with the code, the code is correct.
+This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development and not yet publicly deployed. What's possible may still change. Where this page disagrees with the code, the code is correct.
 {% endhint %}
 
 In Cycle 8, every ship and structure is made of **modules**, such as an inventory or a power grid. Each module offers **actions**, such as taking an item out of storage. An action is a list of **rules** that must all be met. As the owner, you can make new actions for your own structures from these rules, and you can write rules of your own.

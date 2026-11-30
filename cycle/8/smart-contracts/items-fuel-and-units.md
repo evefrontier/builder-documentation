@@ -1,7 +1,7 @@
 # Items, Fuel and Units
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are not live yet. Where it disagrees with the code, the code is correct.
+This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development and not yet publicly deployed. Where it disagrees with the code, the code is correct.
 {% endhint %}
 
 In Cycle 8, every item type can come in several **variants**, and every amount on-chain is a whole number in one base unit. This page explains those ideas. It matters if you write rules about items or fuel, or show amounts to players.
