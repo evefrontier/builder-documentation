@@ -53,7 +53,7 @@ tx.moveCall({
 });
 ```
 
-See [ts-scripts/assembly/online.ts](https://github.com/evefrontier/world-contracts/blob/main/ts-scripts/assembly/online.ts) for the full script.
+See [ts-scripts/assembly/online.ts](https://github.com/evefrontier/world-contracts/blob/v0/ts-scripts/assembly/online.ts) for the full script.
 
 ### Example: Sponsored Transactions
 
@@ -72,7 +72,7 @@ const result = await executeSponsoredTransaction(
 );
 ```
 
-See [ts-scripts/storage-unit/deposit-to-ephemeral-inventory.ts](https://github.com/evefrontier/world-contracts/blob/main/ts-scripts/storage-unit/deposit-to-ephemeral-inventory.ts) for a full example.
+See [ts-scripts/storage-unit/deposit-to-ephemeral-inventory.ts](https://github.com/evefrontier/world-contracts/blob/v0/ts-scripts/storage-unit/deposit-to-ephemeral-inventory.ts) for a full example.
 
 
 ---

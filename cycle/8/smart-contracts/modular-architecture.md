@@ -1,7 +1,7 @@
 # Modular Architecture
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (v1, on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev)), which are still in development. Names and details may still change. Where this page disagrees with the code on `dev`, the code is correct.
+This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are not live yet. Names and details may still change. Where this page disagrees with the code, the code is correct.
 
 Currently the Cycle 8 contracts run on a **local network** only: the examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8) start one with the contracts already deployed. When Cycle 8 reaches **Stillness**, the game's server on Sui testnet, its packages will be published under [MVR](https://www.moveregistry.com/) names such as `@evefrontier/world-core`.
 {% endhint %}
@@ -126,5 +126,5 @@ Because behaviour lives in components and actions, most changes never touch the 
 - [Items, Fuel and Units](items-fuel-and-units.md)
 - [Tutorial: Trade at a Trading Post](tutorial-trading-post.md)
 - [Access Control and Manifests](access-control-and-manifests.md): planned shared access to assemblies
-- [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0002-modular-architecture.md)
-- [`CONTEXT.md`: the contracts' vocabulary](https://github.com/evefrontier/world-contracts/blob/dev/CONTEXT.md)
+- [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/main/docs/adr/0002-modular-architecture.md)
+- [`CONTEXT.md`: the contracts' vocabulary](https://github.com/evefrontier/world-contracts/blob/main/CONTEXT.md)

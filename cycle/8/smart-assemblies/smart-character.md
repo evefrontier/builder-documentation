@@ -43,4 +43,4 @@ public fun borrow_owner_cap<T: key>(
 ```
 
 **Reference:**
-- [`character.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/character/character.move)
+- [`character.move`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/character/character.move)

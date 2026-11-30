@@ -167,4 +167,4 @@ To support mechanics that require information asymmetry (e.g., hidden bases):
 
 **Reference** 
 - [World Contracts](https://github.com/evefrontier/world-contracts) 
-- [ADR](https://github.com/evefrontier/world-contracts/blob/main/docs/architechture.md)
+- [ADR](https://github.com/evefrontier/world-contracts/blob/v0/docs/architechture.md)

@@ -55,5 +55,5 @@ Since the derivation is deterministic, the object ID can be **pre-computed** off
 Most on-chain objects (characters, assemblies, network nodes) are [shared objects](https://docs.sui.io/concepts/object-ownership/shared). This allows both the game server (admin) and the character owner to mutate the same object without ownership transfers.
 
 **Reference:**
-- [`object_registry.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/registry/object_registry.move)
-- [`in_game_id.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/primitives/in_game_id.move)
+- [`object_registry.move`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/registry/object_registry.move)
+- [`in_game_id.move`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/primitives/in_game_id.move)

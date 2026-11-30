@@ -53,7 +53,7 @@ Build a custom storage unit extension: [Build Guide](build.md)
 
 **Reference:**
 - [world-contracts](https://github.com/evefrontier/world-contracts) — EVE Frontier Sui Move contracts
-- [storage_unit.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/assemblies/storage_unit.move) — core storage unit module
-- [inventory.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/primitives/inventory.move) — inventory primitives
-- [contracts/world](https://github.com/evefrontier/world-contracts/tree/main/contracts/world) — world contract package
+- [storage_unit.move](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/assemblies/storage_unit.move) — core storage unit module
+- [inventory.move](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/primitives/inventory.move) — inventory primitives
+- [contracts/world](https://github.com/evefrontier/world-contracts/tree/v0/contracts/world) — world contract package
 - [world-contracts releases](https://github.com/evefrontier/world-contracts/releases)

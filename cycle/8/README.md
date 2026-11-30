@@ -1,7 +1,7 @@
 # Cycle 8
 
 {% hint style="warning" %}
-**Still in development.** The pages in this section describe the new world contracts that EVE Frontier is moving to, currently planned for Cycle 8. They are being built on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev) and may still change. Where these pages disagree with the code on `dev`, the code is correct. The rest of this documentation describes the game as it runs today.
+**Still in development.** The pages in this section describe the new world contracts that EVE Frontier is moving to, currently planned for Cycle 8. Their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main), and may still change before Cycle 8 goes live. Where these pages disagree with the code, the code is correct. The rest of this documentation describes the game as it runs today.
 
 Currently the Cycle 8 contracts run on a **local network** only, which the examples in builder-scaffold start for you. They are not yet on a public server.
 {% endhint %}

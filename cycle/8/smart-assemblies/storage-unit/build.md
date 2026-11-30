@@ -17,7 +17,7 @@ Step-by-step instructions for building a custom Storage Unit extension. For conc
 ## High-level steps
 
 1. **Define a witness struct** (e.g. `public struct VendingAuth has drop {}`) in your Move package.
-2. **Implement your logic** so it calls the world storage unit module ([`deposit_item`](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/assemblies/storage_unit.move#L254), [`withdraw_item`](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/assemblies/storage_unit.move#L282)) to deposit or withdraw items using your `Auth` witness (e.g. after checking payment, tribe, or other rules).
+2. **Implement your logic** so it calls the world storage unit module ([`deposit_item`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/assemblies/storage_unit.move#L254), [`withdraw_item`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/assemblies/storage_unit.move#L282)) to deposit or withdraw items using your `Auth` witness (e.g. after checking payment, tribe, or other rules).
 3. **Publish** the package and **authorize** it on the storage unit: borrow the storage unit’s `OwnerCap` and call `storage_unit::authorize_extension<YourAuth>`.
 
 After authorization, only your extension’s logic can perform deposits/withdrawals for non-owner characters; the world module checks the `Auth` type.
@@ -94,7 +94,7 @@ Example use cases: vending machine (pay then withdraw), trade hub, gated access.
 ## Reference
 
 - [world-contracts](https://github.com/evefrontier/world-contracts) — EVE Frontier Sui Move contracts
-- [storage_unit.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/assemblies/storage_unit.move) — core storage unit module
-- [inventory.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/primitives/inventory.move) — inventory primitives
+- [storage_unit.move](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/assemblies/storage_unit.move) — core storage unit module
+- [inventory.move](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/primitives/inventory.move) — inventory primitives
 - [builder-scaffold storage_unit_extension](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/storage_unit_extension) — example extension
-- [contracts/world](https://github.com/evefrontier/world-contracts/tree/main/contracts/world) — world contract package
+- [contracts/world](https://github.com/evefrontier/world-contracts/tree/v0/contracts/world) — world contract package

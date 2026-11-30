@@ -1,7 +1,7 @@
 # Items, Fuel and Units
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (v1, on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev)), which are still in development. Where it disagrees with the code on `dev`, the code is correct.
+This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are not live yet. Where it disagrees with the code, the code is correct.
 {% endhint %}
 
 In Cycle 8, every item type can come in several **variants**, and every amount on-chain is a whole number in one base unit. This page explains those ideas. It matters if you write rules about items or fuel, or show amounts to players.
@@ -66,5 +66,5 @@ To show a mass in kg, or power in MW, divide the on-chain number by `1_000_000_0
 - [Items, fuel and units reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/items-fuel-and-units.md) in builder-scaffold
 - [What You Can Build](modularity-use-cases.md)
 - [Modular Architecture](modular-architecture.md)
-- [ADR-0005: Power network](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0005-onchain-power-network.md)
-- [ADR-0006: NeoTypes on chain](https://github.com/evefrontier/world-contracts/blob/dev/docs/adr/0006-neotypes-on-chain.md)
+- [ADR-0005: Power network](https://github.com/evefrontier/world-contracts/blob/main/docs/adr/0005-onchain-power-network.md)
+- [ADR-0006: NeoTypes on chain](https://github.com/evefrontier/world-contracts/blob/main/docs/adr/0006-neotypes-on-chain.md)

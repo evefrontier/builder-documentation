@@ -1,7 +1,7 @@
 # Access Control and Manifests
 
 {% hint style="warning" %}
-**Planned, not built yet.** This page describes how shared access to assemblies is currently planned to work. None of it is in the contracts yet: there's no code on the [`dev` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/dev), and the design may still change. Function names, requirement types and event fields will be added here once the code exists. Until then, assemblies work as described in [Modular Architecture](modular-architecture.md).
+**Planned, not built yet.** This page describes how shared access to assemblies is currently planned to work. None of it is in the contracts yet: there's no code for it in [world-contracts](https://github.com/evefrontier/world-contracts/tree/main), and the design may still change. Function names, requirement types and event fields will be added here once the code exists. Until then, assemblies work as described in [Modular Architecture](modular-architecture.md).
 {% endhint %}
 
 Today, one character owns an assembly, and only that owner can switch its power, deposit fuel or change its actions. The plan is to let an owner share an assembly with other players through a **manifest**.
