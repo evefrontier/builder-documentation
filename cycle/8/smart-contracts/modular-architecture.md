@@ -70,7 +70,7 @@ All of it happens in one transaction, so it's all or nothing. Some guarantees th
 - **Rules can add rules.** Meeting one requirement can add more to the checklist. For example, every deposit and withdrawal adds a check that the storage module has power.
 - **One request at a time.** While a request is open, its entity is locked until the request completes.
 
-Currently, the game must have installed a **Shell** in an assembly before any of its modules can be switched on or used.
+**Permissions.** The game's own actions on power and storage, such as switching a module on or moving cargo out, each ask for a named **permission** instead of "the owner". The owner always has every permission, and can share them with other players through manifests and rules. See [Access Control and Manifests](access-control-and-manifests.md).
 
 **Your own rules.** Anyone can define a new kind of requirement in their own Move package and add it to an action on a structure they own. Your rule can allow or block the action, for example by checking an allowlist or taking a fee, but it can't move items or change power itself. The game's requirements in the same action do that.
 
@@ -92,6 +92,7 @@ Who does what:
 | Create entities, install or remove components, change ownership | The game |
 | Set up the game's own actions | The game |
 | Set up, change or remove owner actions | The owner |
+| Choose who else may use the assembly: its manifest, rules and open switch | The owner |
 
 Ownership comes from the entity's **access capability**, which the game keeps on the owner's character. See [Ownership Model](ownership-model.md).
 
@@ -125,6 +126,6 @@ Because behaviour lives in components and actions, most changes never touch the 
 - [What You Can Build](modularity-use-cases.md)
 - [Items, Fuel and Units](items-fuel-and-units.md)
 - [Tutorial: Trade at a Trading Post](tutorial-trading-post.md)
-- [Access Control and Manifests](access-control-and-manifests.md): planned shared access to assemblies
+- [Access Control and Manifests](access-control-and-manifests.md): sharing assemblies with other players
 - [ADR-0002: Modular Architecture](https://github.com/evefrontier/world-contracts/blob/main/docs/adr/0002-modular-architecture.md)
 - [`CONTEXT.md`: the contracts' vocabulary](https://github.com/evefrontier/world-contracts/blob/main/CONTEXT.md)

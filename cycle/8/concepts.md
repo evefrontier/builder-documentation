@@ -82,7 +82,9 @@ These are EVE Frontier's own ideas. [Modular Architecture](smart-contracts/modul
 
 **Request.** One use of an action, in progress: the checklist of its rules that a transaction works through, one by one.
 
-**Owner and access capability.** The owner of a ship or structure is whoever holds its **access capability**, an object the game keeps on the owner's character. Only the owner can set up actions on it.
+**Owner and access capability.** The owner of a ship or structure is whoever holds its **access capability**, an object the game keeps on the owner's character. Only the owner can set up actions on it, and choose who else may use it.
+
+**Manifest.** A shared list of characters, such as a tribe's members, that owners can let use their ships and structures. One manifest can serve many assemblies. See [Access Control and Manifests](smart-contracts/access-control-and-manifests.md).
 
 **Variant.** A version of an item type with its own properties, such as a grade of fuel. Only identical variants stack together. See [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md).
 

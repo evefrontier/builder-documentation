@@ -14,6 +14,7 @@ In Cycle 8, the world contracts are rebuilt around **modular assemblies**. In th
 - **Actions are lists of rules.** Each module offers actions, such as depositing an item or switching a module on. An action is a list of rules that must all be met, and an owner can change an action's rules without publishing new code.
 - **Builders write rules, not whole assemblies.** You add your own rules to actions on structures you own, for example an allowlist or a fee. The game installs the modules.
 - **Storage and power.** Inventories and the power grid with its fuel are on-chain. Gates, turrets and network nodes are not part of the Cycle 8 contracts.
+- **Sharing.** An owner can let other players use their ship or structure, through shared lists of characters called manifests.
 - **Items and amounts.** Items are identified by type and variant, and amounts use a single base unit.
 
 ---
@@ -73,7 +74,7 @@ These pages are written for Cycle 8:
 4. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
 5. [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md): item variants, base units, fuel and power.
 6. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): what the trading post example builds, and where to find it.
-7. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): planned shared access to assemblies.
+7. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): share an assembly with your tribe, or open it to anyone.
 
 ## Pages not yet updated for Cycle 8
 

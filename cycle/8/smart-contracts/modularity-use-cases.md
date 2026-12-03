@@ -35,6 +35,7 @@ Good to know:
 - **The ship must be docked.** Players dock in the game, and the game records it on-chain.
 - **The storage must be powered.** An unpowered inventory refuses every trade.
 - **It's all or nothing.** The whole trade is one transaction: if any part fails, nothing moves.
+- **Open the counter.** By default only you and your main manifest can move cargo in or out, so you also set a rule that lets anyone move cargo through your trade action. Point that rule at a manifest instead, and only characters on it can trade. See [Access Control and Manifests](access-control-and-manifests.md#who-may-act).
 
 Ideas: a fuel station, a parts shop, a trade-in counter that swaps one material for another.
 
@@ -46,7 +47,7 @@ Add your own rule to an action, so only some players can use it, or only under s
 
 Rules you can write:
 
-- **Who:** only characters on your list (an allowlist), or only members of a tribe.
+- **Who:** only characters on your list (an allowlist), or only members of a tribe. For a simple list, a [manifest](access-control-and-manifests.md) needs no code.
 - **A fee:** the player pays you in EVE or another coin, on top of the trade.
 - **When:** opening hours, or a cooldown between uses.
 - **What quality:** only items or fuel with good enough properties, read from the item's variant.
@@ -56,7 +57,7 @@ Your rule decides whether the action is allowed. It can't move items or change p
 [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/writing-rules.md), in builder-scaffold, shows how, with the trading post's allowlist and fee as worked examples.
 
 {% hint style="info" %}
-**Tribes may be replaced** by another way of grouping players. A rule based on tribes would change with them, so an allowlist is the safer choice today.
+**Tribes may be replaced** by another way of grouping players. A rule based on tribes would change with them, so an allowlist or a manifest is the safer choice today.
 {% endhint %}
 
 ---
@@ -73,7 +74,7 @@ The trading post tutorial ends with one, ready to run and change.
 
 Each structure's power grid works like the electrics in a building: generators burn fuel, modules such as storage draw power, and if demand is too high the grid **trips** and everything stops until the owner acts. The grid has no built-in order for what to switch off first, so that's up to you.
 
-You can write a script that watches your grid and switches modules on or off in the order you choose. The [power automation example](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/power-automation) in builder-scaffold does this: it keeps modules powered in your order, switches each one on only if it fits, and recovers from a trip by switching off what no longer fits. It needs no Move code. Currently only the owner can do this, so the script runs as you and you pay its gas. Letting other players manage power for you is planned; see [Access Control and Manifests](access-control-and-manifests.md).
+You can write a script that watches your grid and switches modules on or off in the order you choose. The [power automation example](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/power-automation) in builder-scaffold does this: it keeps modules powered in your order, switches each one on only if it fits, and recovers from a trip by switching off what no longer fits. It needs no Move code. The script runs as you, so you pay its gas. To let other players, or their scripts, manage power for you, share the power permissions with a manifest; see [Access Control and Manifests](access-control-and-manifests.md).
 
 ---
 
@@ -93,7 +94,7 @@ The [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/cyc
 - **Adding modules** is up to the game. You add rules and actions; you can't install a new module.
 - **Docking** is recorded by the game. Your code can't dock or undock a ship.
 - **Builders' actions are not sponsored.** The player who uses your action pays its gas.
-- **Sharing a structure** with other players is planned but not built yet. Today only the owner can operate a structure's built-in actions, such as power. See [Access Control and Manifests](access-control-and-manifests.md).
+- **Refuelling and moving items between the game and the chain** are sent by the game client. You can share them with a manifest or with anyone, but not put your own rule on them. See [Access Control and Manifests](access-control-and-manifests.md#what-can-be-shared).
 - **Public servers:** the Cycle 8 contracts currently run on a local network only.
 
 ---
@@ -115,4 +116,4 @@ This page's limits apply to whatever the agent builds: if an idea needs somethin
 - [Modular Architecture](modular-architecture.md): modules, actions, rules and requests
 - [Items, Fuel and Units](items-fuel-and-units.md): how items and amounts work
 - [Tutorial: Trade at a Trading Post](tutorial-trading-post.md)
-- [Access Control and Manifests](access-control-and-manifests.md) (planned)
+- [Access Control and Manifests](access-control-and-manifests.md): sharing with other players
