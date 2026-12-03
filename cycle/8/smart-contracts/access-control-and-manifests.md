@@ -99,22 +99,7 @@ A new owner keeps the manifest and rules until they change them. The owner can a
 
 ## For developers
 
-Access control lives in the `core` package: [`access.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/core/sources/access.move), [`policy.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/core/sources/policy.move) and [`manifest.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/core/sources/manifest.move). The world SDK has matching helpers in [`access.ts`](https://github.com/evefrontier/world-contracts/blob/main/sdk/world-sdk/src/packages/access.ts) and [`manifest.ts`](https://github.com/evefrontier/world-contracts/blob/main/sdk/world-sdk/src/packages/manifest.ts).
-
-**Meeting a permission.** A power or inventory call adds `access::requirement<P>()` to the request. The owner meets it with `access::verify_owner`, using the access capability. Anyone else calls `access::resolve`, which replaces it with the policy's rule. For a manifest, they then prove they're on it with `manifest::verify_character`, using their character's access capability.
-
-**Editing the policy** (owner only): `set_open`, `attach_manifest`, `attach_listed_manifest`, `detach_manifest`, `set_rule<P>`, `set_list_rule<P>`, `set_listed_rule<P>` and `clear_rule<P>`. Rules take an optional action name. A policy holds at most 100 rules.
-
-**Editing a manifest** (capability holder): `manifest::new`, `rename`, `add_characters` and `remove_characters`.
-
-**Ownership:** `release`, `recall` and `abandon` (owner, sponsored by the game), and `settle_claim` (the game).
-
-**Events:**
-
-| Module | Events |
-| --- | --- |
-| `access` | `OpenChanged`, `ManifestAttached`, `ManifestDetached`, `StatusChanged`, `RuleChanged` |
-| `manifest` | `ManifestCreated`, `ManifestRenamed`, `CharactersAdded`, `CharactersRemoved` |
+The detail is in builder-scaffold: the [access reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/access.md) has the permission types, how to meet a permission, the calls that edit a policy or a manifest, the ownership calls, the world SDK helpers and the events. It also shows how to [open a shop](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/access.md#example-opening-a-shop).
 
 The design and its reasoning are in [ADR-0007: Access Control for Social Play](https://github.com/evefrontier/world-contracts/blob/main/docs/adr/0007-access-control.md).
 
@@ -122,6 +107,7 @@ The design and its reasoning are in [ADR-0007: Access Control for Social Play](h
 
 ## See also
 
+- [Access reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/access.md) in builder-scaffold
 - [Modular Architecture](modular-architecture.md)
 - [What You Can Build](modularity-use-cases.md)
 - [Concepts Primer](../concepts.md)
