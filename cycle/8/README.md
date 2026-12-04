@@ -28,7 +28,7 @@ Pick the route that sounds most like you. Every route starts with [What You Can 
 1. [What You Can Build](smart-contracts/modularity-use-cases.md): what you could make for your corner of the game.
 2. [Concepts Primer](concepts.md): the words these pages use, such as transaction, gas and action, in game terms. [Sui & Move Fundamentals](../../welcome/sui-and-move-fundamentals.md) introduces Sui and Move.
 3. [Modular Architecture](smart-contracts/modular-architecture.md): how ships and structures work on-chain, in plain words.
-4. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): see a complete example run on your own computer. All the code is written; you run commands and watch what happens.
+4. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): see a complete example run on your own computer. [Environment Setup](quickstart/environment-setup.md) lists what to install first. All the code is written; you run commands and watch what happens.
 
 You don't need to read everything before you start. If a word is new, look it up in the [Concepts Primer](concepts.md).
 
@@ -70,17 +70,17 @@ These pages are written for Cycle 8:
 
 1. [Concepts Primer](concepts.md): the words these pages use, in game terms.
 2. [Building with an AI Agent](building-with-an-ai-agent.md): set up an agent, work with it, and stay safe.
-3. [What You Can Build](smart-contracts/modularity-use-cases.md): what the new contracts let you make, in plain words.
-4. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
-5. [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md): item variants, base units, fuel and power.
-6. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): what the trading post example builds, and where to find it.
-7. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): share an assembly with your tribe, or open it to anyone.
+3. [Environment Setup](quickstart/environment-setup.md): the tools to install, where to get them, and how to check your setup.
+4. [What You Can Build](smart-contracts/modularity-use-cases.md): what the new contracts let you make, in plain words.
+5. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
+6. [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md): item variants, base units, fuel and power.
+7. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): what the trading post example builds, and where to find it.
+8. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): share an assembly with your tribe, or open it to anyone.
 
 ## Pages not yet updated for Cycle 8
 
 These pages are copies of the current documentation, marked with a warning at the top. Each one still needs rewriting for Cycle 8.
 
-- Quickstart: [Environment Setup](quickstart/environment-setup.md)
 - Smart contracts: [Introduction to Smart Contracts](smart-contracts/introduction-to-smart-contracts.md), [EVE Frontier World Explainer](smart-contracts/eve-frontier-world-explainer.md), [Object Model](smart-contracts/object-model.md), [Ownership Model](smart-contracts/ownership-model.md), [Move Patterns in Frontier](smart-contracts/move-patterns-in-frontier.md)
 - Assemblies: [Introduction to Modding Smart Assemblies](smart-assemblies/introduction.md), [Smart Character](smart-assemblies/smart-character.md), [Storage Unit](smart-assemblies/storage-unit/README.md), [Build a Custom Storage Unit Extension](smart-assemblies/storage-unit/build.md)
 - dApps: [dApps Quick Start](dapps/builder-dapps-quick-start.md), [Connecting from an External Browser](dapps/connecting-from-an-external-browser.md), [Connecting In-Game](dapps/connecting-in-game.md)

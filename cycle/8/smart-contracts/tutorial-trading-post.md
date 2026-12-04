@@ -48,7 +48,9 @@ Each ship and structure has an on-chain inventory. A player moves items into it 
 
 ## Before you start
 
-**What you need:** [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 26 or later, and [pnpm](https://pnpm.io/installation). You don't need the Sui CLI: the tutorial starts a local Sui network in Docker, with the world contracts already deployed.
+**What you need:** [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 26 or later, and [pnpm](https://pnpm.io/installation) 12 or later. You don't need the Sui CLI: the tutorial starts a local Sui network in Docker, with the world contracts already deployed. [Environment Setup](../quickstart/environment-setup.md) lists where to get them and how to check your setup.
+
+**On Windows**, the tutorial works natively, in PowerShell or Command Prompt, or in WSL 2. [Environment Setup](../quickstart/environment-setup.md) covers both.
 
 **What helps to know:**
 
