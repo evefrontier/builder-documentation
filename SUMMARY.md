@@ -6,6 +6,33 @@
 * [Smart Infrastructure](welcome/smart-infrastructure.md)
 * [Sui & Move Fundamentals](welcome/sui-and-move-fundamentals.md)
 
+## Cycle 8
+
+* [Cycle 8](cycle/8/README.md)
+  * [Concepts Primer](cycle/8/concepts.md)
+  * [Building with an AI Agent](cycle/8/building-with-an-ai-agent.md)
+  * [Environment Setup](cycle/8/quickstart/environment-setup.md)
+  * [What You Can Build](cycle/8/smart-contracts/modularity-use-cases.md)
+  * [Modular Architecture](cycle/8/smart-contracts/modular-architecture.md)
+  * [Items, Fuel and Units](cycle/8/smart-contracts/items-fuel-and-units.md)
+  * [Tutorial: Trade at a Trading Post](cycle/8/smart-contracts/tutorial-trading-post.md)
+  * [Access Control and Manifests](cycle/8/smart-contracts/access-control-and-manifests.md)
+  * [Introduction to Smart Contracts ⚠️](cycle/8/smart-contracts/introduction-to-smart-contracts.md)
+  * [EVE Frontier World Explainer ⚠️](cycle/8/smart-contracts/eve-frontier-world-explainer.md)
+  * [Object Model ⚠️](cycle/8/smart-contracts/object-model.md)
+  * [Ownership Model ⚠️](cycle/8/smart-contracts/ownership-model.md)
+  * [Move Patterns in Frontier ⚠️](cycle/8/smart-contracts/move-patterns-in-frontier.md)
+  * [Introduction to Modding Smart Assemblies ⚠️](cycle/8/smart-assemblies/introduction.md)
+  * [Smart Character ⚠️](cycle/8/smart-assemblies/smart-character.md)
+  * [Storage Unit ⚠️](cycle/8/smart-assemblies/storage-unit/README.md)
+    * [Build ⚠️](cycle/8/smart-assemblies/storage-unit/build.md)
+  * [dApps Quick Start ⚠️](cycle/8/dapps/builder-dapps-quick-start.md)
+  * [Connecting from an External Browser ⚠️](cycle/8/dapps/connecting-from-an-external-browser.md)
+  * [Connecting In-Game ⚠️](cycle/8/dapps/connecting-in-game.md)
+  * [Interfacing with the EVE Frontier World ⚠️](cycle/8/tools/interfacing-with-the-eve-frontier-world.md)
+  * [World upgrades ⚠️](cycle/8/tools/world-upgrades.md)
+  * [dApp kit ⚠️](cycle/8/tools/dapp-kit.md)
+
 ## Quickstart
 
 * [Environment Setup](quickstart/environment-setup.md)
