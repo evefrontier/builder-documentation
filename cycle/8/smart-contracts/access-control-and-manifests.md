@@ -28,7 +28,9 @@ A manifest is a list of up to 1,000 characters. Whoever creates it gets its **ma
 
 A manifest isn't part of any assembly. Owners choose to follow it, so one tribe list can serve every member's structures, and one edit applies to all of them at once. A tribe with roles makes one manifest per role, such as *members* and *haulers*.
 
-An owner can follow a manifest they created or are on. Manifests are never deleted, only emptied, so an assembly can never point at a missing one.
+An owner can follow a manifest they created or are on.
+
+Whoever holds a manifest's capability can delete the manifest, and so can the game's admins. After that, nobody passes as a member of that list, so assemblies that follow it no longer let its characters in. Their other settings, such as the open switch and rules that don't use that list, still work. If the capability is destroyed while the manifest still exists, its list is frozen for good, and only an admin can delete it.
 
 ---
 
