@@ -5,7 +5,7 @@ An AI coding agent, such as Claude Code, can read these docs and builder-scaffol
 It's for everyone. If you already build on Sui, an agent saves you time. If you're new to blockchain, it lets you build things you couldn't write yourself, as long as you know what to ask for and check what it does.
 
 {% hint style="warning" %}
-The Cycle 8 contracts are still in development and not yet publicly deployed, so currently they run on a local network only. Everything on this page happens on your own computer.
+The Cycle 8 contracts are still in development, so details may still change. The examples run on a local network, so everything on this page happens on your own computer.
 {% endhint %}
 
 ---
@@ -36,7 +36,7 @@ The Cycle 8 contracts are still in development and not yet publicly deployed, so
    - [`llms.txt`](https://docs.evefrontier.com/llms.txt) lists every page;
    - agents that support MCP can search and read the docs through its [MCP server](https://docs.evefrontier.com/~gitbook/mcp).
 
-   The documentation covers both Cycle 7, the game as it runs today, under `/cycle/7/`, and Cycle 8 under `/cycle/8/`. Tell your agent to use the pages under `/cycle/8/`.
+   The documentation covers both Cycle 8, under `/cycle/8/`, and the previous cycle, Cycle 7, under `/cycle/7/`. Tell your agent to use the pages under `/cycle/8/`.
 
 4. **Run an example first.** Ask the agent to start the local network and run the trading post example. That checks your setup works before you build anything of your own.
 

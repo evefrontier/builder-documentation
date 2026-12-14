@@ -1,9 +1,9 @@
 # Modular Architecture
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development and not yet publicly deployed. Names and details may still change. Where this page disagrees with the code, the code is correct.
+This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development. Names and details may still change. Where this page disagrees with the code, the code is correct.
 
-Currently the Cycle 8 contracts run on a **local network** only: the examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold) start one with the contracts already deployed. When Cycle 8 reaches **Stillness**, the game's server on Sui testnet, its packages will be published under [MVR](https://www.moveregistry.com/) names such as `@evefrontier/world-core`.
+The examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold) run on a **local network**, which they start with the contracts already deployed. On **Stillness**, the game's server on Sui testnet, the packages are published under [MVR](https://www.moveregistry.com/) names such as `@evefrontier/world-core`.
 {% endhint %}
 
 This page explains how the Cycle 8 world contracts are put together: what a ship or structure is on-chain, and how its actions and rules work. To see what that lets you build, start with [What You Can Build](modularity-use-cases.md).

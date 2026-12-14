@@ -1,7 +1,7 @@
 # Cycle 7
 
 {% hint style="info" %}
-The pages in this section describe the world contracts the game runs today, in Cycle 7. For the contracts EVE Frontier is moving to, read [Cycle 8](../8/README.md).
+The pages in this section describe the world contracts of the previous cycle, Cycle 7. For the game as it runs today, read [Cycle 8](../8/README.md).
 {% endhint %}
 
 In Cycle 7, each kind of assembly has its own contract: storage units, gates, turrets and network nodes. Builders change how an assembly behaves by writing an extension for it and authorizing it on assemblies they own.
