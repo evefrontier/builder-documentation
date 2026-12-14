@@ -1,6 +1,6 @@
 # Smart Infrastructure
 
-<figure><img src="../.gitbook/assets/banner5.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/banner5.png" alt=""><figcaption></figcaption></figure>
 
 **Smart Infrastructure** in EVE Frontier transforms the game world into a truly programmable sandbox. As a builder, you’re empowered to create, extend, and customize persistent in-game structures (Smart Assemblies) using modern on-chain technology—centered now on the Sui blockchain and its language, Move.
 
@@ -41,6 +41,6 @@ Check out the available Smart Assemblies for inspiration, or dive into tutorials
 
 Explore:
 
-* [Smart Storage Unit](../smart-assemblies/storage-unit/README.md) — store, automate, trade
-* [Smart Turret](../smart-assemblies/turret/README.md) — defend, alert, customize
-* [Smart Gate](../smart-assemblies/gate/README.md) — transport, restrict, innovate
+* [Smart Storage Unit](smart-assemblies/storage-unit/README.md) — store, automate, trade
+* [Smart Turret](smart-assemblies/turret/README.md) — defend, alert, customize
+* [Smart Gate](smart-assemblies/gate/README.md) — transport, restrict, innovate

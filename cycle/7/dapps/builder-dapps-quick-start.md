@@ -12,12 +12,12 @@ curl -fsSL https://get.pnpm.io/install.sh | sh -
 nvm use 22
 ```
 
-Also ensure that you have [EVE Vault](../eve-vault/browser-extension.md) installed.
+Also ensure that you have [EVE Vault](../../../eve-vault/browser-extension.md) installed.
 
 ### Step 2: Setup local dApp
 Run these commands to set up your local development DApp:
 ```bash copy
-git clone https://github.com/evefrontier/builder-scaffold.git
+git clone -b cycle-7 https://github.com/evefrontier/builder-scaffold.git
 cd builder-scaffold/dapps
 pnpm install
 ```

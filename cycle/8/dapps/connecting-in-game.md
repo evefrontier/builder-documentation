@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Navigating the dApp In-Game](../../../dapps/connecting-in-game.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: sponsored transactions now cover only editing metadata and switching main power, addressed by entity ID.
+This page is a copy of [Navigating the dApp In-Game](../../7/dapps/connecting-in-game.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: sponsored transactions now cover only editing metadata and switching main power, addressed by entity ID.
 {% endhint %}
 
 
@@ -12,7 +12,7 @@ Every Assembly has a Base dApp. This base dApp lets you configure properties of 
 1. In the EVE Frontier game client, navigate to a built Assembly, such as a Network Node.
 2. Press **F** to interact. The in-game browser opens, showing the configuration dApp page for Smart Assembly you selected.
 
-![Network Node](../../../dapps/images/network-node.png "In-game Network Node Base dApp")
+![Network Node](../../7/dapps/images/network-node.png "In-game Network Node Base dApp")
 
 The dApp displays primitive, view-only information for every Smart Assembly. This includes publicly viewable information about the owner and state.
 
@@ -28,7 +28,7 @@ To change a unit's name, description or URL:
 
 **Note**: You must be a unit's owner to set its URL, name or description.
 
-![Edit name and description](../../../dapps/images/dapp-update-metadata.png "Edit name and description")
+![Edit name and description](../../7/dapps/images/dapp-update-metadata.png "Edit name and description")
 
 ### Custom dApps
 
@@ -38,7 +38,7 @@ Users can view these custom dApps in-game, but should be aware that these dApps 
 
 Any functions called by external dApps are sent as [gas-consuming transactions](https://sdk.mystenlabs.com/dapp-kit/react/hooks/use-dapp-kit#transaction-execution). Users must have SUI in their wallet in order to successfully call any builder functions. A Sui faucet is [available here](https://faucet.sui.io/) if required.
 
-![Custom dapp](../../../dapps/images/dapp-customdapp.png "Custom dApp")
+![Custom dapp](../../7/dapps/images/dapp-customdapp.png "Custom dApp")
 
 ### Modules
 
@@ -52,4 +52,4 @@ To interact with on-chain inventory items, users must link them to the chain thr
 
 Once inventory items are deposited to the _Ephemeral Inventory_, they are accessible for on-chain transactions and other interactions. Items in a player's inventory are viewable in the Inventory Module UI of the dApp.
 
-![Smart Storage Unit Inventory](../../../dapps/images/dapp-ssu-inventory.png "Smart Storage Unit Inventory")
+![Smart Storage Unit Inventory](../../7/dapps/images/dapp-ssu-inventory.png "Smart Storage Unit Inventory")

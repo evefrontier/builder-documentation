@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Object Model](../../../smart-contracts/object-model.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: entities are keyed by `EntityKey { id, tenant }`; replace the network node examples.
+This page is a copy of [Object Model](../../7/smart-contracts/object-model.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: entities are keyed by `EntityKey { id, tenant }`; replace the network node examples.
 {% endhint %}
 
 

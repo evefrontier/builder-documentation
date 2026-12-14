@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Ownership Model](../../../smart-contracts/ownership-model.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: `OwnerCap` is replaced by `AccessCap` and owner actions (see [Modular Architecture](modular-architecture.md#owner-actions-and-admin-actions) and [Access Control and Manifests](access-control-and-manifests.md)).
+This page is a copy of [Ownership Model](../../7/smart-contracts/ownership-model.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: `OwnerCap` is replaced by `AccessCap` and owner actions (see [Modular Architecture](modular-architecture.md#owner-actions-and-admin-actions) and [Access Control and Manifests](access-control-and-manifests.md)).
 {% endhint %}
 
 

@@ -101,7 +101,7 @@ A new owner keeps the manifest and rules until they change them. The owner can a
 
 ## For developers
 
-The detail is in builder-scaffold: the [access reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/access.md) has the permission types, how to meet a permission, the calls that edit a policy or a manifest, the ownership calls, the world SDK helpers and the events. It also shows how to [open a shop](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/access.md#example-opening-a-shop).
+The detail is in builder-scaffold: the [access reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/access.md) has the permission types, how to meet a permission, the calls that edit a policy or a manifest, the ownership calls, the world SDK helpers and the events. It also shows how to [open a shop](https://github.com/evefrontier/builder-scaffold/blob/main/docs/access.md#example-opening-a-shop).
 
 The design and its reasoning are in [ADR-0007: Access Control for Social Play](https://github.com/evefrontier/world-contracts/blob/main/docs/adr/0007-access-control.md).
 
@@ -109,7 +109,7 @@ The design and its reasoning are in [ADR-0007: Access Control for Social Play](h
 
 ## See also
 
-- [Access reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/access.md) in builder-scaffold
+- [Access reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/access.md) in builder-scaffold
 - [Modular Architecture](modular-architecture.md)
 - [What You Can Build](modularity-use-cases.md)
 - [Concepts Primer](../concepts.md)

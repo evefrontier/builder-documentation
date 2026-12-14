@@ -4,7 +4,7 @@
 This page sets you up for the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development and not yet publicly deployed. They currently run on a **local Sui network** only.
 {% endhint %}
 
-To build for Cycle 8 you need four tools on your computer. The examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8) start their own local Sui network in Docker, with the world contracts already deployed, so you don't need to install Sui or the Sui CLI.
+To build for Cycle 8 you need four tools on your computer. The examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold) start their own local Sui network in Docker, with the world contracts already deployed, so you don't need to install Sui or the Sui CLI.
 
 ---
 
@@ -73,6 +73,6 @@ If a command isn't recognized in a new window, the tool's folder isn't on your `
 
 ## Next steps
 
-- **Run an example.** The trading post tutorial in builder-scaffold starts with [cloning the scaffold and starting the local network](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/TUTORIAL.md#step-0-set-up). [Tutorial: Trade at a Trading Post](../smart-contracts/tutorial-trading-post.md) explains what it covers.
+- **Run an example.** The trading post tutorial in builder-scaffold starts with [cloning the scaffold and starting the local network](https://github.com/evefrontier/builder-scaffold/blob/main/examples/trading-post/TUTORIAL.md#step-0-set-up). [Tutorial: Trade at a Trading Post](../smart-contracts/tutorial-trading-post.md) explains what it covers.
 - [Concepts Primer](../concepts.md) explains the ideas if you're new to blockchains.
 - [Building with an AI Agent](../building-with-an-ai-agent.md) shows how to work through the examples with an agent.

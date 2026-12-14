@@ -6,7 +6,7 @@ This page describes the Cycle 8 world contracts (v1, on the [`main` branch of wo
 
 In Cycle 8, every item type can come in several **variants**, and every amount on-chain is a whole number in one base unit. This page explains those ideas. It matters if you write rules about items or fuel, or show amounts to players.
 
-**The detail is in builder-scaffold:** the [items, fuel and units reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/items-fuel-and-units.md) has every function, argument, event and SDK helper, with worked examples.
+**The detail is in builder-scaffold:** the [items, fuel and units reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/items-fuel-and-units.md) has every function, argument, event and SDK helper, with worked examples.
 
 ---
 
@@ -63,7 +63,7 @@ To show a mass in kg, or power in MW, divide the on-chain number by `1_000_000_0
 
 ## See also
 
-- [Items, fuel and units reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/items-fuel-and-units.md) in builder-scaffold
+- [Items, fuel and units reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/items-fuel-and-units.md) in builder-scaffold
 - [What You Can Build](modularity-use-cases.md)
 - [Modular Architecture](modular-architecture.md)
 - [ADR-0005: Power network](https://github.com/evefrontier/world-contracts/blob/main/docs/adr/0005-onchain-power-network.md)

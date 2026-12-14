@@ -1,6 +1,6 @@
 # Gate
 
-<figure><img src="../../.gitbook/assets/Gate.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Gate.png" alt=""><figcaption></figcaption></figure>
 
 ## Introduction
 
@@ -18,7 +18,7 @@ When the owner configures an extension, the gate switches to a **permit-based** 
 2. Players must obtain a **jump permit** from that logic (e.g. by meeting a tribe check, paying a toll, or completing a bounty) before they can travel.
 3. The game validates the permit and allows the jump. Permits are tied to a route and an expiry time; a permit for Gate A ↔ Gate B works in both directions.
 
-For a full working example, see [builder-scaffold smart_gate](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/smart_gate).
+For a full working example, see [builder-scaffold smart_gate](https://github.com/evefrontier/builder-scaffold/tree/cycle-7/move-contracts/smart_gate_extension).
 
 ## Linking Gates
 
@@ -35,5 +35,5 @@ Build and test a custom smart gate end-to-end: [Build Guide](./build.md)
 **Reference:**
 - [world-contracts](https://github.com/evefrontier/world-contracts) — EVE Frontier Sui Move contracts
 - [gate.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/assemblies/gate.move) — core gate module
-- [builder-scaffold smart_gate](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/smart_gate) — example gate extension
+- [builder-scaffold smart_gate](https://github.com/evefrontier/builder-scaffold/tree/cycle-7/move-contracts/smart_gate_extension) — example gate extension
 - [contracts/world](https://github.com/evefrontier/world-contracts/tree/main/contracts/world) — world contract package

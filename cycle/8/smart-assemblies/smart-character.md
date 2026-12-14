@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Smart Character](../../../smart-assemblies/smart-character.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: a character is an entity with an `Identity` component; check how players and dApps find it.
+This page is a copy of [Smart Character](../../7/smart-assemblies/smart-character.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: a character is an entity with an `Identity` component; check how players and dApps find it.
 {% endhint %}
 
 

@@ -8,8 +8,8 @@ The trading post tutorial shows you how to turn a storage structure into a **tra
 
 **The walkthrough and the code are in builder-scaffold:**
 
-- [Read the tutorial](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/TUTORIAL.md)
-- [Browse the code](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/examples/trading-post)
+- [Read the tutorial](https://github.com/evefrontier/builder-scaffold/blob/main/examples/trading-post/TUTORIAL.md)
+- [Browse the code](https://github.com/evefrontier/builder-scaffold/tree/main/examples/trading-post)
 
 This page tells you what the tutorial covers, so you can decide whether it's the right place to start.
 
@@ -76,7 +76,7 @@ More ideas are on [What You Can Build](modularity-use-cases.md).
 
 ## See also
 
-- [The trading post tutorial in builder-scaffold](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/examples/trading-post/TUTORIAL.md)
+- [The trading post tutorial in builder-scaffold](https://github.com/evefrontier/builder-scaffold/blob/main/examples/trading-post/TUTORIAL.md)
 - [Modular Architecture](modular-architecture.md)
 - [What You Can Build](modularity-use-cases.md)
 - [Items, Fuel and Units](items-fuel-and-units.md)

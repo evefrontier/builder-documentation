@@ -5,7 +5,7 @@ Step-by-step instructions for building a custom Storage Unit extension. For conc
 ## Prerequisites
 
 - Follow [environment-setup](../../quickstart/environment-setup.md)
-- For typed-witness and publish flow, see the [Gate build guide](../gate/build.md) and [builder-scaffold](https://github.com/evefrontier/builder-scaffold) — use them as the source of truth for setup and build steps.
+- For typed-witness and publish flow, see the [Gate build guide](../gate/build.md) and [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-7) — use them as the source of truth for setup and build steps.
 
 ## High-level steps
 
@@ -82,12 +82,12 @@ public fun withdraw_by_owner<T: key>(
 ): Item
 ```
 
-Example use cases: vending machine (pay then withdraw), trade hub, gated access. See [builder-scaffold storage unit extension](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/storage_unit_extension) for a working example.
+Example use cases: vending machine (pay then withdraw), trade hub, gated access. See [builder-scaffold storage unit extension](https://github.com/evefrontier/builder-scaffold/tree/cycle-7/move-contracts/storage_unit_extension) for a working example.
 
 ## Reference
 
 - [world-contracts](https://github.com/evefrontier/world-contracts) — EVE Frontier Sui Move contracts
 - [storage_unit.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/assemblies/storage_unit.move) — core storage unit module
 - [inventory.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/primitives/inventory.move) — inventory primitives
-- [builder-scaffold storage_unit_extension](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/storage_unit_extension) — example extension
+- [builder-scaffold storage_unit_extension](https://github.com/evefrontier/builder-scaffold/tree/cycle-7/move-contracts/storage_unit_extension) — example extension
 - [contracts/world](https://github.com/evefrontier/world-contracts/tree/main/contracts/world) — world contract package

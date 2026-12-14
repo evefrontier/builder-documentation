@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Build a Custom Storage Unit Extension](../../../../smart-assemblies/storage-unit/build.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: extensions become requirement types on actions (see [What You Can Build](../../smart-contracts/modularity-use-cases.md)).
+This page is a copy of [Build a Custom Storage Unit Extension](../../../7/smart-assemblies/storage-unit/build.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: extensions become requirement types on actions (see [What You Can Build](../../smart-contracts/modularity-use-cases.md)).
 {% endhint %}
 
 
@@ -12,7 +12,7 @@ Step-by-step instructions for building a custom Storage Unit extension. For conc
 ## Prerequisites
 
 - Follow [environment-setup](../../quickstart/environment-setup.md)
-- For typed-witness and publish flow, see the [Gate build guide](../../../../smart-assemblies/gate/build.md) and [builder-scaffold](https://github.com/evefrontier/builder-scaffold) — use them as the source of truth for setup and build steps.
+- For typed-witness and publish flow, see the [Gate build guide](../../../7/smart-assemblies/gate/build.md) and [builder-scaffold](https://github.com/evefrontier/builder-scaffold) — use them as the source of truth for setup and build steps.
 
 ## High-level steps
 
@@ -89,12 +89,12 @@ public fun withdraw_by_owner<T: key>(
 ): Item
 ```
 
-Example use cases: vending machine (pay then withdraw), trade hub, gated access. See [builder-scaffold storage unit extension](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/storage_unit_extension) for a working example.
+Example use cases: vending machine (pay then withdraw), trade hub, gated access. See [builder-scaffold storage unit extension](https://github.com/evefrontier/builder-scaffold/tree/cycle-7/move-contracts/storage_unit_extension) for a working example.
 
 ## Reference
 
 - [world-contracts](https://github.com/evefrontier/world-contracts) — EVE Frontier Sui Move contracts
 - [storage_unit.move](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/assemblies/storage_unit.move) — core storage unit module
 - [inventory.move](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/primitives/inventory.move) — inventory primitives
-- [builder-scaffold storage_unit_extension](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/storage_unit_extension) — example extension
+- [builder-scaffold storage_unit_extension](https://github.com/evefrontier/builder-scaffold/tree/cycle-7/move-contracts/storage_unit_extension) — example extension
 - [contracts/world](https://github.com/evefrontier/world-contracts/tree/v0/contracts/world) — world contract package

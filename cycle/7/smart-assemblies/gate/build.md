@@ -5,7 +5,7 @@ End-to-end build guide: write a gate extension, publish it, and test the complet
 ## Prerequisites
 
 - Follow [environment-setup](../../quickstart/environment-setup.md)
-- Complete step-by-step instructions: [builder-scaffold builder-flow](https://github.com/evefrontier/builder-scaffold/blob/main/docs/builder-flow.md)
+- Complete step-by-step instructions: [builder-scaffold builder-flow](https://github.com/evefrontier/builder-scaffold/blob/cycle-7/docs/builder-flow.md)
 
 ## Gate API
 
@@ -210,5 +210,5 @@ See the [Gate API](#gate-api) above for the full function signatures.
 
 - [world-contracts](https://github.com/evefrontier/world-contracts) — EVE Frontier Sui Move contracts
 - [gate.move](https://github.com/evefrontier/world-contracts/blob/main/contracts/world/sources/assemblies/gate.move) — core gate module
-- [builder-scaffold smart_gate](https://github.com/evefrontier/builder-scaffold/tree/main/move-contracts/smart_gate) — example gate extension
+- [builder-scaffold smart_gate](https://github.com/evefrontier/builder-scaffold/tree/cycle-7/move-contracts/smart_gate_extension) — example gate extension
 - [contracts/world](https://github.com/evefrontier/world-contracts/tree/main/contracts/world) — world contract package

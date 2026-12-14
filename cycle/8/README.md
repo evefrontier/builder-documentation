@@ -1,7 +1,7 @@
 # Cycle 8
 
 {% hint style="warning" %}
-**Still in development, and not yet publicly deployed.** The pages in this section describe the new world contracts that EVE Frontier is moving to, currently planned for Cycle 8. Their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main), and may still change. Where these pages disagree with the code, the code is correct. The rest of this documentation describes the game as it runs today.
+**Still in development, and not yet publicly deployed.** The pages in this section describe the new world contracts that EVE Frontier is moving to, currently planned for Cycle 8. Their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main), and may still change. Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md) describes the game as it runs today.
 
 Currently the Cycle 8 contracts run on a **local network** only, which the examples in builder-scaffold start for you.
 {% endhint %}
@@ -35,14 +35,14 @@ You don't need to read everything before you start. If a word is new, look it up
 ### Comfortable with Sui, Move and React
 
 1. [What You Can Build](smart-contracts/modularity-use-cases.md), then [Modular Architecture](smart-contracts/modular-architecture.md) and [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md) for the model.
-2. Clone [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8) and run an example. Its [`docs/`](https://github.com/evefrontier/builder-scaffold/tree/cycle-8/docs) folder has the detailed reference: types, function signatures, events and how to write your own rules.
+2. Clone [builder-scaffold](https://github.com/evefrontier/builder-scaffold) and run an example. Its [`docs/`](https://github.com/evefrontier/builder-scaffold/tree/main/docs) folder has the detailed reference: types, function signatures, events and how to write your own rules.
 
 ### Building with an AI agent
 
 If you use an AI agent such as Claude, at any level of experience. [Building with an AI Agent](building-with-an-ai-agent.md) has the full setup, example prompts and safety advice; in short:
 
 1. Read [What You Can Build](smart-contracts/modularity-use-cases.md) first. Knowing what's possible, and what isn't yet, helps you ask for the right things.
-2. Clone [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8) and open it in your agent. Its `AGENTS.md` tells the agent how the repository works, where the examples and reference are, and how to test a change.
+2. Clone [builder-scaffold](https://github.com/evefrontier/builder-scaffold) and open it in your agent. Its `AGENTS.md` tells the agent how the repository works, where the examples and reference are, and how to test a change.
 3. Describe what you want in game terms, for example "a shop that sells 1 part for 20 EVE, only to characters on my list". Ask the agent to explain what it builds, and to run it on the local network first.
 
 If you're new to blockchain, ask your agent to explain anything you don't follow, using these pages as the source.
@@ -56,7 +56,7 @@ If you're new to blockchain, ask your agent to explain anything you don't follow
 ## Where things are
 
 - **This documentation** explains the ideas: what you can build, how it works, and what to know before you start.
-- **[builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8)** has the detail: runnable examples with step-by-step tutorials, and the reference for every function, event and SDK helper.
+- **[builder-scaffold](https://github.com/evefrontier/builder-scaffold)** has the detail: runnable examples with step-by-step tutorials, and the reference for every function, event and SDK helper.
 
 ## Terminology
 

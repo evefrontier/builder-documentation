@@ -20,11 +20,11 @@ Use the EVE Frontier builder-scaffold localnet setup:
 
 ```bash
 mkdir -p workspace && cd workspace
-git clone https://github.com/evefrontier/builder-scaffold.git
+git clone -b cycle-7 https://github.com/evefrontier/builder-scaffold.git
 cd builder-scaffold/docker
 ```
 
-2. Follow the instructions in the [localnet-setup/docker](https://github.com/evefrontier/builder-scaffold/blob/main/docker/readme.md) directory.
+2. Follow the instructions in the [localnet-setup/docker](https://github.com/evefrontier/builder-scaffold/blob/cycle-7/docker/readme.md) directory.
 
 This gives you a pre-configured Sui localnet and development environment without installing Sui CLI, WSL, or platform-specific tools.
 

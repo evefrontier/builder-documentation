@@ -5,7 +5,7 @@ Step-by-step instructions for building a custom Turret extension that controls t
 ## Prerequisites
 
 - Follow [environment-setup](../../quickstart/environment-setup.md)
-- For the same typed-witness and publish flow (authorize extension, game calls into your package), see the [Gate build guide](../gate/build.md) and [builder-scaffold](https://github.com/evefrontier/builder-scaffold), use them as the source of truth for setup and build steps.
+- For the same typed-witness and publish flow (authorize extension, game calls into your package), see the [Gate build guide](../gate/build.md) and [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-7), use them as the source of truth for setup and build steps.
 
 ## High-level steps
 

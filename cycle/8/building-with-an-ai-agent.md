@@ -25,7 +25,7 @@ The Cycle 8 contracts are still in development and not yet publicly deployed, so
 1. **Clone builder-scaffold** and open it in your agent:
 
    ```bash
-   git clone -b cycle-8 https://github.com/evefrontier/builder-scaffold.git
+   git clone https://github.com/evefrontier/builder-scaffold.git
    cd builder-scaffold
    ```
 
@@ -36,7 +36,7 @@ The Cycle 8 contracts are still in development and not yet publicly deployed, so
    - [`llms.txt`](https://docs.evefrontier.com/llms.txt) lists every page;
    - agents that support MCP can search and read the docs through its [MCP server](https://docs.evefrontier.com/~gitbook/mcp).
 
-   The documentation covers both the game as it runs today and Cycle 8. Tell your agent to use the pages under `/cycle/8/` and builder-scaffold's `cycle-8` branch.
+   The documentation covers both Cycle 7, the game as it runs today, under `/cycle/7/`, and Cycle 8 under `/cycle/8/`. Tell your agent to use the pages under `/cycle/8/`.
 
 4. **Run an example first.** Ask the agent to start the local network and run the trading post example. That checks your setup works before you build anything of your own.
 
@@ -76,4 +76,4 @@ The Cycle 8 contracts are still in development and not yet publicly deployed, so
 - [What You Can Build](smart-contracts/modularity-use-cases.md)
 - [Concepts Primer](concepts.md)
 - [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md)
-- [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8)
+- [builder-scaffold](https://github.com/evefrontier/builder-scaffold)

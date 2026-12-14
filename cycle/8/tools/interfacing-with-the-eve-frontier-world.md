@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Interfacing with the EVE Frontier World](../../../tools/interfacing-with-the-eve-frontier-world.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: use the world SDK and the request flow (`interact` … `complete_request`); update the sponsored transaction example.
+This page is a copy of [Interfacing with the EVE Frontier World](../../7/tools/interfacing-with-the-eve-frontier-world.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: use the world SDK and the request flow (`interact` … `complete_request`); update the sponsored transaction example.
 {% endhint %}
 
 
@@ -175,7 +175,7 @@ State changes emit events on transactions. Query them by type through Sui's [Gra
 }
 ```
 
-We use GraphQL for events and gRPC for reading objects. Every Cycle 8 event is listed in builder-scaffold's [events reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/events.md).
+We use GraphQL for events and gRPC for reading objects. Every Cycle 8 event is listed in builder-scaffold's [events reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/events.md).
 
 World events include inventory changes, power and fuel changes, and killmails. Store and subscribe to events off-chain for dashboards, analytics, or game services.
 
@@ -186,4 +186,4 @@ World events include inventory changes, power and fuel changes, and killmails. S
 - **TypeScript** — [SuiGrpcClient](https://sdk.mystenlabs.com/typescript) for objects and transactions.
 - **GraphQL** — [Query by type, owner, or filters](https://docs.sui.io/guides/developer/accessing-data/query-with-graphql); [Testnet IDE](https://graphql.testnet.sui.io/graphql).
 - **gRPC** — [Higher throughput and streaming](https://docs.sui.io/guides/developer/accessing-data/grpc-overview) (requires gRPC-enabled full node).
-- **Events** — [GraphQL `events` queries](https://docs.sui.io/guides/developer/accessing-data/query-with-graphql); see the [events reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/events.md).
+- **Events** — [GraphQL `events` queries](https://docs.sui.io/guides/developer/accessing-data/query-with-graphql); see the [events reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/events.md).

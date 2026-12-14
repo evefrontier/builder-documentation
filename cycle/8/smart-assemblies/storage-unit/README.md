@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Storage Unit](../../../../smart-assemblies/storage-unit/README.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: storage is the `Inventory` module; items are found by variant (see [Items, Fuel and Units](../../smart-contracts/items-fuel-and-units.md)).
+This page is a copy of [Storage Unit](../../../7/smart-assemblies/storage-unit/README.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: storage is the `Inventory` module; items are found by variant (see [Items, Fuel and Units](../../smart-contracts/items-fuel-and-units.md)).
 {% endhint %}
 
 
@@ -45,7 +45,7 @@ The owner can deploy custom rules (a [Move contract](https://github.com/evefront
 - **Gated access** — only characters that meet certain conditions can deposit or withdraw.
 - **Extension-to-owned** — the extension can deposit items into a specific player’s owned inventory (e.g. async delivery, guild hangars, rewards); the recipient does not need to be the transaction sender.
 
-The extension uses the same pattern as the [Gate](../../../../smart-assemblies/gate/README.md): the owner authorizes a contract type on the storage unit, and that contract’s logic runs when players interact. For API details and build steps, see the [Storage Unit Build Guide](build.md).
+The extension uses the same pattern as the [Gate](../../../7/smart-assemblies/gate/README.md): the owner authorizes a contract type on the storage unit, and that contract’s logic runs when players interact. For API details and build steps, see the [Storage Unit Build Guide](build.md).
 
 ## Next Steps
 

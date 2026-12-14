@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Introduction to Smart Contracts in EVE Frontier](../../../smart-contracts/introduction-to-smart-contracts.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: introduce the modular contracts and point to the Cycle 8 pages.
+This page is a copy of [Introduction to Smart Contracts in EVE Frontier](../../7/smart-contracts/introduction-to-smart-contracts.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: introduce the modular contracts and point to the Cycle 8 pages.
 {% endhint %}
 
 

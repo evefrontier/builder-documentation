@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Move Patterns in Frontier](../../../smart-contracts/move-patterns-in-frontier.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: replace the `network_node` and `OwnerCap` examples with Cycle 8 ones (requests are the main hot potato).
+This page is a copy of [Move Patterns in Frontier](../../7/smart-contracts/move-patterns-in-frontier.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: replace the `network_node` and `OwnerCap` examples with Cycle 8 ones (requests are the main hot potato).
 {% endhint %}
 
 

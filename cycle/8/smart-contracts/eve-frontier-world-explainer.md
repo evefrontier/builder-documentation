@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [EVE Frontier World Explainer](../../../smart-contracts/eve-frontier-world-explainer.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: rewrite around entities, components and actions; gates, turrets and network nodes are gone (see [Modular Architecture](modular-architecture.md)).
+This page is a copy of [EVE Frontier World Explainer](../../7/smart-contracts/eve-frontier-world-explainer.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: rewrite around entities, components and actions; gates, turrets and network nodes are gone (see [Modular Architecture](modular-architecture.md)).
 {% endhint %}
 
 
@@ -162,7 +162,7 @@ To support mechanics that require information asymmetry (e.g., hidden bases):
 - [Move Patterns in Frontier](move-patterns-in-frontier.md) — Key patterns used in the world contracts.
 
 **Start Building** :
-- Assembly-specific build guides: [Storage Unit](../smart-assemblies/storage-unit/README.md), [Gate](../../../smart-assemblies/gate/README.md), [Turret](../../../smart-assemblies/turret/README.md) 
+- Assembly-specific build guides: [Storage Unit](../smart-assemblies/storage-unit/README.md), [Gate](../../7/smart-assemblies/gate/README.md), [Turret](../../7/smart-assemblies/turret/README.md) 
 - [Interfacing with the EVE Frontier World](../tools/interfacing-with-the-eve-frontier-world.md) — How to read and write on-chain state.
 
 **Reference** 

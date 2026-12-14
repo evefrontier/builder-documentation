@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [World contract upgrades](../../../tools/world-upgrades.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: new release tags and per-package MVR names.
+This page is a copy of [World contract upgrades](../../7/tools/world-upgrades.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: new release tags and per-package MVR names.
 {% endhint %}
 
 

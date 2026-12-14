@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [Getting Started](../../../dapps/builder-dapps-quick-start.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: dapp-kit 0.2 and the new contracts.
+This page is a copy of [Getting Started](../../7/dapps/builder-dapps-quick-start.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: dapp-kit 0.2 and the new contracts.
 {% endhint %}
 
 
@@ -54,12 +54,12 @@ pnpm dev
 ### Step 5: Open http://localhost:5173/ to view your dApp.
 You should now be able to view the dApp in your browser.
 
-![dapp starter screen](../../../dapps/images/dapp-starter-screen.png)
+![dapp starter screen](../../7/dapps/images/dapp-starter-screen.png)
 
 Click on "Connect wallet" to see your wallet connected to the dApp.
 
 
-![Alt text](../../../dapps/images/dapp-starter-connected.png)
+![Alt text](../../7/dapps/images/dapp-starter-connected.png)
 
 ### Step 6: Production 
 When you're ready to deploy to production, create a minified bundle.

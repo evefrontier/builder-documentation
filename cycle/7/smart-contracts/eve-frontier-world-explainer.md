@@ -1,6 +1,6 @@
 # EVE Frontier World Explainer
 
-<figure><img src="../.gitbook/assets/banner4.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/banner4.png" alt=""><figcaption></figcaption></figure>
 
 The EVE Frontier world runs on [Sui](https://sui.io/) as Move smart contracts that define in-game structures, physics, and rules. The design stresses **composition over inheritance**: small building blocks combine into assemblies, which players can extend with custom logic.
 

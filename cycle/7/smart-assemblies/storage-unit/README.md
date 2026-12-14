@@ -1,6 +1,6 @@
 # Storage Unit
 
-<figure><img src="../../.gitbook/assets/SSU.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/SSU.png" alt=""><figcaption></figcaption></figure>
 
 ## Introduction
 

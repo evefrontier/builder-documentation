@@ -3,12 +3,12 @@
 {% hint style="warning" %}
 This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development and not yet publicly deployed. Names and details may still change. Where this page disagrees with the code, the code is correct.
 
-Currently the Cycle 8 contracts run on a **local network** only: the examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/cycle-8) start one with the contracts already deployed. When Cycle 8 reaches **Stillness**, the game's server on Sui testnet, its packages will be published under [MVR](https://www.moveregistry.com/) names such as `@evefrontier/world-core`.
+Currently the Cycle 8 contracts run on a **local network** only: the examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold) start one with the contracts already deployed. When Cycle 8 reaches **Stillness**, the game's server on Sui testnet, its packages will be published under [MVR](https://www.moveregistry.com/) names such as `@evefrontier/world-core`.
 {% endhint %}
 
 This page explains how the Cycle 8 world contracts are put together: what a ship or structure is on-chain, and how its actions and rules work. To see what that lets you build, start with [What You Can Build](modularity-use-cases.md).
 
-**The detail is in builder-scaffold:** the [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/architecture.md) has the types, function signatures, a complete worked example and how to build the transactions. [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/writing-rules.md) shows how to write a rule of your own.
+**The detail is in builder-scaffold:** the [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md) has the types, function signatures, a complete worked example and how to build the transactions. [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/main/docs/writing-rules.md) shows how to write a rule of your own.
 
 ---
 
@@ -122,7 +122,7 @@ Because behaviour lives in components and actions, most changes never touch the 
 
 ## See also
 
-- [Architecture reference](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/architecture.md) and [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/cycle-8/docs/writing-rules.md) in builder-scaffold
+- [Architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md) and [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/main/docs/writing-rules.md) in builder-scaffold
 - [What You Can Build](modularity-use-cases.md)
 - [Items, Fuel and Units](items-fuel-and-units.md)
 - [Tutorial: Trade at a Trading Post](tutorial-trading-post.md)

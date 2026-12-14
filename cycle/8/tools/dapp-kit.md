@@ -3,7 +3,7 @@
 {% hint style="danger" %}
 **⚠️ NOT YET UPDATED FOR CYCLE 8**
 
-This page is a copy of [@evefrontier/dapp-kit](../../../tools/dapp-kit.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: dapp-kit 0.2; `Assemblies` and `AssemblyType` are removed.
+This page is a copy of [@evefrontier/dapp-kit](../../7/tools/dapp-kit.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: dapp-kit 0.2; `Assemblies` and `AssemblyType` are removed.
 {% endhint %}
 
 
