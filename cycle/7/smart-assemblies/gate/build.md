@@ -1,5 +1,9 @@
 # Build a Custom Smart Gate
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../../8/README.md).
+{% endhint %}
+
 End-to-end build guide: write a gate extension, publish it, and test the complete jump flow. For concepts and behaviour, see the [Gate README](./README.md).
 
 ## Prerequisites

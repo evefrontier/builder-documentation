@@ -26,7 +26,7 @@
   * [World upgrades](cycle/8/tools/world-upgrades.md)
   * [dApp kit](cycle/8/tools/dapp-kit.md)
 
-## Cycle 7
+## Cycle 7 (historic)
 
 * [Cycle 7](cycle/7/README.md)
   * [Smart Infrastructure](cycle/7/smart-infrastructure.md)

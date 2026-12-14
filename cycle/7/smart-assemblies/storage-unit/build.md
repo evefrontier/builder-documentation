@@ -1,5 +1,9 @@
 # Build a Custom Storage Unit Extension
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../../8/README.md).
+{% endhint %}
+
 Step-by-step instructions for building a custom Storage Unit extension. For concepts and design, see the [Storage Unit README](./README.md).
 
 ## Prerequisites

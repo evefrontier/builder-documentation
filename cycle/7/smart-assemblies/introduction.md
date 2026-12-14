@@ -2,6 +2,10 @@
 
 # Introduction to Modding Smart Assemblies
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../8/README.md).
+{% endhint %}
+
 Some EVE Frontier smart assemblies are **programmable** — you can customize their in-game behavior by deploying custom Move contracts.
 
 <!-- TODO: Add a high level builder journey, eg: if you are builder interested in building smart contracts check out .. 

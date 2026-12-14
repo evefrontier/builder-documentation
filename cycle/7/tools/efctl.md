@@ -1,5 +1,9 @@
 # efctl (community)
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../8/README.md).
+{% endhint %}
+
 **[efctl](https://frontier.scetrov.live/links/efctl/)** is a community-built CLI that automates the full builder-scaffold setup: bringing up the local EVE Frontier environment, deploying world contracts and smart gates, and tearing it down. Use it when you want a single-command workflow instead of following the manual Docker or Host flow.
 
 efctl is built and maintained by a community member; see [efctl](https://frontier.scetrov.live/links/efctl/) for source and docs.

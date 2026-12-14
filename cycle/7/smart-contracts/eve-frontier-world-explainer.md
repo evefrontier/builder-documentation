@@ -1,5 +1,9 @@
 # EVE Frontier World Explainer
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../8/README.md).
+{% endhint %}
+
 <figure><img src="../../../.gitbook/assets/banner4.png" alt=""><figcaption></figcaption></figure>
 
 The EVE Frontier world runs on [Sui](https://sui.io/) as Move smart contracts that define in-game structures, physics, and rules. The design stresses **composition over inheritance**: small building blocks combine into assemblies, which players can extend with custom logic.

@@ -1,5 +1,9 @@
 # Object Model
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../8/README.md).
+{% endhint %}
+
 All game resources exist both in-game and on-chain. This section explains how in-game items are deterministically mapped to Sui objects.
 
 ## Items

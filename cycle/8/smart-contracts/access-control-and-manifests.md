@@ -44,6 +44,7 @@ Whoever holds a manifest's capability can delete the manifest, and so can the ga
 | `OperateModule` | Switch a module on or off, and set its priority | Any app |
 | `CargoIn`, `CargoOut` | Move items into or out of storage, between ships and structures | Any app |
 | `Refuel` | Put fuel in | The game client |
+| `Dock` | Dock a ship at the structure | The game client |
 | `GameCargoIn`, `GameCargoOut` | Move items between the game and on-chain storage | The game client |
 
 The game client sends its own actions and pays their gas, so those can be shared with a manifest or with anyone, but not with a rule you've written yourself.

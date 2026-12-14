@@ -36,7 +36,7 @@ Cycle 8's world contracts are deployed, and you can use them on a server where C
    - [`llms.txt`](https://docs.evefrontier.com/llms.txt) lists every page;
    - agents that support MCP can search and read the docs through its [MCP server](https://docs.evefrontier.com/~gitbook/mcp).
 
-   The documentation covers both Cycle 8, under `/cycle/8/`, and the previous cycle, Cycle 7, under `/cycle/7/`. Tell your agent to use the pages under `/cycle/8/`.
+   The documentation covers both Cycle 8, under `/cycle/8/`, and Cycle 7, which has ended, under `/cycle/7/`. Tell your agent to use the pages under `/cycle/8/`.
 
 4. **Run an example first.** Ask the agent to start the local network and run the trading post example. That checks your setup works before you build anything of your own.
 

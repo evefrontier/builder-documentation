@@ -1,5 +1,9 @@
 # Introduction to Smart Contracts in EVE Frontier
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../8/README.md).
+{% endhint %}
+
 ## What are Smart Contracts?
 
 Smart contracts are programs that execute on the blockchain. They enforce persistent rules, manage assets, automate actions, and run shared logic in a secure, deterministic, and verifiable way. In EVE Frontier, smart contracts are the foundation for Smart Assembly functionality and on-chain business logic. Contracts are written in [Move](https://docs.sui.io/concepts/sui-move-concepts) and deployed to [Sui](https://sui.io/).

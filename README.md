@@ -6,7 +6,7 @@
 In **EVE Frontier**, survival is only the starting point. What truly defines this next generation sandbox is the unprecedented agency it gives to Builders, creators, and developers. Frontier expands on decades of EVE design philosophy, player-driven economies, emergent gameplay, and systemic depth, and pushes it into a new era of openness, modularity, and community-driven evolution.
 
 {% hint style="info" %}
-**New in Cycle 8: modular assemblies.** The world contracts are rebuilt so that every assembly is made up of modules, and builders add their own rules to its actions. Gates, turrets and network nodes are not part of the Cycle 8 contracts. To start building, read [Cycle 8](cycle/8/README.md). [Cycle 7](cycle/7/README.md) describes the previous cycle.
+**New in Cycle 8: modular assemblies.** The world contracts are rebuilt so that every assembly is made up of modules, and builders add their own rules to its actions. Gates, turrets and network nodes are not part of the Cycle 8 contracts. To start building, read [Cycle 8](cycle/8/README.md). [Cycle 7](cycle/7/README.md), which has ended, is kept for reference.
 {% endhint %}
 
 ## A Sandbox Where Builders Shape the Universe

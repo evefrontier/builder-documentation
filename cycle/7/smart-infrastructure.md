@@ -1,5 +1,9 @@
 # Smart Infrastructure
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../8/README.md).
+{% endhint %}
+
 <figure><img src="../../.gitbook/assets/banner5.png" alt=""><figcaption></figcaption></figure>
 
 **Smart Infrastructure** in EVE Frontier transforms the game world into a truly programmable sandbox. As a builder, you’re empowered to create, extend, and customize persistent in-game structures (Smart Assemblies) using modern on-chain technology—centered now on the Sui blockchain and its language, Move.

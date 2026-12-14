@@ -1,5 +1,9 @@
 # Build a Custom Turret Extension
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../../8/README.md).
+{% endhint %}
+
 Step-by-step instructions for building a custom Turret extension that controls target priority. For concepts and behaviour, see the [Turret README](./README.md).
 
 ## Prerequisites

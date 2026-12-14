@@ -1,5 +1,9 @@
 # @evefrontier/dapp-kit
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../8/README.md).
+{% endhint %}
+
 > React SDK for building EVE Frontier dApps on the Sui blockchain
 
 **Full API documentation (TypeDoc): [http://sui-docs.evefrontier.com/](http://sui-docs.evefrontier.com/)**

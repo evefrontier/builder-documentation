@@ -1,7 +1,7 @@
 # Cycle 8
 
 {% hint style="warning" %}
-**Still in development.** Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change. The pages in this section describe them, and their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main). Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md) describes the previous cycle.
+**Still in development.** Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change. The pages in this section describe them, and their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main). Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md), which has ended, is kept for reference.
 
 The examples in builder-scaffold run on a **local network**, which they start for you.
 {% endhint %}
@@ -10,12 +10,13 @@ The examples in builder-scaffold run on a **local network**, which they start fo
 
 In Cycle 8, the world contracts are rebuilt around **modular assemblies**. In the repository these are called the v1 world contracts.
 
-- **One kind of on-chain object.** Today, each assembly type (storage unit, gate, turret, network node) has its own contract. In Cycle 8, every assembly is the same kind of object, made up of modules such as storage or a power grid.
-- **Actions are lists of rules.** Each module offers actions, such as depositing an item or switching a module on. An action is a list of rules that must all be met, and an owner can change an action's rules without publishing new code.
-- **Builders write rules, not whole assemblies.** You add your own rules to actions on structures you own, for example an allowlist or a fee. The game installs the modules.
-- **Storage and power.** Inventories and the power grid with its fuel are on-chain. Gates, turrets and network nodes are not part of the Cycle 8 contracts.
-- **Sharing.** An owner can let other players use their ship or structure, through shared lists of characters called manifests.
-- **Items and amounts.** Items are identified by type and variant, and amounts use a single base unit.
+- **One kind of on-chain object.** In Cycle 7, each assembly type (storage unit, gate, turret, network node) had its own contract. In Cycle 8, every assembly is the same kind of object, made up of modules such as storage or a power grid. See [Modular Architecture](smart-contracts/modular-architecture.md).
+- **Actions are lists of rules.** Each module offers actions, such as depositing an item or switching a module on. An action is a list of rules that must all be met, and an owner can change an action's rules without publishing new code. See [How an action runs](smart-contracts/modular-architecture.md#how-an-action-runs).
+- **Builders write rules, not whole assemblies.** You add your own rules to actions on structures you own, for example an allowlist or a fee. The game installs the modules. See [What You Can Build](smart-contracts/modularity-use-cases.md).
+- **Storage and power.** Inventories and the power grid with its fuel are on-chain. A player moves items from the game into a ship's or structure's on-chain storage, and from then on contracts can count and move them. Gates, turrets and network nodes are not part of the Cycle 8 contracts. See [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md).
+- **Sharing.** An owner can let other players use their ship or structure, through shared lists of characters called manifests. See [Access Control and Manifests](smart-contracts/access-control-and-manifests.md).
+- **Docking.** A ship must be docked at a structure to trade with it. Players dock in the game, and the game records it on-chain. Docking at a structure is also one of the permissions its owner can share. See [What can be shared](smart-contracts/access-control-and-manifests.md#what-can-be-shared).
+- **Items and amounts.** Items are identified by type and variant, and amounts use a single base unit. See [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md).
 
 ---
 
@@ -92,4 +93,4 @@ dApps and tools:
 16. [World Upgrades](tools/world-upgrades.md): how the world packages are upgraded, and what that means for you.
 17. [dApp Kit](tools/dapp-kit.md): the `@evefrontier/dapp-kit` library.
 
-Gates, turrets and network nodes are not part of the Cycle 8 contracts, so they have no Cycle 8 pages. [Cycle 7](../7/README.md) describes them.
+Gates, turrets and network nodes are not part of the Cycle 8 contracts, so they have no Cycle 8 pages. [Cycle 7](../7/README.md), which has ended, describes them.

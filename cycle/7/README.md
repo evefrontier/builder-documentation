@@ -1,10 +1,10 @@
 # Cycle 7
 
-{% hint style="info" %}
-The pages in this section describe the world contracts of the previous cycle, Cycle 7. For the game as it runs today, read [Cycle 8](../8/README.md).
+{% hint style="warning" %}
+**Cycle 7 has ended.** The pages in this section describe the world contracts of the previous cycle, Cycle 7. They are kept for reference and no longer match the game. For the game as it runs today, read [Cycle 8](../8/README.md).
 {% endhint %}
 
-In Cycle 7, each kind of assembly has its own contract: storage units, gates, turrets and network nodes. Builders change how an assembly behaves by writing an extension for it and authorizing it on assemblies they own.
+In Cycle 7, each kind of assembly had its own contract: storage units, gates, turrets and network nodes. Builders changed how an assembly behaved by writing an extension for it and authorizing it on assemblies they owned.
 
 ## Start here
 

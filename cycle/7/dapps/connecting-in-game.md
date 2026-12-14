@@ -1,5 +1,9 @@
 # Navigating the dApp In-Game
 
+{% hint style="warning" %}
+**Cycle 7 has ended.** This page describes the previous cycle and is kept for reference. It no longer matches the game. For the game as it runs today, read [Cycle 8](../../8/README.md).
+{% endhint %}
+
 Every Assembly has a Base dApp. This base dApp lets you configure properties of smart assemblies that you own or interact with, and view aspects of others' Assemblies.
 
 1. In the EVE Frontier game client, navigate to a built Assembly, such as a Network Node.
