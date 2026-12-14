@@ -1,7 +1,7 @@
 # Access Control and Manifests
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development. Names and details may still change. Where this page disagrees with the code, the code is correct.
+This page describes the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development, so details may still change. Where this page disagrees with the code, the code is correct.
 {% endhint %}
 
 Every ship and structure has one owner, but in Cycle 8 the owner doesn't have to do everything alone. They can share it: let their tribe refuel it and switch its power, let haulers move cargo, or open a shop counter to anyone. Sharing is set up on-chain, with no code, using **manifests** and each assembly's **policy**.

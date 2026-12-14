@@ -1,7 +1,7 @@
 # Cycle 8
 
 {% hint style="warning" %}
-**Still in development.** The pages in this section describe the world contracts the game runs in Cycle 8. Their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main), and may still change. Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md) describes the previous cycle.
+**Still in development.** Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change. The pages in this section describe them, and their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main). Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md) describes the previous cycle.
 
 The examples in builder-scaffold run on a **local network**, which they start for you.
 {% endhint %}

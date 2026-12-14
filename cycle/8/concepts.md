@@ -56,7 +56,7 @@ EVE Frontier runs on the [Sui](https://sui.io/) blockchain. You don't need to be
 
 ## Networks
 
-**Localnet.** A private Sui network that runs on your own computer, in Docker. It's free, fast and safe to experiment on, and you can reset it at any time. The examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold) start one with the world contracts already deployed. Currently the Cycle 8 contracts run on localnet only.
+**Localnet.** A private Sui network that runs on your own computer, in Docker. It's free, fast and safe to experiment on, and you can reset it at any time. The examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold) start one with the world contracts already deployed. You can use Cycle 8's contracts on a server where Cycle 8 is live. Until one is, the examples run on localnet only.
 
 **Testnet.** Sui's public test network. Its coins have no value.
 

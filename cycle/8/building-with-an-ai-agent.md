@@ -5,7 +5,7 @@ An AI coding agent, such as Claude Code, can read these docs and builder-scaffol
 It's for everyone. If you already build on Sui, an agent saves you time. If you're new to blockchain, it lets you build things you couldn't write yourself, as long as you know what to ask for and check what it does.
 
 {% hint style="warning" %}
-The Cycle 8 contracts are still in development, so details may still change. The examples run on a local network, so everything on this page happens on your own computer.
+Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change. The examples run on a local network, so everything on this page happens on your own computer.
 {% endhint %}
 
 ---
