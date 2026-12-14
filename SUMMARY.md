@@ -25,7 +25,7 @@
   * [Smart Character ⚠️](cycle/8/smart-assemblies/smart-character.md)
   * [Storage Unit ⚠️](cycle/8/smart-assemblies/storage-unit/README.md)
     * [Build ⚠️](cycle/8/smart-assemblies/storage-unit/build.md)
-  * [dApps Quick Start ⚠️](cycle/8/dapps/builder-dapps-quick-start.md)
+  * [dApps Quick Start](cycle/8/dapps/builder-dapps-quick-start.md)
   * [Connecting from an External Browser ⚠️](cycle/8/dapps/connecting-from-an-external-browser.md)
   * [Connecting In-Game ⚠️](cycle/8/dapps/connecting-in-game.md)
   * [Interfacing with the EVE Frontier World ⚠️](cycle/8/tools/interfacing-with-the-eve-frontier-world.md)

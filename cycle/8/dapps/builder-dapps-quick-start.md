@@ -1,69 +1,42 @@
-# Getting Started
+# dApps Quick Start
 
-{% hint style="danger" %}
-**⚠️ NOT YET UPDATED FOR CYCLE 8**
-
-This page is a copy of [Getting Started](../../7/dapps/builder-dapps-quick-start.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: dapp-kit 0.2 and the new contracts.
+{% hint style="info" %}
+Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
 {% endhint %}
 
+[builder-scaffold](https://github.com/evefrontier/builder-scaffold) has two places to start a dApp:
 
-EVE Frontier Builder Scaffold dApps are built with [Vite](https://vitejs.dev/), [Tailwind](https://tailwindcss.com/), [React Router](https://reactrouter.com/en/main), [Mysten Labs dApp Kit](https://sdk.mystenlabs.com/dapp-kit/) and [EVE Frontier Dapp Kit](https://sui-docs.evefrontier.com/). Before you begin:
+- **The dApp template**, in [`dapps/`](https://github.com/evefrontier/builder-scaffold/tree/main/dapps). It connects to EVE Vault and shows one world entity, such as a storage unit, with its owner, power and inventories. Use it as the start of your own dApp. It hasn't been run against Stillness yet.
+- **The trading post's dApp**, in [`examples/trading-post/dapp/`](https://github.com/evefrontier/builder-scaffold/tree/main/examples/trading-post/dapp). It's part of a full example that runs on a local network. [Tutorial: Trade at a Trading Post](../smart-contracts/tutorial-trading-post.md) walks through it.
 
-### Step 1: Install pre-requisites 
+Both use [`@evefrontier/dapp-kit`](https://sui-docs.evefrontier.com/) 0.2, the Cycle 8 version, with React, Vite and the [Mysten dApp Kit](https://sdk.mystenlabs.com/dapp-kit).
 
-```bash copy
-# PNPM
-curl -fsSL https://get.pnpm.io/install.sh | sh -
+## Before you begin
 
-# Node v22
-nvm use 22
-```
+- Set up the tools on [Environment Setup](../quickstart/environment-setup.md): Git, Node.js 26 or later and pnpm 12 or later.
+- Install [EVE Vault](../../../eve-vault/browser-extension.md), the wallet the dApps connect to.
 
-Also ensure that you have [EVE Vault](../../../eve-vault/browser-extension.md) installed.
+## Run the dApp template
 
-### Step 2: Setup local dApp
-Run these commands to set up your local development DApp:
-```bash copy
+```bash
 git clone https://github.com/evefrontier/builder-scaffold.git
 cd builder-scaffold/dapps
+cp .envsample .env
 pnpm install
-```
-
-### Step 3: Create a local `.env` by cloning the provided `.envsample`
-Change the .env variables to be:
-```bash copy
-# OPTIONAL Sui Object ID
-VITE_OBJECT_ID=
-
-# World package id and graphql endpoint
-## Stillness (TBA)
-VITE_EVE_WORLD_PACKAGE_ID=""
-## OR 
-## Utopia
-VITE_EVE_WORLD_PACKAGE_ID="0xd12a70c74c1e759445d6f209b01d43d860e97fcf2ef72ccbbd00afd828043f75"
-
-VITE_SUI_GRAPHQL_ENDPOINT="https://graphql.testnet.sui.io/graphql"
-```
-
-### Step 4: Start dApp 
-Start the dApp by using:
-```bash copy
 pnpm dev
 ```
 
-### Step 5: Open http://localhost:5173/ to view your dApp.
-You should now be able to view the dApp in your browser.
+Then open [http://localhost:5173](http://localhost:5173) and click **Connect Wallet** to connect EVE Vault.
 
-![dapp starter screen](../../7/dapps/images/dapp-starter-screen.png)
+## Settings
 
-Click on "Connect wallet" to see your wallet connected to the dApp.
+The template reads two settings from `.env`:
 
+| Setting | What it does |
+| --- | --- |
+| `VITE_OBJECT_ID` | The world entity to show. If it's empty, the dApp uses the `?itemId=` parameter in its URL. |
+| `VITE_EVE_WORLD_TIER` | Which game server's world packages to read. Leave it empty to read Stillness. |
 
-![Alt text](../../7/dapps/images/dapp-starter-connected.png)
+You don't set package IDs. In Cycle 8 the world is made up of several packages, such as `world-core` and `world-inventory`, and dapp-kit finds the right ones for the server through their [MVR](https://www.moveregistry.com/) names. When a package is upgraded, your dApp picks up the new version without a change to `.env`.
 
-### Step 6: Production 
-When you're ready to deploy to production, create a minified bundle.
-
-```bash copy
-pnpm build
-```
+The [template's readme](https://github.com/evefrontier/builder-scaffold/blob/main/dapps/readme.md) lists which dapp-kit hooks it uses and where, and how to build it for production with `pnpm build`.

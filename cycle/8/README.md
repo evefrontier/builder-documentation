@@ -83,7 +83,7 @@ These pages are copies of the current documentation, marked with a warning at th
 
 - Smart contracts: [Introduction to Smart Contracts](smart-contracts/introduction-to-smart-contracts.md), [EVE Frontier World Explainer](smart-contracts/eve-frontier-world-explainer.md), [Object Model](smart-contracts/object-model.md), [Ownership Model](smart-contracts/ownership-model.md), [Move Patterns in Frontier](smart-contracts/move-patterns-in-frontier.md)
 - Assemblies: [Introduction to Modding Smart Assemblies](smart-assemblies/introduction.md), [Smart Character](smart-assemblies/smart-character.md), [Storage Unit](smart-assemblies/storage-unit/README.md), [Build a Custom Storage Unit Extension](smart-assemblies/storage-unit/build.md)
-- dApps: [dApps Quick Start](dapps/builder-dapps-quick-start.md), [Connecting from an External Browser](dapps/connecting-from-an-external-browser.md), [Connecting In-Game](dapps/connecting-in-game.md)
+- dApps: [Connecting from an External Browser](dapps/connecting-from-an-external-browser.md), [Connecting In-Game](dapps/connecting-in-game.md)
 - Tools: [Interfacing with the EVE Frontier World](tools/interfacing-with-the-eve-frontier-world.md), [World upgrades](tools/world-upgrades.md), [dApp kit](tools/dapp-kit.md)
 
 Gates, turrets and network nodes are not part of the Cycle 8 contracts, so they have no Cycle 8 pages.
