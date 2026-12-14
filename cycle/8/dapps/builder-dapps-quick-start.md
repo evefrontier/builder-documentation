@@ -9,7 +9,7 @@ Cycle 8's world contracts are deployed, and you can use them on a server where C
 - **The dApp template**, in [`dapps/`](https://github.com/evefrontier/builder-scaffold/tree/main/dapps). It connects to EVE Vault and shows one world entity, such as a storage unit, with its owner, power and inventories. Use it as the start of your own dApp. It hasn't been run against Stillness yet.
 - **The trading post's dApp**, in [`examples/trading-post/dapp/`](https://github.com/evefrontier/builder-scaffold/tree/main/examples/trading-post/dapp). It's part of a full example that runs on a local network. [Tutorial: Trade at a Trading Post](../smart-contracts/tutorial-trading-post.md) walks through it.
 
-Both use [`@evefrontier/dapp-kit`](https://sui-docs.evefrontier.com/) 0.2, the Cycle 8 version, with React, Vite and the [Mysten dApp Kit](https://sdk.mystenlabs.com/dapp-kit).
+Both use React, Vite and the [Mysten dApp Kit](https://sdk.mystenlabs.com/dapp-kit). The template also uses [`@evefrontier/dapp-kit`](../tools/dapp-kit.md) 0.2, the Cycle 8 version, and the trading post's dApp uses the world SDK.
 
 ## Before you begin
 

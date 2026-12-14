@@ -66,24 +66,30 @@ Players build **assemblies**: **ships**, which fly, and **structures**, which do
 
 ## Pages in this section
 
-These pages are written for Cycle 8:
+Getting started:
 
 1. [Concepts Primer](concepts.md): the words these pages use, in game terms.
 2. [Building with an AI Agent](building-with-an-ai-agent.md): set up an agent, work with it, and stay safe.
 3. [Environment Setup](quickstart/environment-setup.md): the tools to install, where to get them, and how to check your setup.
 4. [What You Can Build](smart-contracts/modularity-use-cases.md): what the new contracts let you make, in plain words.
+
+Smart contracts:
+
 5. [Modular Architecture](smart-contracts/modular-architecture.md): entities, components, actions, requirements and requests.
 6. [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md): item variants, base units, fuel and power.
 7. [Tutorial: Trade at a Trading Post](smart-contracts/tutorial-trading-post.md): what the trading post example builds, and where to find it.
 8. [Access Control and Manifests](smart-contracts/access-control-and-manifests.md): share an assembly with your tribe, or open it to anyone.
+9. [Introduction to Smart Contracts](smart-contracts/introduction-to-smart-contracts.md): what runs on-chain, and where to go next.
+10. [Move Patterns in Frontier](smart-contracts/move-patterns-in-frontier.md): the Sui Move patterns you meet in the world contracts.
+11. [Smart Character](smart-assemblies/smart-character.md): what a character is on-chain, and how to find one.
 
-## Pages not yet updated for Cycle 8
+dApps and tools:
 
-These pages are copies of the current documentation, marked with a warning at the top. Each one still needs rewriting for Cycle 8.
+12. [dApps Quick Start](dapps/builder-dapps-quick-start.md): run the scaffold's dApp template.
+13. [Connecting from an External Browser](dapps/connecting-from-an-external-browser.md): open a dApp outside the game.
+14. [Connecting In-Game](dapps/connecting-in-game.md): open a dApp from an assembly in the game.
+15. [Interfacing with the EVE Frontier World](tools/interfacing-with-the-eve-frontier-world.md): read and write the world from scripts and dApps.
+16. [World Upgrades](tools/world-upgrades.md): how the world packages are upgraded, and what that means for you.
+17. [dApp Kit](tools/dapp-kit.md): the `@evefrontier/dapp-kit` library.
 
-- Smart contracts: [Introduction to Smart Contracts](smart-contracts/introduction-to-smart-contracts.md), [EVE Frontier World Explainer](smart-contracts/eve-frontier-world-explainer.md), [Object Model](smart-contracts/object-model.md), [Ownership Model](smart-contracts/ownership-model.md), [Move Patterns in Frontier](smart-contracts/move-patterns-in-frontier.md)
-- Assemblies: [Introduction to Modding Smart Assemblies](smart-assemblies/introduction.md), [Smart Character](smart-assemblies/smart-character.md), [Storage Unit](smart-assemblies/storage-unit/README.md), [Build a Custom Storage Unit Extension](smart-assemblies/storage-unit/build.md)
-- dApps: [Connecting from an External Browser](dapps/connecting-from-an-external-browser.md), [Connecting In-Game](dapps/connecting-in-game.md)
-- Tools: [Interfacing with the EVE Frontier World](tools/interfacing-with-the-eve-frontier-world.md), [World upgrades](tools/world-upgrades.md), [dApp kit](tools/dapp-kit.md)
-
-Gates, turrets and network nodes are not part of the Cycle 8 contracts, so they have no Cycle 8 pages.
+Gates, turrets and network nodes are not part of the Cycle 8 contracts, so they have no Cycle 8 pages. [Cycle 7](../7/README.md) describes them.

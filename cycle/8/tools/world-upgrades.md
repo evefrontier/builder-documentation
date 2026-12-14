@@ -1,89 +1,113 @@
-# World contract upgrades
+# World upgrades
 
-{% hint style="danger" %}
-**⚠️ NOT YET UPDATED FOR CYCLE 8**
-
-This page is a copy of [World contract upgrades](../../7/tools/world-upgrades.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: new release tags and per-package MVR names.
+{% hint style="info" %}
+Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
 {% endhint %}
 
-
-[EVE Frontier world-contracts](https://github.com/evefrontier/world-contracts) ships as versioned releases. Each **upgrade** creates a **new package object** (new address); older versions stay on-chain and stay callable.
-
----
-
-## How package upgrades work on Sui
-
-Read these in order:
-
-1. **[Object and package versioning](https://docs.sui.io/guides/developer/objects/versioning)** — User packages get a **new package ID per publish/upgrade**; the family is tied by **original ID** and **UpgradeCap**.
-2. **[Upgrading packages](https://docs.sui.io/build/package-upgrades)** — Compatibility rules, `UpgradeCap` / tickets, `sui client upgrade`, old packages remain on-chain.
-3. **[Move package management](https://docs.sui.io/guides/developer/sui-101/move-package-management)** — `published-at`, dependencies, upgraded dependencies.
+The world contracts are upgraded from time to time, to fix bugs or add features. This page explains how upgrades work on Sui, how the Cycle 8 world is split into packages, and what you need to do after an upgrade.
 
 ---
 
-## Using MVR (recommended for clients)
+## Package upgrades on Sui, in brief
 
-The [Move Registry (MVR)](https://docs.suins.io/move-registry) maps a **stable application name** to the **correct package address** for the network your client uses. After we publish an upgrade, you keep the same MVR name in config and tooling; resolution picks up the **latest** registered package for that name on **testnet** or **mainnet**, instead of chasing two hex IDs.
+On Sui, published code can't be changed. An **upgrade** publishes a new version of a package at a **new package ID**. The old versions stay on-chain. All the versions of a package belong to one family, tied together by its **original ID**: the ID of its first version.
 
-`@evefrontier/world`  : [https://www.moveregistry.com/package/@evefrontier/world?tab=versions](https://www.moveregistry.com/package/@evefrontier/world?tab=versions)
+Two things follow:
 
-Today this name resolves to our **testnet** deployment for Stillness server. When Stillness ships on mainnet and the registry is updated, the **same name** will resolve to the production package on mainnet and to the sandbox/testnet package when clients target testnet. 
+- **Calls** go to a version's own ID. New functions exist only in the newest version, so call the **latest** ID.
+- **Types** keep the original ID. A type is named after the package version that first defined it, so `<original ID>::entity::Entity` stays the same after any number of upgrades. Objects, events and type filters all use it.
 
-**Integrate in TypeScript:** [Transaction plugin for Sui TypeScript SDK](https://docs.suins.io/move-registry/tooling/typescript-sdk) (`namedPackagesPlugin`, or `@mysten/sui` client resolution). Use `@evefrontier/world::…` in `moveCall` `target` strings and in type references the same way you would a package ID.
+Sui's guides have the detail:
 
-### Why this replaces the old “two package IDs” mental model (for apps)
-
-Before MVR, builders often tracked **two** hex addresses from our `Published.toml`:
-
-- **`published-at`** — latest package ID; needed for **new** entrypoints and bytecode that only exist on the upgraded package.
-- **`original-id`** — first package in the family; objects and type strings created before an upgrade often still reference this id in **on-chain type tags** and filters.
-
-For **calling** the world package from a dApp, you had to update `packageId` in config when we shipped a new `published-at`. With MVR, **one name** (`@evefrontier/world`) is enough for those call targets on a given network, as long as your client resolves names against the right chain.
-
-You still need to understand **original vs latest** when **reading** existing objects or filtering by type string; see [Which package ID for what?](#which-package-id-for-what) below.
+1. [Object and package versioning](https://docs.sui.io/guides/developer/objects/versioning)
+2. [Upgrading packages](https://docs.sui.io/build/package-upgrades)
+3. [Move package management](https://docs.sui.io/guides/developer/sui-101/move-package-management)
 
 ---
 
-## Where the IDs live (Move / extensions / debugging)
+## The Cycle 8 world packages
 
-After a world upgrade, **`published-at`** (per environment) remains the **latest** package ID in the repo and in `Published.toml`. Extension authors and anyone editing `Move.toml` still care about **`original-id`** vs **`published-at`** for dependency pins and upgrades.
+In Cycle 8, the world is made up of several packages, and each is upgraded on its own. Each has its own [Move Registry (MVR)](https://docs.suins.io/move-registry) name. On Stillness, the names are:
 
-In [world-contracts](https://github.com/evefrontier/world-contracts), each environment is recorded in `contracts/world/Published.toml`:
+| MVR name | What it holds |
+| --- | --- |
+| `@evefrontier/world-core` | Entities, components, actions, requests, access caps, manifests and policies |
+| `@evefrontier/world-character` | Characters' identity: tribe and wallet address |
+| `@evefrontier/world-metadata` | Name, description and URL of an entity |
+| `@evefrontier/world-creation` | The layout of an assembly's modules |
+| `@evefrontier/world-variant` | Item variants |
+| `@evefrontier/world-power` | Power grids, generators and fuel bays |
+| `@evefrontier/world-inventory` | Inventories and items |
+| `@evefrontier/world-generic-module` | Modules that have no on-chain logic yet |
+| `@evefrontier/world-killmail` | Killmails |
+| `@evefrontier/currency` | EVE Token |
 
-- **`original-id`** — First package in the upgrade family (the original publish address).
-- **`published-at`** — **Latest** package ID; used for Move dependency `published-at`, extension upgrades, and **manual** hex-based tooling.
+The Move packages are in [`contracts/`](https://github.com/evefrontier/world-contracts/tree/main/contracts) in world-contracts, one folder each.
 
-Bump your Move dependency to the release tag you need (e.g. `v0.0.21`), refresh `Move.lock`, then republish or **upgrade** your extension with your `UpgradeCap` if the world API you use changed.
+An MVR name always resolves to the **latest** version of its package, so your code keeps the same name across upgrades. MVR's API resolves a name for you:
 
-### TypeScript / dApps
+```
+https://testnet.mvr.mystenlabs.com/v1/resolution/@evefrontier/world-core
+```
 
-Prefer **`@evefrontier/world`** (MVR) for configurable `moveCall` targets when your stack supports it. If you are not using MVR yet, use a configurable `packageId` set from **`published-at`** for that network.
+### MVR in TypeScript
+
+You don't need to resolve names yourself:
+
+- The [world SDK](interfacing-with-the-eve-frontier-world.md#the-world-sdk) writes its calls with MVR names, and the client from its `createWorldClient` resolves them when it builds the transaction.
+- [dapp-kit](dapp-kit.md) finds the world packages for the server by their MVR names. See [dApps Quick Start](../dapps/builder-dapps-quick-start.md).
+- With `@mysten/sui` alone, see MVR's [TypeScript SDK guide](https://docs.suins.io/move-registry/tooling/typescript-sdk). You can then write `@evefrontier/world-core::entity::interact` in a `moveCall` target.
 
 ---
 
-## Migration checklist
+## Which ID to use
 
-If you are still pinned to an **old** world package ID:
+| You're… | Use |
+| --- | --- |
+| Calling a function (`moveCall` target) | The MVR name, or the package's **latest** ID |
+| Filtering objects or events by type, or comparing types | The type's **original** ID: the ID in the object's own type string |
+| Depending on the world in your own Move package | The world-contracts sources at a release tag (see below) |
 
+GraphQL doesn't accept MVR names, so a query needs the hex ID. MVR's API turns a type with an MVR name into its full type, with the original ID:
 
-| Audience              | What to do                                                                                                                                                                                                                                                                                                             |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **dApps**             | Prefer **`@evefrontier/world`** (MVR) for call targets on testnet; otherwise point config at **`published-at`** when you need new functions or fixes.                                                                                                                                                                  |
-| **Custom extensions** | Bump world-contracts, test, upgrade your package if needed.                                                                                                                                                                                                                                                            |
-| **Indexers**          | Do not assume a single type prefix across upgrades, expand filters or use canonical type resolution ([GraphQL `type`](https://docs.sui.io/references/sui-api/sui-graphql/beta/reference/operations/queries/type)); see also [MystenLabs/sui#12853](https://github.com/MystenLabs/sui/pull/12853) for event edge cases). |
+```
+https://testnet.mvr.mystenlabs.com/v1/type-resolution/@evefrontier/world-core::entity::Entity
+```
 
+Sui's GraphQL [`type`](https://docs.sui.io/references/sui-api/sui-graphql/beta/reference/operations/queries/type) query does the same for a hex type string: give it a type with any version's ID, and it returns the type with its original ID.
+
+Inside the world contracts, rules on actions are also stored with their package's original ID, so the actions you set up keep working after the package that defines a rule is upgraded.
 
 ---
 
-## Which package ID for what?
+## Where the IDs and releases are recorded
 
+In [world-contracts](https://github.com/evefrontier/world-contracts), on the `main` branch:
 
-| Situation                                                      | What to use                                                                                                                                                                    |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`moveCall` targets from an app (recommended)**               | **`@evefrontier/world`** — resolves to the latest registered package on the network your RPC targets (Stillness / testnet today).                                            |
-| **New functions** (only in upgraded bytecode), **without** MVR | **Latest** (`published-at`) in `moveCall` targets.                                                                                                                             |
-| **Existing flows** (unchanged public APIs), **without** MVR    | **Original** or **latest**—both work.                                                                                                                                          |
-| **Object lookups / type filters** (e.g. `getOwnedObjects`)     | Use the **package ID in the object’s type string** (often **original** for objects from before the upgrade, e.g. `originalId::gate::JumpPermit`). Types are not auto-retagged. |
+- **Release tags** `vX.Y.Z`, such as `v1.1.31`, mark stable releases. The Cycle 7 world, the single `world` package, is tagged `v0`.
+- **`contracts/<package>/Published.toml`** records each package's deployments. The `[published.live]` section is Stillness. It has the package's `original-id`, its `published-at` (the latest ID) and its `version`, a number that goes up with each upgrade.
+- **`deployments/live/world.json`** has the same IDs for every Stillness package in one file, with the world's shared objects and the packages' MVR names.
 
+The [world SDK](https://www.npmjs.com/package/@evefrontier/world-sdk) on npm follows the same tags: tag `vX.Y.Z` publishes SDK version `X.Y.Z`. See world-contracts' [release process](https://github.com/evefrontier/world-contracts/blob/main/docs/releasing.md) for the detail.
 
-**GraphQL:** `[type](https://docs.sui.io/references/sui-api/sui-graphql/beta/reference/operations/queries/type)` accepts a type string with any package address in the lineage **at or after** the **defining** (first) package for that type and returns the canonical form—useful when comparing types across upgrades.
+---
+
+## After an upgrade
+
+| You have… | What to do |
+| --- | --- |
+| **A dApp or script** that calls by MVR name | Nothing, as long as the functions you use haven't changed. To use new functions, update the world SDK or dapp-kit. |
+| **A dApp or script** with hex package IDs in its config | Use the new latest ID for calls: older versions can refuse calls after an upgrade. Keep the original ID in type strings. Better, switch to MVR names. |
+| **An indexer or dashboard** | Nothing for types and events: they keep the original ID. New types added in an upgrade carry the ID of the version that added them. |
+| **Your own Move package** | Update your world-contracts dependency to the new release tag, build and test. If a world function you call has changed, upgrade your package with its `UpgradeCap`. |
+
+The actions and rules you've set up on your assemblies are data on-chain, so a package upgrade leaves them in place. The exception is a component that needs a new shape: it's replaced by a new version of the component, and actions that target the old one are removed with it. See [Modular Architecture](../smart-contracts/modular-architecture.md#upgrades) and the scaffold's [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md#upgrades-and-lifecycle).
+
+---
+
+## See also
+
+- [Interfacing with the EVE Frontier World](interfacing-with-the-eve-frontier-world.md)
+- [Modular Architecture](../smart-contracts/modular-architecture.md)
+- [Move Registry](https://www.moveregistry.com/)
+- [world-contracts release process](https://github.com/evefrontier/world-contracts/blob/main/docs/releasing.md)

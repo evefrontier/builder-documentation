@@ -94,7 +94,7 @@ Who does what:
 | Set up, change or remove owner actions | The owner |
 | Choose who else may use the assembly: its manifest, rules and open switch | The owner |
 
-Ownership comes from the entity's **access capability**, which the game keeps on the owner's character. See [Ownership Model](ownership-model.md).
+Ownership comes from the entity's **access capability**, which the game keeps on the owner's character. See [Access Control and Manifests](access-control-and-manifests.md).
 
 ---
 

@@ -1,55 +1,61 @@
-# Navigating the dApp In-Game
+# Connecting In-Game
 
-{% hint style="danger" %}
-**⚠️ NOT YET UPDATED FOR CYCLE 8**
-
-This page is a copy of [Navigating the dApp In-Game](../../7/dapps/connecting-in-game.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: sponsored transactions now cover only editing metadata and switching main power, addressed by entity ID.
+{% hint style="info" %}
+Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
 {% endhint %}
 
+Every assembly has a **base dApp**, made by EVE Frontier. When you interact with an assembly in the game, the game's browser opens it. An owner can also give an assembly a dApp of their own, which then opens inside the base dApp.
 
-Every Assembly has a Base dApp. This base dApp lets you configure properties of smart assemblies that you own or interact with, and view aspects of others' Assemblies.
+## The base dApp
 
-1. In the EVE Frontier game client, navigate to a built Assembly, such as a Network Node.
-2. Press **F** to interact. The in-game browser opens, showing the configuration dApp page for Smart Assembly you selected.
+The base dApp shows the assembly that the game opened it for. Its source is in the [dapps repository](https://github.com/evefrontier/dapps/tree/main/packages/apps/assembly), built on [dapp-kit](../tools/dapp-kit.md).
 
-![Network Node](../../7/dapps/images/network-node.png "In-game Network Node Base dApp")
+In the game, it connects to the game's own wallet when it loads, so you don't have to click anything.
 
-The dApp displays primitive, view-only information for every Smart Assembly. This includes publicly viewable information about the owner and state.
+Anyone can see:
 
-### dApp Actions
+- the assembly's name, description and owner
+- its power: whether it's on, its generators, fuel and modules
+- what's in its inventories
 
-The owner of an Assembly can use the Smart Assembly Base dApp to set a custom name, description, and URL. These changes are on-chain actions, but are submitted as [sponsored transactions](https://sui-docs.evefrontier.com/functions/useSponsoredTransaction.html) so they have no GAS cost to the player.
+What else you can do depends on who you are:
 
-To change a unit's name, description or URL:
+| You are | You can also |
+| --- | --- |
+| The owner | Switch the power on and off, edit the name, description and dApp URL, and choose who shares control |
+| A character the owner shares control with | Switch the power on and off |
+| Anyone else | Nothing more |
 
-1. Click the "Edit unit" button.
-2. Make changes accordingly under dApp URL, Unit name or Unit description.
-3. Click **Save**. This submits the change to a sponsored transaction endpoint, retrieving the transaction bytes, signing them, and returning them for submission to the chain.
+Who shares control is set with a [manifest](../smart-contracts/access-control-and-manifests.md): the owner can create one, make the assembly follow it, and add or remove characters.
 
-**Note**: You must be a unit's owner to set its URL, name or description.
+Switching modules and generators on and off, and moving items in and out, stay in the game. The base dApp shows them but doesn't change them.
 
-![Edit name and description](../../7/dapps/images/dapp-update-metadata.png "Edit name and description")
+## Sponsored actions
 
-### Custom dApps
+What you do in the base dApp is sent as a **sponsored transaction**: it's a real on-chain transaction, but EVE Frontier pays the gas, so it costs you nothing. Each action names the assembly by its in-game ID. The sponsored actions are:
 
-Some units may have an associated external URL for website built and maintained by the unit's owner. These associated URLs allow builders to create UIs from which they can configure smart hooks easily. Only unit owners may add or edit URLs.
+- editing the name, description and dApp URL
+- switching the power grid on or off
+- creating a manifest, making an assembly follow one or stop following it, and adding or removing characters
 
-Users can view these custom dApps in-game, but should be aware that these dApps are entirely independent of the CCP safe zone.
+The chain still checks that you're allowed: only the owner can edit the details, and only the owner or a character they share it with can switch the power. [dApp Kit](../tools/dapp-kit.md) shows how your own dApp can send the same actions.
 
-Any functions called by external dApps are sent as [gas-consuming transactions](https://sdk.mystenlabs.com/dapp-kit/react/hooks/use-dapp-kit#transaction-execution). Users must have SUI in their wallet in order to successfully call any builder functions. A Sui faucet is [available here](https://faucet.sui.io/) if required.
+## Give an assembly your own dApp
 
-![Custom dapp](../../7/dapps/images/dapp-customdapp.png "Custom dApp")
+The owner can set a dApp URL on an assembly:
 
-### Modules
+1. Open the assembly's base dApp.
+2. Edit the assembly's details and enter the dApp URL. It must be an `https` address; one typed without `https://` is saved with it.
+3. Save. The name, description and URL are saved together in one sponsored transaction.
 
-Assemblies are tagged as a Smart Storage Unit, Smart Turret or Smart Gate. These tags are detected in the Smart Assembly dApp, and their respective installed modules are then rendered.
+The URL is stored on-chain in the assembly's metadata. To remove it, clear the field and save. An assembly with no metadata on-chain has no details to edit.
 
-#### Inventory Module
+Once a URL is set, the base dApp shows it in its own tab, open first. It loads your dApp with the assembly's `itemId` and `tenant` added to the URL, so a dApp built with dapp-kit shows the right assembly with no setup. The base dApp doesn't load a URL on its own address.
 
-An inventory module grants storage capacity and lets players store inventory items in a **Storage Unit**.
+## Using an owner's dApp
 
-To interact with on-chain inventory items, users must link them to the chain through depositing them in the _Ephemeral Inventory_ holding area.
+An owner's dApp is made and run by that owner, not by EVE Frontier. Check what a transaction does before you approve it.
 
-Once inventory items are deposited to the _Ephemeral Inventory_, they are accessible for on-chain transactions and other interactions. Items in a player's inventory are viewable in the Inventory Module UI of the dApp.
+Only the actions listed above are sponsored. A transaction that the owner's dApp builds itself, such as a call to their own contract, is paid for by your wallet, so you need SUI for gas. Stillness runs on Sui testnet, where you can get SUI from the [Sui faucet](https://faucet.sui.io/).
 
-![Smart Storage Unit Inventory](../../7/dapps/images/dapp-ssu-inventory.png "Smart Storage Unit Inventory")
+You can also open any dApp outside the game: see [Connecting from an External Browser](connecting-from-an-external-browser.md).

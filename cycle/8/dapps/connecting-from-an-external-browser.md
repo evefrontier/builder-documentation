@@ -1,26 +1,46 @@
-# Navigating in an external browser
+# Connecting from an External Browser
 
-{% hint style="danger" %}
-**⚠️ NOT YET UPDATED FOR CYCLE 8**
-
-This page is a copy of [Navigating in an external browser](../../7/dapps/connecting-from-an-external-browser.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: check the environment names and URLs for Cycle 8.
+{% hint style="info" %}
+Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
 {% endhint %}
 
+A dApp doesn't have to run inside the game. You can open it in an ordinary web browser, such as Chrome, and connect your wallet there. This is how you test your own dApp while you build it.
 
-The dApp uses the [Sui Wallet Standard](https://docs.sui.io/standards/wallet-standard) to enable discoverability with Sui wallets. The only wallet currently supported with the EVE Frontier dApps is [Eve Vault](/EveVault).
+## Before you begin
 
-Open a browser and connect to [https://dapps.evefrontier.com/?tenant=stillness](https://test.dapps.evefrontier.com/?tenant=stillness) (Stillness) or [https://uat.dapps.evefrontier.com/?tenant=utopia](https://uat.dapps.evefrontier.com/?tenant=utopia) (Utopia).
+- Install [EVE Vault](../../../eve-vault/browser-extension.md) in your browser and sign in. EVE Vault is the wallet EVE Frontier dApps connect to.
+- Have a dApp to open: your own, such as the [dApp template](builder-dapps-quick-start.md) running on your computer, or one another builder has published.
 
-![Eve dApp Connect View](../../7/dapps/images/connect-evevault.png)
+## Say which assembly to show
 
-Click on Connect with EVE Vault. This will prompt your EVE Vault extension to connect. If EVE Vault is currently locked, you will see a pop-up with a prompt to enter your PIN.
+A dApp built with [dapp-kit](../tools/dapp-kit.md) shows one assembly at a time. In a browser, you choose it with parameters in the URL:
 
-![Eve Vault Unlock Popup](../../7/dapps/images/dapp-evevault-unlock.png)
+| Parameter | What it is |
+| --- | --- |
+| `itemId` | The assembly's in-game ID, the `id` in its on-chain `EntityKey`. The dApp works out the assembly's object ID from it. |
+| `tenant` | The server the assembly is on. Optional: without it, the dApp uses Stillness (`stillness`). |
 
-### Connected tenant and itemId
+For example, to open the template on your computer for an assembly on Stillness:
 
-The selected assembly is determined by using query parameters from the URL. `?tenant` and `?itemId` must be defined.
+```
+http://localhost:5173/?itemId=1000000012345
+```
 
-ItemId is the in-game game item ID, e.g. `1000000012345`.
+Put the real ID of your assembly in place of `1000000012345`.
 
-Your completed URL should look something like `https://dapps.evefrontier.com/?tenant=stillness&itemId=12345...`
+When you develop, you can set `VITE_OBJECT_ID` in the dApp's `.env` to an assembly's Sui object ID instead. If it's set, the dApp ignores `itemId`.
+
+## Connect EVE Vault
+
+1. Open the dApp's URL.
+2. Click the dApp's connect button, such as **Connect Wallet** in the template.
+3. If EVE Vault is locked, it asks for your PIN. Enter it.
+4. Approve the connection in EVE Vault.
+
+The dApp now shows your wallet address. When you come back later in the same browser, it reconnects without asking.
+
+## What you can do from a browser
+
+Reading works for anyone, with or without a wallet. To change anything, you need to be the assembly's owner, or a character the owner has shared that action with. See [Access Control and Manifests](../smart-contracts/access-control-and-manifests.md).
+
+Some actions, such as renaming an assembly or switching its power, are sponsored: EVE Frontier pays the gas. Transactions a dApp builds itself are paid for by your wallet. [dApp Kit](../tools/dapp-kit.md) lists the sponsored actions.

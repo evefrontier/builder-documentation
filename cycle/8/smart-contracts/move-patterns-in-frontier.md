@@ -1,73 +1,162 @@
 # Move Patterns in Frontier
 
-{% hint style="danger" %}
-**⚠️ NOT YET UPDATED FOR CYCLE 8**
-
-This page is a copy of [Move Patterns in Frontier](../../7/smart-contracts/move-patterns-in-frontier.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: replace the `network_node` and `OwnerCap` examples with Cycle 8 ones (requests are the main hot potato).
+{% hint style="info" %}
+Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
 {% endhint %}
 
+This page lists the Sui Move patterns you meet when you read or build on the Cycle 8 world contracts. Each one has a short example from the [world contracts](https://github.com/evefrontier/world-contracts). For how the pieces fit together, read [Modular Architecture](modular-architecture.md) first.
 
-Key Move patterns used in the EVE Frontier world contracts:
-
----
-
-## Derived object ID
-
-On-chain object IDs are **derived deterministically** from in-game identifiers (`item_id` + `tenant`) using Sui’s [derived objects](https://docs.sui.io/guides/developer/objects/derived-objects). A single `ObjectRegistry` ensures one in-game item maps to one on-chain object across characters, assemblies, and network nodes.
-
-**Example:** IDs are claimed from the registry when creating assemblies (e.g. [`assembly::anchor`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/assemblies/assembly.move#L178)).  
-**More:** [Object model](object-model.md) — items, `TenantItemId`, and derivation.
+To write a rule of your own, follow [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/main/docs/writing-rules.md) in builder-scaffold. It uses these patterns in tested code.
 
 ---
 
-## Shared object model
+## Derived object IDs
 
-Most world objects (characters, assemblies, network nodes) are **shared objects**. The game server (admin) and the object owner can both mutate the same object without transferring ownership. Access is enforced via capabilities, not object ownership.
+Every entity's object ID is worked out from its in-game ID and its tenant, the game server it belongs to. The two together make an `EntityKey`. One shared `ObjectRegistry` uses Sui's [derived objects](https://docs.sui.io/guides/developer/objects/derived-objects) to turn a key into an ID, so each in-game ID maps to exactly one on-chain object.
 
-**More:** [Object model](object-model.md).
+From [`entity_key.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/core/sources/entity_key.move) and [`entity.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/core/sources/entity.move):
+
+```move
+public struct EntityKey has copy, drop, store {
+    id: u64, // could be type_id or item_id
+    tenant: String,
+}
+
+// In entity::new: claim the ID for this key. The same key can never be claimed twice.
+let key = entity_key::new(id, tenant);
+assert!(!registry.exists(key), EEntityAlreadyExists);
+let uid = derived_object::claim(registry.borrow_id(), key);
+```
+
+Because the ID is derived, you can find a character, ship or structure from its in-game ID without searching. On-chain, call `object_registry::derive_id(registry, key)`. In TypeScript, the world SDK has `deriveObjectId` and the [dApp kit](../tools/dapp-kit.md) has `getObjectId`.
+
+---
+
+## Shared objects
+
+Characters, ships and structures are [shared objects](https://docs.sui.io/guides/developer/objects/object-ownership/shared): the game calls `entity::share` once it has set one up. So are the `ObjectRegistry` and every manifest. Any transaction can use a shared object, so the contracts don't rely on who owns the object. Instead, each change goes through a request whose requirements check who may make it: the owner's access capability, a game admin, or the assembly's policy.
+
+This matters when you write a rule. Anyone can pass any shared object into your function, so check you got the right one. The allowlist rule in builder-scaffold checks that the allowlist is the one its settings name, and that the sender owns the character passed in:
+
+```move
+assert!(object::id(allowlist) == allowlist_id, EWrongAllowlist);
+assert!(identity::owner(character) == ctx.sender(), ENotYourCharacter);
+```
 
 ---
 
 ## Hot potato
 
-A **hot potato** is a struct with no `drop` ability. It must be consumed in the same transaction (e.g. by calling a function that takes it and destroys it). Frontier uses this to enforce multi-step flows.
+A **hot potato** is a struct with no abilities: it can't be stored, copied or dropped. A transaction that gets one must pass it to a function that consumes it, or the whole transaction fails. The world contracts use this to make sure multi-step flows finish.
 
-**Examples in world contracts:**
+**`Request`** is the main one. From [`request.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/core/sources/request.move):
 
-- **ReturnOwnerCapReceipt** — Returned when borrowing an OwnerCap from a Character; it must be used to either return or transfer the cap, so the cap cannot be dropped or lost.
+```move
+public struct Request {
+    entity_id: Option<ID>,
+    action: Option<String>,
+    authorized_id: Option<ID>,
+    issuer: Option<TypeName>,
+    requires: vector<Requirement>,
+}
+```
 
-- **OfflineAssemblies** — [`network_node::offline`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/network_node/network_node.move#L133) returns a hot potato; the caller must bring all connected assemblies offline and then call `destroy_offline_assemblies` in the same transaction.
+`entity::interact` starts an action, locks the entity and returns a `Request`. Only `entity::complete_request` consumes it, and it aborts unless every requirement has been met:
+
+```move
+// Start the action: the entity is locked until the request completes.
+let mut request = entity.interact(b"mytribe_exchange".to_string(), ctx);
+
+// Meet each requirement in order, by calling its handler with `&mut request`,
+// such as `inventory::deposit(&mut entity, &mut request, item)`.
+
+// Unlock the entity. Aborts if any requirement is left.
+entity.complete_request(request);
+```
+
+Other hot potatoes in the world contracts:
+
+- **`Frame`**, returned by `request::take_next`. A handler puts follow-up requirements in it, then hands it back with `request::enqueue`, or discards it with `request::destroy_empty_frame` if it's empty.
+- **`ReturnReceipt`**, returned when you borrow an access capability (see [Receiving objects](#receiving-objects)). It makes sure the capability goes back, or moves on, in the same transaction.
+- **`DeleteTicket`**, returned by `entity::request_delete`. Only `entity::delete` consumes it, so an entity can only be deleted through that flow.
+
+More: [Move book: hot potato](https://move-book.com/programmability/hot-potato-pattern).
 
 ---
 
-## Witness pattern (typed extension)
+## Typed requirements and permits
 
-A **witness** is a one-time type that proves “this call comes from the module that defines this type.” Frontier uses it across **assemblies** so that only a specific extension module can authorize itself on an assembly. Once authorized, that custom contract can change the assembly's behaviour.
+A requirement records the **type** of its settings. Only the module that defines that type can meet it. This is how your own rules work, and how the game's rules can't be skipped. It replaces the typed extensions, set up with a witness, that assemblies used before Cycle 8.
 
-**Example:** [`gate::authorize_extension`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/assemblies/gate.move#L167) — the gate calls `type_name::with_defining_ids()` and stores that type as its extension. Only the module that defines that type could have produced the witness, so only that module’s logic can be registered. Other assemblies use the same pattern to allow custom contracts to extend their behaviour.
+Two parts make it work:
 
----
+- **`requirement::from_config<T>`** builds a requirement from a settings value of type `T`, and records `T`'s type name.
+- **`request::take_next<T>`** takes the next requirement off a request. It needs a `Permit<T>` from Move's [`std::internal`](https://docs.sui.io/references/framework/std/internal) module, and only the module that defines `T` can create one. It aborts if the next requirement isn't of type `T`.
 
-## Receiving as object (transfer to object)
+A rule of your own has the same shape. Simplified from the allowlist rule in builder-scaffold:
 
-OwnerCaps are **borrowed** from the Character object for a single transaction using Sui’s [transfer to object](https://docs.sui.io/guides/developer/objects/transfers/transfer-to-object) (e.g. `Receiving<OwnerCap<T>>`). The Character has a `Receiving` slot; the client passes a ticket to materialize the OwnerCap, uses it, then returns it (or transfers it) in the same transaction.
+```move
+// The rule's settings. Its type is the requirement's type.
+public struct OnAllowlist has drop {
+    allowlist_id: ID,
+}
 
-**In world contracts:** [character.move](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/character/character.move) — [`borrow_owner_cap`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/character/character.move#L191), [`return_owner_cap`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/sources/character/character.move#L207).  
-**More:** [Move book: Transfer to object](https://move-book.com/storage/transfer-to-object); [Ownership model](ownership-model.md) — borrow-use-return pattern.
+// The owner calls this to put the rule in an action.
+public fun on_allowlist_requirement(allowlist_id: ID): Requirement {
+    requirement::from_config(option::none(), OnAllowlist { allowlist_id })
+}
+
+// Players call this to meet the rule. Only this module can make the permit.
+public fun assert_on_allowlist(req: &mut Request, /* … */) {
+    let (requirement, frame) = req.take_next(internal::permit<OnAllowlist>());
+    // Read the settings from `requirement.data()`, check them, abort if the rule isn't met.
+    request::destroy_empty_frame(frame);
+}
+```
+
+The game's components use the same permits to guard their state. `entity::component_mut<T>` needs a `Permit<T>`, so only the package that defines a component, such as the inventory, can change it. A rule of your own can read other components through their public view functions, but can't change them.
 
 ---
 
 ## Dynamic fields
 
-**Dynamic fields** let you attach key–value data to an object without changing the object’s type. Frontier uses them for ephemeral (e.g. temporary inventories) that can be added and removed at runtime.
+[Dynamic fields](https://move-book.com/programmability/dynamic-fields) attach data to an object without changing its type. The `Entity` type stays small, and everything else is stored on it as dynamic fields:
 
-**More:** [Move book: Dynamic fields](https://move-book.com/programmability/dynamic-fields).
+- each installed **component**, under its `u64` component ID;
+- the **owner actions** and the **admin actions**;
+- the entity's access **policy**;
+- the entities **docked** with it;
+- a lock, while a request is open.
+
+So the game can install new kinds of components, and add new actions, without changing or migrating the `Entity` type.
+
+---
+
+## Receiving objects
+
+An object can own another object. Sui's [transfer to object](https://docs.sui.io/guides/developer/objects/transfers/transfer-to-object) lets a transaction take it back out, using a `Receiving` ticket.
+
+The game keeps each assembly's `AccessCap` on its owner's character, not in their wallet. To act as owner, a transaction borrows the cap from the character with the character's own `AccessCap`, uses it, and puts it back. From [`entity.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/core/sources/entity.move):
+
+```move
+public fun borrow_access(
+    entity: &mut Entity,
+    entity_cap: &AccessCap,
+    ticket: Receiving<AccessCap>,
+): (AccessCap, ReturnReceipt)
+
+public fun return_access(entity: &mut Entity, cap: AccessCap, receipt: ReturnReceipt)
+```
+
+The `ReturnReceipt` is a hot potato, so the cap must go back with `return_access`, or move on with `access_cap::transfer_with_receipt` if it's transferable, in the same transaction. The trading post's `withAssemblyCap` in builder-scaffold does this from TypeScript. See [Smart Character](../smart-assemblies/smart-character.md) and [Access Control and Manifests](access-control-and-manifests.md).
+
+More: [Move book: transfer to object](https://move-book.com/storage/transfer-to-object).
 
 ---
 
 ## See also
 
-- [Object model](object-model.md)
-- [Ownership model](ownership-model.md)
-- [EVE Frontier World Explainer](eve-frontier-world-explainer.md)
-- [World contracts (GitHub)](https://github.com/evefrontier/world-contracts)
+- [Modular Architecture](modular-architecture.md)
+- [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/main/docs/writing-rules.md) and the [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md) in builder-scaffold
+- [`CONTEXT.md`: the contracts' vocabulary](https://github.com/evefrontier/world-contracts/blob/main/CONTEXT.md)
+- [Move book](https://move-book.com/)

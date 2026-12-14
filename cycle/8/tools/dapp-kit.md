@@ -1,196 +1,227 @@
-# @evefrontier/dapp-kit
+# dApp Kit
 
-{% hint style="danger" %}
-**⚠️ NOT YET UPDATED FOR CYCLE 8**
-
-This page is a copy of [@evefrontier/dapp-kit](../../7/tools/dapp-kit.md), which describes the game before Cycle 8. It hasn't been rewritten for Cycle 8 yet, so parts of it are wrong for Cycle 8. What needs changing: dapp-kit 0.2; `Assemblies` and `AssemblyType` are removed.
+{% hint style="info" %}
+Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
 {% endhint %}
 
+`@evefrontier/dapp-kit` is a React library for EVE Frontier dApps. It connects to EVE Vault, reads one world entity, such as a ship or a storage structure, and sends sponsored transactions that the player doesn't pay gas for. Version 0.2 is the Cycle 8 version.
 
-> React SDK for building EVE Frontier dApps on the Sui blockchain
+The [dApp template in builder-scaffold](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) is a working app built on it. To run it, see the [dApps Quick Start](../dapps/builder-dapps-quick-start.md). The full API reference is on the [TypeDoc site](https://sui-docs.evefrontier.com/).
 
-**Full API documentation (TypeDoc): [http://sui-docs.evefrontier.com/](http://sui-docs.evefrontier.com/)**
+---
 
-## Features
-
-- 🔌 **Wallet Connection** - Easy integration with EVE Vault and Sui wallets
-- 📦 **Smart Object Data** - Fetch and transform assembly data via GraphQL
-- ⚡ **Sponsored Transactions** - Gas-free transactions via EVE Frontier backend
-- 🔄 **Auto-Polling** - Real-time updates with automatic data refresh
-- 🎨 **TypeScript First** - Full type safety for all assembly types
-
-## Installation
+## Install
 
 ```bash
-npm install @evefrontier/dapp-kit
-# or
-pnpm add @evefrontier/dapp-kit
+pnpm add @evefrontier/dapp-kit@^0.2.0 @tanstack/react-query @mysten/dapp-kit-react @mysten/sui react react-dom
 ```
 
-### Peer Dependencies
+Name the version: 0.1 is the Cycle 7 version. Keep `react`, `@tanstack/react-query`, `@mysten/dapp-kit-react` and `@mysten/sui` on the same major versions as dapp-kit's own dependencies (React 19, dApp Kit React 3, Sui SDK 3), or you can get type and runtime mismatches. dapp-kit also has `@wallet-standard/ui` as a peer dependency, which pnpm installs for you.
 
-```bash
-npm install @tanstack/react-query react
-```
+{% hint style="info" %}
+**Upgrading from 0.1?** 0.2 reads Cycle 8 world entities. The Cycle 7 API is gone: `Assemblies`, `AssemblyType`, `getAssemblyWithOwner` and the other assembly helpers are removed, and `useSmartObject()` returns `entity` and `entityOwner` instead of `assembly`.
+{% endhint %}
 
-> Keep your app’s versions of **react**, **@mysten/dapp-kit-react**, and **@mysten/sui** in sync with the versions used by this package to avoid type or runtime mismatches. Check `package.json` for the current ranges.
+---
 
-## Quick Start
+## Set up the provider
 
-### 1. Set up the Provider
-
-Wrap your app with `EveFrontierProvider`:
+Wrap your app in `EveFrontierProvider`. It needs a React Query `QueryClient`.
 
 ```tsx
 import { EveFrontierProvider } from "@evefrontier/dapp-kit";
 import { QueryClient } from "@tanstack/react-query";
+import ReactDOM from "react-dom/client";
+import App from "./App";
 
 const queryClient = new QueryClient();
 
-function App() {
-  return (
-    <EveFrontierProvider queryClient={queryClient}>
-      <MyDapp />
-    </EveFrontierProvider>
-  );
-}
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <EveFrontierProvider queryClient={queryClient}>
+    <App />
+  </EveFrontierProvider>,
+);
 ```
 
-### 2. Configure Assembly ID
+The provider sets up React Query, the Mysten dApp Kit (Sui client and wallets), the wallet connection, the selected entity and notifications. It keeps the entity up to date: by default it listens for the entity's events over a GraphQL subscription and falls back to polling. Pass `updateTransport="polling"` to poll only.
 
-Set the assembly ID via URL parameter:
+Pass `autoConnect` to connect the game's own wallet, the EVE Frontier Client Wallet, as soon as the dApp loads in the game. It's off by default. If the player disconnects, it stays disconnected next time.
 
-`https://yourdapp.com/?tenant=utopia&itemId=...`
+---
 
-### 3. Use the Hooks
+## Choose the entity
+
+The dApp shows one entity. dapp-kit picks it once, when the page loads:
+
+1. If `VITE_OBJECT_ID` is set, it's the entity's Sui object ID.
+2. Otherwise the `?itemId=` URL parameter is the entity's in-game ID, the `id` in its `EntityKey`. dapp-kit works out the object ID from it. The `?tenant=` parameter says which server the ID is on; without it, dapp-kit uses `stillness`.
+
+So `https://your-dapp.example/?itemId=1000000012345` shows that entity on Stillness. When the game's base dApp opens an assembly's own dApp, it adds both parameters for you (see [Connecting In-Game](../dapps/connecting-in-game.md)).
+
+| Setting | What it does |
+| --- | --- |
+| `VITE_OBJECT_ID` | A Sui object ID to show. If set, it wins over `?itemId=`. |
+| `VITE_EVE_WORLD_TIER` | Which world packages to read. Leave it empty to read Stillness. |
+
+You don't set package IDs. dapp-kit finds each world package, such as `world-core` and `world-inventory`, through its [MVR](https://www.moveregistry.com/) name, and calls the latest version of a package after an upgrade.
+
+---
+
+## Hooks
+
+All hooks must be used inside `EveFrontierProvider`.
+
+### `useConnection()`
+
+The wallet connection.
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `isConnected` | `boolean` | A wallet is connected. |
+| `walletAddress` | `string \| undefined` | The connected address. |
+| `isConnecting` | `boolean` | A connection, or the restore of an earlier one, is in progress. |
+| `currentAccount` | `WalletAccount \| null` | The connected account. |
+| `hasEveVault` | `boolean` | EVE Vault or the game's own wallet is available. |
+| `handleConnect` | `() => void` | Connect the EVE Frontier Client Wallet or EVE Vault. It never connects other wallets. If neither is installed, it opens the EVE Vault download page. |
+| `handleDisconnect` | `() => void` | Disconnect it. |
+
+### `useSmartObject()`
+
+The selected entity.
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `entity` | `EntityData \| null` | The entity and its components. |
+| `entityOwner` | `EntityOwner \| null` | Who holds the entity's access capability, and their character. |
+| `loading` | `boolean` | The entity is loading. |
+| `error` | `string \| null` | Why it couldn't be loaded. |
+| `refetch` | `() => Promise<void>` | Load it again, for example after a transaction. |
+| `tenant` | `string` | The server the entity is on. |
+
+The main fields of `EntityData`:
+
+| Field | What it holds |
+| --- | --- |
+| `id` | The Sui object ID. |
+| `key` | `{ id, tenant }`: the in-game ID and server. |
+| `metadata` | `{ name, description, url }`, or `null` if it has none. `url` is the assembly's dApp URL. |
+| `powerGrid` | The power grid: `on`, generators, fuel bays and modules. `null` if it has none. |
+| `inventories` | Each inventory with its `capacity`, `used` and `items` (`typeId`, `quantity`, `volume`). |
+| `controllers` | Character IDs allowed to control it, or `null`. |
+| `manifestId` | The manifest its policy follows, or `null`. |
+| `actions` | Each action with its `requirements`. |
+| `inFlight` | `true` while a transaction on it is in progress. |
+
+Numbers that are `u64` or fixed point on-chain are decimal strings, so no precision is lost. [Items, Fuel and Units](../smart-contracts/items-fuel-and-units.md) explains the units.
+
+`entityOwner.kind` is `wallet` when a wallet holds the access capability, `character` when a character holds it (`walletAddress` is then that character's wallet), and `object` or `none` otherwise.
+
+### `useSponsoredTransaction()`
+
+Sends an action that EVE Frontier pays the gas for. It's a React Query mutation: call `mutate` or `mutateAsync`. Only wallets that support EVE Frontier's sponsored transactions, such as EVE Vault, can send them. Any other wallet throws `WalletSponsoredTransactionNotSupportedError`.
+
+Pick the action with `txAction`, from `SponsoredTransactionActions`:
+
+| `txAction` | Other fields | What it does |
+| --- | --- | --- |
+| `UPDATE_METADATA` | `entityId`, `metadata: { name, description, url }` | Set an assembly's name, description and dApp URL. All three are set together; send `""` to clear one. |
+| `SET_POWER_GRID` | `entityId`, `on` | Switch an assembly's power grid on or off. |
+| `MANIFEST_CREATE` | `name` | Create a manifest. The signer gets its capability. |
+| `MANIFEST_ATTACH` | `entityId`, `manifestId` | Make an assembly follow a manifest. |
+| `MANIFEST_DETACH` | `entityId` | Stop an assembly following its manifest. |
+| `MANIFEST_ADD_CHARACTERS` | `manifestId`, `characterIds` | Add characters to a manifest. |
+| `MANIFEST_REMOVE_CHARACTERS` | `manifestId`, `characterIds` | Remove characters from a manifest. |
+
+`entityId` is the in-game ID, `entity.key.id`, not the object ID. On success it returns `{ digest, executionStatus, executionErrorMessage? }`. [Access Control and Manifests](../smart-contracts/access-control-and-manifests.md) explains what manifests do.
 
 ```tsx
-import { EveFrontierProvider, useConnection, useSmartObject } from "@evefrontier/dapp-kit";
-import { QueryClient } from "@tanstack/react-query";
+import {
+  SponsoredTransactionActions,
+  useSmartObject,
+  useSponsoredTransaction,
+} from "@evefrontier/dapp-kit";
 
-const queryClient = new QueryClient();
+function PowerButton() {
+  const { entity, refetch } = useSmartObject();
+  const { mutateAsync, isPending } = useSponsoredTransaction();
+  if (!entity?.powerGrid) return null;
 
-function App() {
-  return (
-    <EveFrontierProvider queryClient={queryClient}>
-      <MyDapp />
-    </EveFrontierProvider>
-  );
-}
-
-function MyDapp() {
-  const { isConnected, handleConnect } = useConnection();
-  const { assembly, loading } = useSmartObject();
-  if (!isConnected) return <button onClick={handleConnect}>Connect</button>;
-  if (loading) return <div>Loading...</div>;
-  return <div>{assembly?.name}</div>;
-}
-```
-
-## Core Concepts
-
-### Hooks
-
-| Hook | Description |
-|------|-------------|
-| `useConnection()` | Wallet connection state and methods |
-| `useSmartObject()` | Current assembly data with auto-polling |
-| `useNotification()` | Display user notifications |
-| `dAppKit.signTransaction()` | Sign a transaction (from @mysten/dapp-kit-react) |
-| `dAppKit.signAndExecuteTransaction()` | Sign and execute a transaction |
-
-### Standard Transactions (via dAppKit)
-
-For normal transactions, use the `dAppKit` object which wraps Mysten's `@mysten/dapp-kit-react`:
-
-```tsx
-import { useDAppKit } from "@mysten/dapp-kit-react";
-import { Transaction } from "@mysten/sui/transactions";
-
-function CustomTransactionButton() {
-  const dAppKit = useDAppKit();
-
-  const handleCustomTx = async () => {
-    // Build your transaction
-    const tx = new Transaction();
-    tx.moveCall({
-      target: "0xpackage::module::function",
-      arguments: [tx.pure.string("hello")],
+  const on = !entity.powerGrid.on;
+  const toggle = async () => {
+    await mutateAsync({
+      txAction: SponsoredTransactionActions.SET_POWER_GRID,
+      entityId: entity.key.id,
+      on,
     });
-
-    // Sign and execute
-    const result = await dAppKit.signAndExecute({
-      transaction: tx,
-    });
-
-    console.log("Transaction digest:", result.digest);
+    await refetch();
   };
 
   return (
-    <button onClick={handleCustomTx}>
-      Execute Tx
+    <button onClick={toggle} disabled={isPending || entity.inFlight}>
+      {on ? "Switch on" : "Switch off"}
     </button>
   );
 }
 ```
 
-### Assembly Types
+The chain still checks who may act: only the owner, or a character the owner has shared the permission with, gets through.
 
-The SDK supports all EVE Frontier assembly types:
+### Other hooks
 
-```typescript
-import { Assemblies, AssemblyType } from "@evefrontier/dapp-kit";
+| Hook | Returns |
+| --- | --- |
+| `useNotification()` | `notify({ type, message, txHash? })` to show a message, with `type` from `Severity`. |
+| `useEntityRole()` | `role`: `'shell'` (the owner), `'controller'` or `'visitor'`, for the connected wallet on the selected entity. |
+| `useEntityControllers()` | `controllers`: character IDs on the entity's access list and its manifest. |
+| `useEntityManifest()` | A React Query result whose `data` is the entity's manifest (`id`, `name`, `characters`), or `null`. |
+| `useOwnedManifests()` | The manifests the connected wallet holds the capability of. |
+| `useMemberManifests(characterIds)` | The manifests those characters are on. |
+| `useCharacterSearch(query)` | `results`: characters whose name matches, each with `characterId`, `keyId`, `name` and `walletAddress`. |
+| `useTypeNames(typeIds)` | A map from item type ID to its name. |
 
-// Available types
-Assemblies.SmartStorageUnit
-Assemblies.SmartTurret
-Assemblies.SmartGate
-Assemblies.NetworkNode
-Assemblies.Manufacturing
-Assemblies.Refinery
+---
+
+## Your own transactions
+
+For a transaction your dApp builds itself, such as one that calls your own contract, use the Mysten dApp Kit's `useDAppKit()`. The player's wallet signs it and pays the gas.
+
+```tsx
+import { useDAppKit } from "@mysten/dapp-kit-react";
+import { Transaction } from "@mysten/sui/transactions";
+
+function CallMyContract() {
+  const dAppKit = useDAppKit();
+
+  const send = async () => {
+    const tx = new Transaction();
+    tx.moveCall({ target: "0xYOUR_PACKAGE::my_module::my_function" });
+    const result = await dAppKit.signAndExecuteTransaction({ transaction: tx });
+    if (result.FailedTransaction) throw new Error("transaction failed");
+    console.log(result.Transaction.digest);
+  };
+
+  return <button onClick={send}>Send</button>;
+}
 ```
 
-## GraphQL API
+To build calls to the world contracts, use `@evefrontier/world-sdk`. The [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md) shows how.
 
-For custom data fetching:
+---
 
-```typescript
-import { 
-  getAssemblyWithOwner,
-  getObjectWithJson,
-  executeGraphQLQuery 
-} from "@evefrontier/dapp-kit";
+## Reading data yourself
 
-// Fetch assembly with owner
-const { moveObject, character } = await getAssemblyWithOwner("0x123...");
+When `useSmartObject()` isn't enough, dapp-kit has functions that read the chain through Sui GraphQL. Each GraphQL helper returns `{ data?, errors? }`.
 
-// Fetch any object
-const result = await getObjectWithJson("0x456...");
+| Function | What it does |
+| --- | --- |
+| `fetchEntity(objectId)` and `parseEntity(raw)` | Read any entity and parse it into `EntityData`. |
+| `fetchEntityOwner(accessCapId)` | Find who holds an access capability, as `EntityOwner`. |
+| `getObjectId(itemId, tenant)` | Work out an entity's object ID from its in-game ID. |
+| `fetchManifest(manifestId)` | Read a manifest. |
+| `getObjectWithJson(address)` | Read any object and its contents as JSON. |
+| `getOwnedObjectsByType(owner, type)` | List the objects a wallet owns of one type. |
+| `executeGraphQLQuery(query, variables)` | Run your own GraphQL query. |
+| `getWorldType(key)` | The full Move type of a world type, such as `core::entity_key::EntityKey`. |
+| `getWorldPackageId(pkg)` | The ID a world package was first published at. |
 
-// Custom query
-const data = await executeGraphQLQuery(myQuery, { address: "0x789..." });
-```
-
-## Utilities
-
-```typescript
-import {
-  abbreviateAddress,
-  isOwner,
-  formatM3,
-  formatDuration,
-  getTxUrl,
-  getDatahubGameInfo,
-} from "@evefrontier/dapp-kit";
-
-// Shorten address for display
-abbreviateAddress("0x1234567890abcdef"); // "0x123...cdef"
-
-// Fetch item metadata
-const info = await getDatahubGameInfo(83463);
-console.log(info.name, info.iconUrl);
-```
-
-## API Reference
-
-**Full API documentation (TypeDoc): [http://sui-docs.evefrontier.com/](http://sui-docs.evefrontier.com/)**
+There are also helpers for display, such as `abbreviateAddress`, and for power and fuel, such as `gridSummary` and `fuelBurnPerHour`. The [TypeDoc site](https://sui-docs.evefrontier.com/) lists them all.
