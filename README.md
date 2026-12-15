@@ -5,6 +5,10 @@
 
 In **EVE Frontier**, survival is only the starting point. What truly defines this next generation sandbox is the unprecedented agency it gives to Builders, creators, and developers. Frontier expands on decades of EVE design philosophy, player-driven economies, emergent gameplay, and systemic depth, and pushes it into a new era of openness, modularity, and community-driven evolution.
 
+{% hint style="info" %}
+**New in Cycle 8: modular assemblies.** The world contracts are rebuilt so that every assembly is made up of modules, and builders add their own rules to its actions. Gates, turrets and network nodes are not part of the Cycle 8 contracts. To start building, read [Cycle 8](cycle/8/README.md). [Cycle 7](cycle/7/README.md), which has ended, is kept for reference.
+{% endhint %}
+
 ## A Sandbox Where Builders Shape the Universe
 
 At the core of Frontier are **Smart Assemblies**, physical and programmable structures anchored in space. These are not just buildings, they are the foundation of a living infrastructure layer that players can design, modify, automate, and optimize. Turrets, markets, storage facilities, refineries, logistics hubs, and defensive networks become active components of your strategy. Your constructions do not just exist in the world, they act within it.
@@ -73,4 +77,4 @@ By stepping into the Frontier ecosystem, you join a community empowered to shape
 **EVE Frontier is open, collaborative, and powered by the creativity of its builders.**  
 Together, we can define what it truly means to build in the EVE universe.
 
-To start building refer [Modding](./smart-assemblies/introduction.md)
+To start building, read [Cycle 8](cycle/8/README.md).
