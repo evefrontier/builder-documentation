@@ -70,7 +70,7 @@ EVE Frontier runs on the [Sui](https://sui.io/) blockchain. You don't need to be
 
 These are EVE Frontier's own ideas. [Modular Architecture](smart-contracts/modular-architecture.md) explains how they fit together.
 
-**Assembly, ship, structure, Creation.** Players build **assemblies**: **ships**, which fly, and **structures**, which don't. The contracts call an assembly a **Creation**.
+**Assembly, ship, structure, Creation.** Players build **assemblies**, such as **ships** and **structures**. The contracts treat them all the same way and call each one a **Creation**. What an assembly can do comes from its modules.
 
 **Entity.** The on-chain object for a ship, a structure or a character. Every entity is the same kind of object; what makes them different is what's installed on them.
 

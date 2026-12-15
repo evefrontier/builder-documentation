@@ -16,10 +16,6 @@ This page explains how the Cycle 8 world contracts are put together: what a ship
 
 Every ship, structure and character is the same kind of on-chain object, an **entity**. What makes each one different is the **components** installed on it, such as storage or a power grid. Each entity offers named **actions**, and each action is a list of **requirements**, the rules that must all be met. To use an action, a transaction meets those requirements one by one, in order. If any isn't met, nothing happens.
 
-{% hint style="info" %}
-**What's on-chain in Cycle 8:** storage (inventories) and power (power grids, generators and fuel). Gates, turrets and the network node are not part of the Cycle 8 contracts. More modules can follow on the same design.
-{% endhint %}
-
 ---
 
 ## Why it changed
@@ -43,10 +39,6 @@ In Cycle 8, the base object stays small, behaviour comes from installed componen
 | **Action** | A named list of requirements the entity offers | `mytribe_exchange`: trade ore for parts |
 | **Requirement** | One rule in an action, with its settings | "Deposit exactly 10 ore", "Must be on my allowlist" |
 | **Request** | The checklist for one use of an action, in one transaction | A player's trade, in progress |
-
-{% hint style="info" %}
-**Terminology.** Players build **assemblies**: **ships**, which fly, and **structures**, which don't. The contracts call an assembly a **Creation**.
-{% endhint %}
 
 An entity can hold several components of the same kind, such as two storage modules, so each component has its own ID. An action names the components it works on.
 
@@ -100,7 +92,7 @@ Ownership comes from the entity's **access capability**, which the game keeps on
 
 ## Using actions from a dApp or script
 
-An action is data, so a dApp or script can read which requirements an action has, and build a transaction that meets them in order. Two TypeScript packages help: the world SDK builds the contract calls, and the [dApp kit](../tools/dapp-kit.md) handles the wallet connection and reading data in React.
+An action is data, so a dApp or script can read which requirements an action has, and build a transaction that meets them in order. Each component lives in its own package, so one action can call several packages, one per requirement, in the order the action lists them. That makes the transaction more work to build by hand. Two TypeScript packages help: the world SDK builds the contract calls, and the [dApp kit](../tools/dapp-kit.md) handles the wallet connection and reading data in React.
 
 **Who pays gas.** The player who uses a builder's action pays its gas. The game pays only for its own actions, such as depositing fuel or switching modules, when they're sent from the game's own tools.
 
@@ -109,14 +101,6 @@ An action is data, so a dApp or script can read which requirements an action has
 ## Upgrades
 
 Because behaviour lives in components and actions, most changes never touch the base object. New rules and actions can be added at any time, bugs are fixed by upgrading a package, and a component that needs a new shape is replaced by a new version of it. See [World upgrades](../tools/world-upgrades.md) for how upgrades work on Sui.
-
----
-
-## Trade-offs
-
-- **Order matters.** A transaction must meet an action's requirements in exactly the order the action lists them, including any that are added along the way.
-- **Settings are stored encoded.** Tools need to know a requirement's type to read its settings.
-- **Component IDs are part of an action.** An action targets components by ID, so those IDs, and who controls the components, matter.
 
 ---
 

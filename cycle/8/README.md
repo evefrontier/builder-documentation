@@ -61,7 +61,7 @@ If you're new to blockchain, ask your agent to explain anything you don't follow
 
 ## Terminology
 
-Players build **assemblies**: **ships**, which fly, and **structures**, which don't. The contracts call an assembly a **Creation**.
+Players build **assemblies**, such as **ships** and **structures**. The contracts treat them all the same way and call each one a **Creation**. What an assembly can do comes from its modules.
 
 ---
 

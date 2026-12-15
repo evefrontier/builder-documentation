@@ -13,6 +13,8 @@ Smart contracts are programs that run on a blockchain. They hold state, enforce 
 In Cycle 8, the world contracts hold:
 
 - **Characters**, ships and structures, and who owns each one.
+- **Creations**: the contracts' name for ships and structures, which are built from modules grouped into sections.
+- **NeoTypes**: an item's detailed properties, so one item type can come in several [variants](items-fuel-and-units.md#items-and-variants), such as fuel of different grades.
 - **Storage**: the inventories of ships and structures, and the items in them.
 - **Power**: power grids, generators, fuel bays and fuel.
 - **Access**: who besides the owner may use an assembly, through manifests and policies.

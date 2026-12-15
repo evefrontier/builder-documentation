@@ -36,7 +36,7 @@ What you do in the base dApp is sent as a **sponsored transaction**: it's a real
 
 - editing the name, description and dApp URL
 - switching the power grid on or off
-- creating a manifest, making an assembly follow one or stop following it, and adding or removing characters
+- creating a manifest, sharing an assembly with the characters on it, and adding or removing characters
 
 The chain still checks that you're allowed: only the owner can edit the details, and only the owner or a character they share it with can switch the power. [dApp Kit](../tools/dapp-kit.md) shows how your own dApp can send the same actions.
 
