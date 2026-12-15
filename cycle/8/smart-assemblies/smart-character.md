@@ -10,7 +10,7 @@ Your character is your identity on-chain. It records your tribe and the wallet b
 
 ## What a character is
 
-In Cycle 8, a character is an **entity**, the same kind of on-chain object as a ship or a structure. What makes it a character is its **`Identity`** component, from the [`character` package](https://github.com/evefrontier/world-contracts/tree/main/contracts/character/sources) (`@evefrontier/world-character` on [MVR](https://www.moveregistry.com/)):
+In Cycle 8, a character is an **entity**, the same kind of on-chain object as a ship or a structure. What makes it a character is its **`Identity`** component, from the [`character` package](https://github.com/evefrontier/world-contracts/tree/v1.1.27/contracts/character/sources) (`@evefrontier/world-character` on [MVR](https://www.moveregistry.com/)):
 
 ```move
 public struct Identity has store {
@@ -89,7 +89,7 @@ function MyCharacter({ walletAddress }: { walletAddress: string }) {
 
 ## See also
 
-- [`identity.move`](https://github.com/evefrontier/world-contracts/blob/main/contracts/character/sources/identity.move) in world-contracts
+- [`identity.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.27/contracts/character/sources/identity.move) in world-contracts
 - [Access Control and Manifests](../smart-contracts/access-control-and-manifests.md)
 - [Events reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/events.md) in builder-scaffold
 - [Modular Architecture](../smart-contracts/modular-architecture.md)

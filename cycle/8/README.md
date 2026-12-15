@@ -1,7 +1,7 @@
 # Cycle 8
 
 {% hint style="warning" %}
-**Still in development.** Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change. The pages in this section describe them, and their code is on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main). Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md), which has ended, is kept for reference.
+**Still in development.** Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change. The pages in this section describe them, and the code they describe is world-contracts [`v1.1.27`](https://github.com/evefrontier/world-contracts/tree/v1.1.27), the version Stillness runs. Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md), which has ended, is kept for reference.
 
 The examples in builder-scaffold run on a **local network**, which they start for you.
 {% endhint %}
@@ -15,7 +15,7 @@ In Cycle 8, the world contracts are rebuilt around **modular assemblies**. In th
 - **Builders write rules, not whole assemblies.** You add your own rules to actions on structures you own, for example an allowlist or a fee. The game installs the modules. See [What You Can Build](smart-contracts/modularity-use-cases.md).
 - **Storage and power.** Inventories and the power grid with its fuel are on-chain. A player moves items from the game into a ship's or structure's on-chain storage, and from then on contracts can count and move them. Gates, turrets and network nodes are not part of the Cycle 8 contracts. See [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md).
 - **Sharing.** An owner can let other players use their ship or structure, through shared lists of characters called manifests. See [Access Control and Manifests](smart-contracts/access-control-and-manifests.md).
-- **Docking.** A ship must be docked at a structure to trade with it. Players dock in the game, and the game records it on-chain. Currently the game docks ships itself, so an owner can't yet choose who may dock at their structure. The contracts have a `Dock` permission for that, which the game doesn't use yet. See [What can be shared](smart-contracts/access-control-and-manifests.md#what-can-be-shared).
+- **Docking.** A ship must be docked at a structure to trade with it. Players dock in the game, and the game records it on-chain. Currently the game docks ships itself, so an owner can't yet choose who may dock at their structure. A `Dock` permission for that is planned for an upcoming world-contracts update, so details may change. See [What can be shared](smart-contracts/access-control-and-manifests.md#what-can-be-shared).
 - **Items and amounts.** Items are identified by type and variant, and amounts use a single base unit. See [Items, Fuel and Units](smart-contracts/items-fuel-and-units.md).
 
 ---

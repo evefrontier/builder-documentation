@@ -1,7 +1,7 @@
 # Environment Setup
 
 {% hint style="warning" %}
-This page sets you up for the Cycle 8 world contracts (v1, on the [`main` branch of world-contracts](https://github.com/evefrontier/world-contracts/tree/main)), which are still in development, so details may still change. The examples run on a **local Sui network**.
+This page sets you up for the Cycle 8 world contracts (world-contracts [`v1.1.27`](https://github.com/evefrontier/world-contracts/tree/v1.1.27), the version Stillness runs), which are still in development, so details may still change. The examples run on a **local Sui network**.
 {% endhint %}
 
 To build for Cycle 8 you need four tools on your computer. The examples in [builder-scaffold](https://github.com/evefrontier/builder-scaffold) start their own local Sui network in Docker, with the world contracts already deployed, so you don't need to install Sui or the Sui CLI.

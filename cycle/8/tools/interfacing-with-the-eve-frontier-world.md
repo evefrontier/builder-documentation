@@ -17,7 +17,7 @@ This page gives the overview. The detail, with working code, is in [builder-scaf
 
 ### The world SDK
 
-[`@evefrontier/world-sdk`](https://www.npmjs.com/package/@evefrontier/world-sdk) is a TypeScript library that builds the world contract calls for you. Its source is in [world-contracts](https://github.com/evefrontier/world-contracts/tree/main/sdk/world-sdk), and its version matches the world-contracts release it was built from. It works with the [Sui TypeScript SDK](https://sdk.mystenlabs.com/typescript), `@mysten/sui` version 3:
+[`@evefrontier/world-sdk`](https://www.npmjs.com/package/@evefrontier/world-sdk) is a TypeScript library that builds the world contract calls for you. Its source is in [world-contracts](https://github.com/evefrontier/world-contracts/tree/v1.1.27/sdk/world-sdk), and its version matches the world-contracts release it was built from. It works with the [Sui TypeScript SDK](https://sdk.mystenlabs.com/typescript), `@mysten/sui` version 3:
 
 ```bash
 pnpm add @evefrontier/world-sdk @mysten/sui
