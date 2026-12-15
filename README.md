@@ -34,12 +34,6 @@ Some of what builders can make:
 
 [What You Can Build](cycle/8/smart-contracts/modularity-use-cases.md) has each idea in more detail, with what's not possible yet.
 
-## Sharing without handing over
-
-An assembly has one owner, but owners don't have to do everything alone. A **manifest** is a list of characters, such as a tribe's members or its haulers. Point your assembly at one, and everyone on it can refuel, switch power and move cargo. One manifest can serve every assembly a group owns, and a change to it applies to all of them at once. Or open an assembly to anyone, and still keep each action to the players you choose.
-
-When you're done with an assembly, release it to your group, hand it to another player, or abandon it for anyone to claim.
-
 ## Why on-chain
 
 - **Everyone sees the same thing.** What the game sees, you and the tools you trust see too: the same fuel, the same stock, the same rules.
