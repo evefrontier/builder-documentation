@@ -14,9 +14,9 @@ What an assembly is made of, what it holds and who may use it are the same for e
 
 The parts of an assembly that matter to other players live on the [Sui](https://sui.io/) blockchain, where your code can read them and, with the owner's say-so, act on them:
 
-- **Power and fuel.** Which modules are on, how much fuel is left and how fast it burns, and when the grid trips.
-- **Storage.** The items in an assembly's on-chain storage, including their qualities.
-- **Access.** Who owns an assembly, who else may use it, and on what terms.
+- **Power and fuel.** What's running and how much fuel is left.
+- **Storage.** What each assembly holds.
+- **Access.** Who owns an assembly and who else may use it.
 - **Characters and killmails.** Who's who, and what happened.
 
 Each assembly offers **actions**, such as taking an item out of storage or switching a module on, and each action is a list of **rules** that must all be met. As an owner, you can set up actions of your own from the game's rules, and add rules you write yourself. You don't change the game's code: you add to what your own assemblies do, and anyone can build on what you make.
@@ -25,12 +25,12 @@ Each assembly offers **actions**, such as taking an item out of storage or switc
 
 Some of what builders can make:
 
-- **Shops and fuel stations** that trade while you're offline: "10 kg of fuel for 10 lenses", limited to the item, the quality and the amount you choose. Every trade is all or nothing.
-- **Rules about who and when:** allowlists, fees, day passes, opening hours, cooldowns, or a quality bar for what you'll accept.
-- **Shared and group-owned assemblies:** a crew list kept by an officer, a coalition's shared fuel depot, or an assembly owned by a vault or a vote, that no single member can take.
-- **Remote control and automation:** switch power and modules from outside the game, keep the most important modules running when power is short, and recover from a trip in one step.
-- **Dashboards, alerts and bots:** live stock, fuel left, time until it runs out, and a history of every trade.
-- **dApps:** a web page for your assembly that opens inside the game, so players can see what you offer and use it in a click.
+- **Services** that run while you're offline, such as shops and trades.
+- **Your own rules** for who may use your assemblies, and on what terms.
+- **Shared assemblies** run by a group rather than one player.
+- **Automation** that runs your assemblies from outside the game.
+- **Dashboards, alerts and bots** that show what's happening.
+- **dApps:** a web page for your assembly that opens inside the game.
 
 [What You Can Build](cycle/8/smart-contracts/modularity-use-cases.md) has each idea in more detail, with what's not possible yet.
 
