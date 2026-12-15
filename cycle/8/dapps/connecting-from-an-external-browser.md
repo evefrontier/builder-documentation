@@ -1,7 +1,7 @@
 # Connecting from an External Browser
 
 {% hint style="info" %}
-Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
+Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change.
 {% endhint %}
 
 A dApp doesn't have to run inside the game. You can open it in an ordinary web browser, such as Chrome, and connect your wallet there. This is how you test your own dApp while you build it.

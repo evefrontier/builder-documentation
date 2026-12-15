@@ -1,7 +1,7 @@
 # Move Patterns in Frontier
 
 {% hint style="info" %}
-Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
+Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change.
 {% endhint %}
 
 This page lists the Sui Move patterns you meet when you read or build on the Cycle 8 world contracts. Each one has a short example from the [world contracts](https://github.com/evefrontier/world-contracts). For how the pieces fit together, read [Modular Architecture](modular-architecture.md) first.

@@ -1,7 +1,7 @@
 # Cycle 8
 
 {% hint style="warning" %}
-**Still in development.** Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change. The pages in this section describe them, and the code they describe is world-contracts [`v1.1.27`](https://github.com/evefrontier/world-contracts/tree/v1.1.27), the version Stillness runs. Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md), which has ended, is kept for reference.
+**Still in development.** Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change. The pages in this section describe them, and the code they describe is world-contracts [`v1.1.27`](https://github.com/evefrontier/world-contracts/tree/v1.1.27), the version Stillness runs. Where these pages disagree with the code, the code is correct. [Cycle 7](../7/README.md), which has ended, is kept for reference.
 
 The examples in builder-scaffold run on a **local network**, which they start for you.
 {% endhint %}

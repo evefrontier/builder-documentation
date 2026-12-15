@@ -4,29 +4,32 @@ structure:
   readme: README.md
   summary: SUMMARY.md
 
-# The Cycle 7 pages moved into cycle/7/. These keep their old URLs working.
+# Old URLs from before the pages moved into cycle/7/ and cycle/8/. Where a Cycle 8 page
+# covers the same ground, the old URL goes there; otherwise to the historic Cycle 7 page.
 redirects:
+  cycle/8: cycle/8/README.md
+  cycle/7: cycle/7/README.md
   welcome/smart-infrastructure: cycle/7/smart-infrastructure.md
-  dapps/builder-dapps-quick-start: cycle/7/dapps/builder-dapps-quick-start.md
-  dapps/connecting-from-an-external-browser: cycle/7/dapps/connecting-from-an-external-browser.md
-  dapps/connecting-in-game: cycle/7/dapps/connecting-in-game.md
-  quickstart/environment-setup: cycle/7/quickstart/environment-setup.md
+  dapps/builder-dapps-quick-start: cycle/8/dapps/builder-dapps-quick-start.md
+  dapps/connecting-from-an-external-browser: cycle/8/dapps/connecting-from-an-external-browser.md
+  dapps/connecting-in-game: cycle/8/dapps/connecting-in-game.md
+  quickstart/environment-setup: cycle/8/quickstart/environment-setup.md
   smart-assemblies/gate: cycle/7/smart-assemblies/gate/README.md
   smart-assemblies/gate/build: cycle/7/smart-assemblies/gate/build.md
   smart-assemblies/introduction: cycle/7/smart-assemblies/introduction.md
   smart-assemblies/network-node: cycle/7/smart-assemblies/network-node.md
-  smart-assemblies/smart-character: cycle/7/smart-assemblies/smart-character.md
+  smart-assemblies/smart-character: cycle/8/smart-assemblies/smart-character.md
   smart-assemblies/storage-unit: cycle/7/smart-assemblies/storage-unit/README.md
   smart-assemblies/storage-unit/build: cycle/7/smart-assemblies/storage-unit/build.md
   smart-assemblies/turret: cycle/7/smart-assemblies/turret/README.md
   smart-assemblies/turret/build: cycle/7/smart-assemblies/turret/build.md
-  smart-contracts/eve-frontier-world-explainer: cycle/7/smart-contracts/eve-frontier-world-explainer.md
-  smart-contracts/introduction-to-smart-contracts: cycle/7/smart-contracts/introduction-to-smart-contracts.md
-  smart-contracts/move-patterns-in-frontier: cycle/7/smart-contracts/move-patterns-in-frontier.md
-  smart-contracts/object-model: cycle/7/smart-contracts/object-model.md
-  smart-contracts/ownership-model: cycle/7/smart-contracts/ownership-model.md
-  tools/dapp-kit: cycle/7/tools/dapp-kit.md
+  smart-contracts/eve-frontier-world-explainer: cycle/8/smart-contracts/modular-architecture.md
+  smart-contracts/introduction-to-smart-contracts: cycle/8/smart-contracts/introduction-to-smart-contracts.md
+  smart-contracts/move-patterns-in-frontier: cycle/8/smart-contracts/move-patterns-in-frontier.md
+  smart-contracts/object-model: cycle/8/smart-contracts/modular-architecture.md
+  smart-contracts/ownership-model: cycle/8/smart-contracts/access-control-and-manifests.md
+  tools/dapp-kit: cycle/8/tools/dapp-kit.md
   tools/efctl: cycle/7/tools/efctl.md
-  tools/interfacing-with-the-eve-frontier-world: cycle/7/tools/interfacing-with-the-eve-frontier-world.md
+  tools/interfacing-with-the-eve-frontier-world: cycle/8/tools/interfacing-with-the-eve-frontier-world.md
   tools/resources: cycle/7/tools/resources.md
-  tools/world-upgrades: cycle/7/tools/world-upgrades.md
+  tools/world-upgrades: cycle/8/tools/world-upgrades.md

@@ -1,7 +1,7 @@
 # World upgrades
 
 {% hint style="info" %}
-Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
+Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change.
 {% endhint %}
 
 The world contracts are upgraded from time to time, to fix bugs or add features. This page explains how upgrades work on Sui, how the Cycle 8 world is split into packages, and what you need to do after an upgrade.

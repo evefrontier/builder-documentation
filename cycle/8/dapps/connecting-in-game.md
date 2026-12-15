@@ -1,7 +1,7 @@
 # Connecting In-Game
 
 {% hint style="info" %}
-Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
+Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change.
 {% endhint %}
 
 Every assembly has a **base dApp**, made by EVE Frontier. When you interact with an assembly in the game, the game's browser opens it. An owner can also give an assembly a dApp of their own, which then opens inside the base dApp.

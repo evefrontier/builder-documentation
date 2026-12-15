@@ -1,7 +1,7 @@
 # Smart Character
 
 {% hint style="info" %}
-Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
+Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change.
 {% endhint %}
 
 Your character is your identity on-chain. It records your tribe and the wallet bound to you, and it holds the ownership of your ships and structures. Manifests list characters, not wallets.
