@@ -20,8 +20,10 @@ This page gives the overview. The detail, with working code, is in [builder-scaf
 [`@evefrontier/world-sdk`](https://www.npmjs.com/package/@evefrontier/world-sdk) is a TypeScript library that builds the world contract calls for you. Its source is in [world-contracts](https://github.com/evefrontier/world-contracts/tree/v1.1.27/sdk/world-sdk), and its version matches the world-contracts release it was built from. It works with the [Sui TypeScript SDK](https://sdk.mystenlabs.com/typescript), `@mysten/sui` version 3:
 
 ```bash
-pnpm add @evefrontier/world-sdk @mysten/sui
+pnpm add @evefrontier/world-sdk@1.1.27 @mysten/sui
 ```
+
+Install the version that matches the contracts on the server you build for. Stillness runs world-contracts 1.1.27, and a newer SDK can build calls those contracts don't have yet.
 
 Each SDK function adds one or more calls to a Sui `Transaction`. It names the world packages by their [MVR](https://www.moveregistry.com/) names, such as `@evefrontier/world-core`, so you don't set package IDs. The SDK's `createWorldClient` gives you a Sui gRPC client that resolves those names. See [World upgrades](world-upgrades.md) for the names and how they follow upgrades.
 
