@@ -30,7 +30,7 @@ A manifest isn't part of any assembly. Owners choose to follow it, so one tribe 
 
 An owner can follow a manifest they created or are on.
 
-Whoever holds a manifest's capability can delete the manifest, and so can the game's admins. After that, nobody passes as a member of that list, so assemblies that follow it no longer let its characters in. Their other settings, such as the open switch and rules that don't use that list, still work. If the capability is destroyed while the manifest still exists, its list is frozen for good, and only an admin can delete it.
+Whoever holds a manifest's capability can delete the manifest. After that, nobody passes as a member of that list, so assemblies that follow it no longer let its characters in. Their other settings, such as the open switch and rules that don't use that list, still work. If the capability is destroyed while the manifest still exists, the manifest is orphaned: its list is frozen for good, and only the game's admins can delete it. They delete only orphaned manifests.
 
 ---
 

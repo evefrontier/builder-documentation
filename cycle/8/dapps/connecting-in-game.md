@@ -18,17 +18,17 @@ Anyone can see:
 - its power: whether it's on, its generators, fuel and modules
 - what's in its inventories
 
-What else you can do depends on who you are:
+What else you can do in the base dApp depends on who you are:
 
 | You are | You can also |
 | --- | --- |
-| The owner | Switch the power on and off, edit the name, description and dApp URL, and choose who shares control |
-| A character the owner shares control with | Switch the power on and off |
-| Anyone else | Nothing more |
+| The owner | Switch the power on and off, edit the name, description and dApp URL, and choose which manifest the assembly follows |
+| On the assembly's manifest | Switch the power on and off |
+| Anyone else | Nothing more, unless the owner made the assembly open or it was abandoned. Then you can do what manifest members can. |
 
-Who shares control is set with a [manifest](../smart-contracts/access-control-and-manifests.md): the owner can create one, make the assembly follow it, and add or remove characters.
+Who shares control is set with a [manifest](../smart-contracts/access-control-and-manifests.md). Anyone can create one, and only its author adds or removes characters. The owner makes the assembly follow a manifest they wrote or are on.
 
-Switching modules and generators on and off, and moving items in and out, stay in the game. The base dApp shows them but doesn't change them.
+The base dApp shows modules, generators and inventories but doesn't change them. On-chain, manifest members can also switch modules and generators and move items, so your own dApp can offer that.
 
 ## Sponsored actions
 
@@ -38,7 +38,7 @@ What you do in the base dApp is sent as a **sponsored transaction**: it's a real
 - switching the power grid on or off
 - creating a manifest, sharing an assembly with the characters on it, and adding or removing characters
 
-The chain still checks that you're allowed: only the owner can edit the manifest, and only the owner or a character on an attached manifest can switch the power. [dApp Kit](../tools/dapp-kit.md) shows how your own dApp can send the same actions.
+The chain still checks that you're allowed: only the owner can edit the details and choose the manifest, only a manifest's author can change its list, and only the owner or a character on the manifest can switch the power. [dApp Kit](../tools/dapp-kit.md) shows how your own dApp can send the same actions.
 
 ## Give an assembly your own dApp
 
