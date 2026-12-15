@@ -8,7 +8,7 @@
 
 There's no fixed list of ship hulls or structure types. A ship and a structure are both **assemblies**: sections joined together and fitted with modules, such as cargo holds, generators, fuel bays, reactors, weapons and docking clamps. An assembly is the sum of its parts. A mining rig, a hauler and a warship can look nothing alike, and a fuel depot is just an assembly with an anchor.
 
-Assemblies need power to run. Generators burn fuel, modules draw power, and if you ask for more than you have, the main switch trips and everything goes dark. Fuel, power and storage now work the same way for everyone, in the game and in any tool that reads them.
+What an assembly is made of, what it holds and who may use it are the same for everyone: in the game, and in any tool that reads them.
 
 ## What's open to builders
 
