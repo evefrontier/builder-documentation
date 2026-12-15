@@ -46,7 +46,7 @@ Whoever holds a manifest's capability can delete the manifest, and so can the ga
 | `Refuel` | Put fuel in | The game client |
 | `GameCargoIn`, `GameCargoOut` | Move items between the game and on-chain storage | The game client |
 
-A `Dock` permission, which lets a structure's policy decide who may dock a ship there, is planned for an upcoming world-contracts update. Until then, the game docks ships itself. Details may change.
+A `Dock` permission, which lets a structure's policy decide who may dock a ship there, is in world-contracts releases from `v1.1.28`. Stillness runs `v1.1.27`, so until it is upgraded the game docks ships itself. You can [try a newer release on localnet](https://github.com/evefrontier/builder-scaffold#trying-a-newer-world-contracts-release) now. Details may still change.
 
 The game client sends its own actions and pays their gas, so those can be shared with a manifest or with anyone, but not with a rule you've written yourself.
 
