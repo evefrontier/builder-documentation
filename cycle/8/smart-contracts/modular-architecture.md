@@ -36,7 +36,7 @@ In Cycle 8, the base object stays small, behaviour comes from installed componen
 | --- | --- | --- |
 | **Entity** | The on-chain object for a ship, a structure or a character | Your storage structure |
 | **Component** | A piece of state installed on an entity. Some are **modules** players see in the game | A storage module, a power grid |
-| **Action** | A named list of requirements the entity offers | `mytribe_exchange`: trade ore for parts |
+| **Action** | A named list of requirements the entity offers | `mytribe_exchange`: trade ore for fuel |
 | **Requirement** | One rule in an action, with its settings | "Deposit exactly 10 ore", "Must be on my allowlist" |
 | **Request** | The checklist for one use of an action, in one transaction | A player's trade, in progress |
 

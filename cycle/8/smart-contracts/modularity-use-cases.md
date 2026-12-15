@@ -26,7 +26,7 @@ This page lists what that lets you build, in plain words. Each idea says whether
 
 ## A shop or exchange
 
-Players dock their ship at your structure, hand over one item and get another back. For example: 10 ore for 1 part, fuel for tickets, or a part for 20 EVE.
+Players dock their ship at your structure, hand over one item and get another back. For example: 10 ore for 2 kg of fuel, or 2 kg of fuel for 20 EVE.
 
 You build it from the game's own rules, with no code: *the player puts in 10 of this item* and *the player takes out 1 of that item*. The rules set the price, so a trade that doesn't match is refused. The rules can name an item type, one exact variant of it, and a minimum and maximum amount.
 
@@ -37,7 +37,7 @@ Good to know:
 - **It's all or nothing.** The whole trade is one transaction: if any part fails, nothing moves.
 - **Open the counter.** By default only you and your main manifest can move cargo in or out, so you also set a rule that lets anyone move cargo through your trade action. Point that rule at a manifest instead, and only characters on it can trade. See [Access Control and Manifests](access-control-and-manifests.md#who-may-act).
 
-Ideas: a fuel station, a parts shop, a trade-in counter that swaps one material for another.
+Ideas: a fuel station, an ore buyer, a trade-in counter that swaps one material for another.
 
 ---
 
@@ -103,7 +103,7 @@ The [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/mai
 
 If you use an AI agent such as Claude, clone [builder-scaffold](https://github.com/evefrontier/builder-scaffold) and open it in your agent. The examples, and the detail behind this page, are there. Then describe what you want in game terms, for example:
 
-- "Can I make my storage sell 1 part for 20 EVE, only to characters on my list?"
+- "Can I make my storage sell 2 kg of fuel for 20 EVE, only to characters on my list?"
 - "Add a cooldown to the trading post, so each character can trade once an hour."
 - "Build a page that shows my storage's stock and warns me when fuel runs low."
 

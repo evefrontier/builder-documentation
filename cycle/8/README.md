@@ -44,7 +44,7 @@ If you use an AI agent such as Claude, at any level of experience. [Building wit
 
 1. Read [What You Can Build](smart-contracts/modularity-use-cases.md) first. Knowing what's possible, and what isn't yet, helps you ask for the right things.
 2. Clone [builder-scaffold](https://github.com/evefrontier/builder-scaffold) and open it in your agent. Its `AGENTS.md` tells the agent how the repository works, where the examples and reference are, and how to test a change.
-3. Describe what you want in game terms, for example "a shop that sells 1 part for 20 EVE, only to characters on my list". Ask the agent to explain what it builds, and to run it on the local network first.
+3. Describe what you want in game terms, for example "a shop that sells 2 kg of fuel for 20 EVE, only to characters on my list". Ask the agent to explain what it builds, and to run it on the local network first.
 
 If you're new to blockchain, ask your agent to explain anything you don't follow, using these pages as the source.
 

@@ -46,7 +46,7 @@ Cycle 8's world contracts are deployed, and you can use them on a server where C
 
 **Describe the goal in game terms,** not in code. Say who uses it, what changes hands, and any conditions:
 
-- "Can my storage structure sell 1 part for 20 EVE, only to characters on my list?"
+- "Can my storage structure sell 2 kg of fuel for 20 EVE, only to characters on my list?"
 - "Add a cooldown to the trading post, so each character can trade once an hour."
 - "Build a page that shows my structure's stock and warns me when fuel runs low."
 - "Keep my storage module powered first, and switch the others off when power runs short."

@@ -76,7 +76,7 @@ These are EVE Frontier's own ideas. [Modular Architecture](smart-contracts/modul
 
 **Component and module.** A piece of an entity, such as storage or a power grid. The ones players see in the game are **modules**. The game installs them; builders don't.
 
-**Action.** Something an entity lets you do, such as "trade 10 ore for 1 part". An action is a list of rules.
+**Action.** Something an entity lets you do, such as "trade 10 ore for 2 kg of fuel". An action is a list of rules.
 
 **Requirement (rule).** One rule in an action, such as "deposit exactly 10 ore" or "must be on the owner's list". Every rule must be met for the action to work. The game provides rules for items and power, and builders can write their own.
 

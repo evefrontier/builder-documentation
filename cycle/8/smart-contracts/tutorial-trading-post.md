@@ -21,10 +21,10 @@ You build the trading post in four steps. Each step adds one idea:
 
 | Step | The trade | What you learn |
 | --- | --- | --- |
-| 1 | Barter: 10 ore for 1 part | Set up a trade using only the game's built-in inventory rules, with no Move code |
-| 2 | The same barter, for listed characters only | Write your own rule (an allowlist) in Move |
+| 1 | Barter: 10 ore for 2 kg of fuel | Set up a trade using only the game's built-in inventory rules, with no Move code |
+| 2 | The same barter, for allowlisted characters only | Write your own rule (an allowlist) in Move |
 | 3 | The same barter, plus a 5 EVE fee | Write a rule that takes a payment |
-| 4 | A shop: 1 part for 20 EVE | Sell for currency instead of items |
+| 4 | A shop: 2 kg of fuel for 20 EVE | Sell for currency instead of items |
 
 Then you run a **dApp**, a web page that shows the trading post's stock and lets a player make any of the four trades from the browser.
 

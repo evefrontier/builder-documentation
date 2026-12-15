@@ -14,7 +14,7 @@ In Cycle 8, every item type can come in several **variants**, and every amount o
 
 Blockchains don't store fractions, so every amount is a whole number of a small **base unit**. What one base unit means depends on how the item is counted:
 
-- **Items counted one by one,** such as parts: one base unit is one item. 3 parts is `3`.
+- **Items counted one by one:** one base unit is one item. 3 items is `3`.
 - **Items counted by mass,** such as ore and fuel: one base unit is a billionth of a kilogram (1e-9 kg). 1 kg is `1_000_000_000`, and 12.5 kg is `12_500_000_000`. Fuel is always counted by mass.
 
 Other values with a fraction, such as a fuel's impulse or power in MW, use the same scale: 1.0 is `1_000_000_000`. So 0.5 MW is `500_000_000`.
