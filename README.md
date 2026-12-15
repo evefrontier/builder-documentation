@@ -4,13 +4,9 @@
 
 **EVE Frontier** is a cruel space survival game in a single, shared universe. You wake in the remains of a broken world, and survive, then thrive, by building. Everything you fly and everything you anchor in space is something you, or someone else, put together. And the parts of that world that players build on are open: anyone can read them, and anyone can write tools and rules for them.
 
-{% hint style="info" %}
-**Cycle 8, "Sigils", is here.** Every ship and structure is now an assembly built from parts, and its power, fuel, storage and access are on-chain. To start building, read [Cycle 8](cycle/8/README.md). [Cycle 7](cycle/7/README.md) is kept for reference.
-{% endhint %}
-
 ## Everything is an assembly
 
-In Cycle 8 there's no fixed list of ship hulls or structure types. A ship and a structure are both **assemblies**: sections joined together and fitted with modules, such as cargo holds, generators, fuel bays, reactors, weapons and docking clamps. An assembly is the sum of its parts. A mining rig, a hauler and a warship can look nothing alike, and a fuel depot is just an assembly with an anchor.
+There's no fixed list of ship hulls or structure types. A ship and a structure are both **assemblies**: sections joined together and fitted with modules, such as cargo holds, generators, fuel bays, reactors, weapons and docking clamps. An assembly is the sum of its parts. A mining rig, a hauler and a warship can look nothing alike, and a fuel depot is just an assembly with an anchor.
 
 Assemblies need power to run. Generators burn fuel, modules draw power, and if you ask for more than you have, the main switch trips and everything goes dark. Fuel, power and storage now work the same way for everyone, in the game and in any tool that reads them.
 
@@ -27,7 +23,7 @@ Each assembly offers **actions**, such as taking an item out of storage or switc
 
 ## What you can build
 
-Some of what builders can make this cycle:
+Some of what builders can make:
 
 - **Shops and fuel stations** that trade while you're offline: "10 kg of fuel for 10 lenses", limited to the item, the quality and the amount you choose. Every trade is all or nothing.
 - **Rules about who and when:** allowlists, fees, day passes, opening hours, cooldowns, or a quality bar for what you'll accept.
