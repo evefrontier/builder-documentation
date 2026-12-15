@@ -19,7 +19,7 @@ In Cycle 8, the world contracts hold:
 - **Power**: power grids, generators, fuel bays and fuel.
 - **Access**: who besides the owner may use an assembly, through manifests and policies.
 
-Gates, turrets and network nodes are not part of the Cycle 8 contracts.
+Gates and turrets will follow as modules in a future cycle.
 
 ## Modular contracts
 
