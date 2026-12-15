@@ -79,7 +79,3 @@
 
 * [A Work In Progress](contributing/a-work-in-progress.md)
 * [How to Contribute](CONTRIBUTING.md)
-
-## Blogs
-
-* [Moving into the Future](blogs/moving-into-the-future.md)
