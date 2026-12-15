@@ -63,11 +63,23 @@ pnpm --version
 You're ready when:
 
 - `git --version` prints a version;
-- `docker info` prints details about the Docker server rather than an error;
+- `docker info` prints details about the Docker server rather than an error. If Docker Desktop is still starting, wait until it shows the engine is running, then try again;
 - `node --version` shows the latest v26 release listed on [nodejs.org](https://nodejs.org/en/download);
 - `pnpm --version` shows 12 or later.
 
 If a command isn't recognized in a new window, the tool's folder isn't on your `PATH`. With a version manager such as fnm, that usually means its shell setup is missing.
+
+### Check which copy runs
+
+If a tool is installed more than once, the wrong copy can answer. List them all:
+
+- PowerShell: `Get-Command node, pnpm, docker -All`
+- Command Prompt: `where node pnpm docker`
+- WSL, macOS and Linux: `which -a node pnpm docker`
+
+The first path for each tool is the one that runs, and it should be the one you installed. In WSL, none should start with `/mnt/c`: that's a Windows copy. If the wrong one comes first, uninstall it or move it later in your `PATH`.
+
+Inside builder-scaffold, the versions can differ from the ones you installed, and that's expected. `pnpm --version` shows the version the repository asks for, and with a version manager, `node --version` can show the one in its `.nvmrc`.
 
 ---
 
