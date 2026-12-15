@@ -13,7 +13,7 @@ Both use React, Vite and the [Mysten dApp Kit](https://sdk.mystenlabs.com/dapp-k
 
 ## Before you begin
 
-- Set up the tools on [Environment Setup](../quickstart/environment-setup.md): Git, Node.js 26 or later and pnpm 12 or later.
+- Set up the tools on [Environment Setup](../quickstart/environment-setup.md): Git, Node.js 26 (the latest LTS release) and pnpm 12 or later.
 - Install [EVE Vault](../../../eve-vault/browser-extension.md), the wallet the dApps connect to.
 
 ## Run the dApp template
@@ -26,7 +26,11 @@ pnpm install
 pnpm dev
 ```
 
-Then open [http://localhost:5173](http://localhost:5173) and click **Connect Wallet** to connect EVE Vault.
+In Command Prompt, use `copy .envsample .env` instead of `cp`.
+
+Then open [http://localhost:5173](http://localhost:5173) and click **Connect Wallet** to connect EVE Vault. To see an entity, add its ID to the address, such as `http://localhost:5173/?itemId=<ID>`, or set `VITE_OBJECT_ID` (see below). Without one, the page shows no entity.
+
+If another Vite app is already running, such as the trading post's dApp, the template starts on the next free port, such as 5174. The terminal shows the address.
 
 ## Settings
 
@@ -35,7 +39,7 @@ The template reads two settings from `.env`:
 | Setting | What it does |
 | --- | --- |
 | `VITE_OBJECT_ID` | The world entity to show. If it's empty, the dApp uses the `?itemId=` parameter in its URL. |
-| `VITE_EVE_WORLD_TIER` | Which game server's world packages to read. Leave it empty to read Stillness. |
+| `VITE_EVE_WORLD_TIER` | Which game server's world packages to read. If it's empty, the dApp uses the `?tenant=` parameter in its URL, and without that, Stillness. |
 
 You don't set package IDs. In Cycle 8 the world is made up of several packages, such as `world-core` and `world-inventory`, and dapp-kit finds the right ones for the server through their [MVR](https://www.moveregistry.com/) names. When a package is upgraded, your dApp picks up the new version without a change to `.env`.
 

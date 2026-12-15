@@ -16,13 +16,13 @@ Cycle 8's world contracts are deployed, and you can use them on a server where C
 
 **If you're new to blockchain,** skim the [Concepts Primer](concepts.md). You don't need to understand everything, but words like *transaction*, *gas* and *signing* will come up.
 
-**What you need:** an AI coding agent that can run commands on your computer, [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 26 or later, [pnpm](https://pnpm.io/installation) and [Git](https://git-scm.com/). You don't need the Sui CLI.
+**What you need:** an AI coding agent that can run commands on your computer, [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 26 (the latest LTS release), [pnpm](https://pnpm.io/installation) 12 or later and [Git](https://git-scm.com/). You don't need the Sui CLI.
 
 ---
 
 ## Set up
 
-1. **Clone builder-scaffold** and open it in your agent:
+1. **Clone builder-scaffold** and open the whole repository in your agent, not just one example's folder:
 
    ```bash
    git clone https://github.com/evefrontier/builder-scaffold.git
@@ -53,7 +53,7 @@ Cycle 8's world contracts are deployed, and you can use them on a server where C
 
 **Ask before it builds.** "Is this possible with the Cycle 8 contracts? Which parts need Move code, and which are just setup?" A good answer names the actions and rules it will use. If it can't point to them in the docs or the examples, ask it to check.
 
-**Build on the local network, and let the tests decide.** The examples check their own results: balances before and after, and that a bad trade is refused. Ask the agent to do the same for your changes, and to run the example's checks (`pnpm all`, `pnpm move:test` and `pnpm typecheck`) before saying it's done.
+**Build on the local network, and let the tests decide.** The examples check their own results: balances before and after, and that a bad trade is refused. Ask the agent to do the same for your changes, and to run the example's checks before saying it's done: `pnpm typecheck` and `pnpm lint` in every example, plus `pnpm move:test` for the trading post and `pnpm test` for power-automation and the dashboard. `pnpm all` runs the whole example end to end.
 
 **Ask it to explain.** "Walk me through what this contract does." "What does a player sign, and how much gas does it cost them?" "What happens if someone passes in another player's character?" If you're new, this is how you learn; if you're experienced, it's how you review.
 

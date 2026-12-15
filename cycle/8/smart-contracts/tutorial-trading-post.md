@@ -48,7 +48,7 @@ Each ship and structure has an on-chain inventory. A player moves items into it 
 
 ## Before you start
 
-**What you need:** [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 26 or later, and [pnpm](https://pnpm.io/installation) 12 or later. You don't need the Sui CLI: the tutorial starts a local Sui network in Docker, with the world contracts already deployed. [Environment Setup](../quickstart/environment-setup.md) lists where to get them and how to check your setup.
+**What you need:** [Git](https://git-scm.com/), [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org/) 26 (the latest LTS release), and [pnpm](https://pnpm.io/installation) 12 or later. You don't need the Sui CLI: the tutorial starts a local Sui network in Docker, with the world contracts already deployed. [Environment Setup](../quickstart/environment-setup.md) lists where to get them and how to check your setup.
 
 **On Windows**, the tutorial works natively, in PowerShell or Command Prompt, or in WSL 2. [Environment Setup](../quickstart/environment-setup.md) covers both.
 
@@ -59,7 +59,7 @@ Each ship and structure has an on-chain inventory. A player moves items into it 
 
 You don't type code into files: all the code is written. In each step you run the commands shown, and the tutorial explains what they do. To try a trade of your own, change the trades in one file and run the step again.
 
-**Using an AI agent?** Clone builder-scaffold and open `examples/trading-post` in your agent. The tutorial and the code sit side by side, so you can ask it to walk you through a step, explain a contract, or change a trade.
+**Using an AI agent?** Clone builder-scaffold, open the whole repository in your agent so it reads `AGENTS.md`, and point it at `examples/trading-post`. The tutorial and the code sit side by side, so you can ask it to walk you through a step, explain a contract, or change a trade.
 
 ---
 

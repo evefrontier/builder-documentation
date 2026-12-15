@@ -13,10 +13,10 @@ The [dApp template in builder-scaffold](https://github.com/evefrontier/builder-s
 ## Install
 
 ```bash
-pnpm add @evefrontier/dapp-kit@^0.2.0 @tanstack/react-query @mysten/dapp-kit-react @mysten/sui react react-dom
+pnpm add "@evefrontier/dapp-kit@^0.2.0" @tanstack/react-query @mysten/dapp-kit-react @mysten/sui react react-dom
 ```
 
-Name the version: 0.1 is the Cycle 7 version. Keep `react`, `@tanstack/react-query`, `@mysten/dapp-kit-react` and `@mysten/sui` on the same major versions as dapp-kit's own dependencies (React 19, dApp Kit React 3, Sui SDK 3), or you can get type and runtime mismatches. dapp-kit also has `@wallet-standard/ui` as a peer dependency, which pnpm installs for you.
+Use dapp-kit 0.2, the version for Cycle 8. 0.1 only works with Cycle 7. Keep the quotes around the version: without them, Command Prompt drops the `^`. Keep `react`, `@tanstack/react-query`, `@mysten/dapp-kit-react` and `@mysten/sui` on the same major versions as dapp-kit's own dependencies (React 19, dApp Kit React 3, Sui SDK 3), or you can get type and runtime mismatches. dapp-kit also has `@wallet-standard/ui` as a peer dependency, which pnpm installs for you.
 
 {% hint style="info" %}
 **Upgrading from 0.1?** 0.2 reads Cycle 8 world entities. The Cycle 7 API is gone: `Assemblies`, `AssemblyType`, `getAssemblyWithOwner` and the other assembly helpers are removed, and `useSmartObject()` returns `entity` and `entityOwner` instead of `assembly`.

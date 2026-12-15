@@ -10,7 +10,7 @@ To build for Cycle 8 you need four tools on your computer. The examples in [buil
 
 ## Supported systems
 
-**Prerequisite:** [Docker](https://docs.docker.com/get-docker/) installed and running, on a 64-bit Intel, AMD or Arm processor. The local network image is built only for those, because Sui publishes Linux builds only for them.
+**Prerequisite:** [Docker](https://docs.docker.com/get-docker/) installed and running, on a 64-bit Intel or AMD processor, or an Arm processor on macOS or Linux. The local network image is built only for those, because Sui publishes Linux builds only for them.
 
 - Windows 11\*
 - macOS 15 Sequoia or newer\*
@@ -30,7 +30,7 @@ Install each tool by following the instructions on its own site:
 | --- | --- | --- |
 | Git | Any recent | [git-scm.com](https://git-scm.com/downloads) |
 | Docker | Any recent: Docker Desktop on Windows and macOS, Docker Desktop or Docker Engine on Linux | [docker.com](https://docs.docker.com/get-docker/) |
-| Node.js | 26 or later | [nodejs.org](https://nodejs.org/en/download) |
+| Node.js | The latest 26 LTS release | [nodejs.org](https://nodejs.org/en/download) |
 | pnpm | 12 or later | [pnpm.io](https://pnpm.io/installation), or run `npm install -g pnpm` once Node.js is installed |
 
 - **Node.js:** many people install Node with a version manager, such as [fnm](https://github.com/Schniz/fnm) or [nvm](https://github.com/nvm-sh/nvm), so they can switch between versions. The nodejs.org download page offers this. If you use fnm, also follow its [shell setup](https://github.com/Schniz/fnm#shell-setup) for your terminal, so `node` works in every new terminal window.
@@ -64,7 +64,7 @@ You're ready when:
 
 - `git --version` prints a version;
 - `docker info` prints details about the Docker server rather than an error;
-- `node --version` shows v26 or later;
+- `node --version` shows the latest v26 release listed on [nodejs.org](https://nodejs.org/en/download);
 - `pnpm --version` shows 12 or later.
 
 If a command isn't recognized in a new window, the tool's folder isn't on your `PATH`. With a version manager such as fnm, that usually means its shell setup is missing.
