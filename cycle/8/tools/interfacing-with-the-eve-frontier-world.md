@@ -206,8 +206,8 @@ Transactions leave events, such as items deposited, power switched or a killmail
 ```graphql
 {
   events(
-    first: 20
-    filter: { type: "0x08f6ccd3c9759f6982d9275d4300315f4d3daf58db106435efb344498b5da53d::item::ItemDeposited" }
+    last: 20
+    filter: { type: "0x08f6ccd3c9759f6982d9275d4300315f4d3daf58db106435efb344498b5da53d::item::ItemMinted" }
   ) {
     nodes {
       timestamp
@@ -219,7 +219,7 @@ Transactions leave events, such as items deposited, power switched or a killmail
 }
 ```
 
-That's the `ItemDeposited` event of `@evefrontier/world-inventory` on Stillness. Every Cycle 8 event, with its fields and units, is in builder-scaffold's [events reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/events.md). Store events off-chain, or subscribe to them, for dashboards, alerts and bots. The scaffold's [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/main/examples/dashboard) is one.
+That's the 20 latest `ItemMinted` events of `@evefrontier/world-inventory` on Stillness: items moved from the game into on-chain storage. `ItemBurned` is the way back. `ItemDeposited` and `ItemWithdrawn` are for items that move between on-chain inventories, as in a trade. A query for a type that has no events yet returns an empty list, not an error. Every Cycle 8 event, with its fields and units, is in builder-scaffold's [events reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/events.md). Store events off-chain, or subscribe to them, for dashboards, alerts and bots. The scaffold's [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/main/examples/dashboard) is one.
 
 ---
 
