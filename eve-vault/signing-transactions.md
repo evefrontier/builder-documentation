@@ -24,6 +24,16 @@ At the bottom are **Approve** and **Reject**, plus a network selector showing th
 
 ---
 
+## Connecting a site
+
+Before a site can ask you to sign anything, it has to connect to EVE Vault. The first time, a **Connect to site** popup shows the site's full address. A connected site can see your wallet address, and can ask you to approve transactions and messages. It can't sign anything without your approval.
+
+Check the address, then choose **Approve** or **Reject**.
+
+To see which sites are connected, open **Connected Sites** from the account menu. **Disconnect** removes one, and **Disconnect all** removes them all.
+
+---
+
 ## Outcome, Warnings, and Payload tabs
 
 Transaction requests include a compact set of tabs so you can inspect exactly what you're signing before approving.
