@@ -1,7 +1,7 @@
 # Introduction to Smart Contracts in EVE Frontier
 
 {% hint style="info" %}
-Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
+Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change.
 {% endhint %}
 
 ## What are smart contracts?

@@ -95,7 +95,7 @@ The [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/mai
 - **Docking** is recorded by the game. Your code can't dock or undock a ship.
 - **Builders' actions are not sponsored.** The player who uses your action pays its gas.
 - **Refuelling and moving items between the game and the chain** are sent by the game client. You can share them with a manifest or with anyone, but not put your own rule on them. See [Access Control and Manifests](access-control-and-manifests.md#what-can-be-shared).
-- **Public servers:** you can use Cycle 8's contracts on a server where Cycle 8 is live. Until one is, the examples run on localnet only.
+- **Public servers:** Cycle 8's contracts are live on Stillness. The examples run on localnet, where they can also play the game's part, such as creating items.
 
 ---
 

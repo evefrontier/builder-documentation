@@ -1,7 +1,7 @@
 # dApp Kit
 
 {% hint style="info" %}
-Cycle 8's world contracts are deployed, and you can use them on a server where Cycle 8 is live. They are still in development, so details may still change.
+Cycle 8's world contracts are live on Stillness. They are still in development, so details may still change.
 {% endhint %}
 
 `@evefrontier/dapp-kit` is a React library for EVE Frontier dApps. It connects to EVE Vault, reads one world entity, such as a ship or a storage structure, and sends sponsored transactions that the player doesn't pay gas for. Version 0.2 is the Cycle 8 version.
