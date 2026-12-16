@@ -1,11 +1,7 @@
 # A Work In Progress
 
-As we transition EVE Frontier to the Sui Blockchain we are also re-writing all of our documentation to reflect this change and expanding the scope of this site to better serve those new to building in EVE Frontier.&#x20;
+This documentation changes with the game. The pages under [Cycle 8](../cycle/8/README.md) describe the game as it runs today, and the world contracts they describe are still in development. The [Cycle 7](../cycle/7/README.md) pages are kept for reference.
 
-This will be a gradual process and you will notice //todo's on a number of pages, these pages are still being actively worked on and will be filled out over the coming days and weeks.&#x20;
-
-That's not the end however; and this new documentation site has been designed for community contribution going forward, so that together, we can build a better experience for builders at all skill levels.&#x20;
-
-
+If something is wrong, missing or hard to follow, please help fix it: [How to Contribute](../CONTRIBUTING.md) explains how.
 
 <figure><img src="../.gitbook/assets/banner7.png" alt=""><figcaption></figcaption></figure>

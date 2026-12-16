@@ -14,7 +14,7 @@ EVE Frontier runs on the [Sui](https://sui.io/) blockchain, leveraging the power
 - **Object-Centric Model:** Every asset is a unique on-chain object with its own identity, ownership, and history.
 - **Native Support for Games:** Built with composability and upgradability in mind.
 
-Learn more: [Sui Documentation](https://docs.sui.io/concepts) — [Understanding Sui's architecture](https://docs.sui.io/concepts/architecture)
+Learn more: [Sui Documentation](https://docs.sui.io/concepts) — [Understanding Sui's architecture](https://docs.sui.io/develop/sui-architecture)
 
 ---
 
@@ -35,5 +35,5 @@ New to Move? Start with the [Hello World example](https://docs.sui.io/guides/dev
 ## Getting Started
 
 - [Learn Sui basics](https://docs.sui.io/concepts)
-- [Try Move tutorials](https://docs.sui.io/guides/developer/getting-started/)
+- [Try Move tutorials](https://docs.sui.io/getting-started)
 - [Explore Sui Dev Tools](https://docs.sui.io/references/sui-sdks)
