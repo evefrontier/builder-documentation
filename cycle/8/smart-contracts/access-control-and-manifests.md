@@ -1,7 +1,7 @@
 # Access Control and Manifests
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (world-contracts [`v1.1.27`](https://github.com/evefrontier/world-contracts/tree/v1.1.27), the version Stillness runs), which are still in development, so details may still change. Where this page disagrees with the code, the code is correct.
+This page describes the Cycle 8 world contracts (world-contracts [`v1.1.31`](https://github.com/evefrontier/world-contracts/tree/v1.1.31), the version Stillness runs), which are still in development, so details may still change. Where this page disagrees with the code, the code is correct.
 {% endhint %}
 
 Every ship and structure has one owner, but in Cycle 8 the owner doesn't have to do everything alone. They can share it: let their tribe refuel it and switch its power, let haulers move cargo, or open a shop counter to anyone. Sharing is set up on-chain, with no code, using **manifests** and each assembly's **policy**.
@@ -45,8 +45,7 @@ Whoever holds a manifest's capability can delete the manifest. After that, nobod
 | `CargoIn`, `CargoOut` | Move items into or out of storage, between ships and structures | Any app |
 | `Refuel` | Put fuel in | The game client |
 | `GameCargoIn`, `GameCargoOut` | Move items between the game and on-chain storage | The game client |
-
-A `Dock` permission, which lets a structure's policy decide who may dock a ship there, is in world-contracts releases from `v1.1.28`. Stillness runs `v1.1.27`, so until it is upgraded the game docks ships itself. You can [try a newer release on localnet](https://github.com/evefrontier/builder-scaffold#trying-a-newer-world-contracts-release) now. Details may still change.
+| `Dock` | Dock a ship at the structure. Docking at your own structure needs no permission. | The game client |
 
 The game client sends its own actions and pays their gas, so those can be shared with a manifest or with anyone, but not with a rule you've written yourself.
 
@@ -72,7 +71,7 @@ A rule can be:
 The owner always passes, whatever the rules say, and only the owner can change the policy. The open switch never lets anyone claim the assembly or change its settings.
 
 {% hint style="info" %}
-**Opening a shop.** Cargo defaults to the owner and the main manifest, so a shop needs a rule that lets anyone move cargo through its trade action, for example an empty `CargoOut` rule for the action `mytribe_vend`. Rules for one action leave the rest of the assembly closed. A list rule instead of an empty one makes the shop members-only, with no Move code.
+**Opening a shop.** Cargo defaults to the owner and the main manifest, so a shop needs a rule that lets anyone move cargo through its trade action, for example an empty `CargoOut` rule for the action `mytribe_vend`. Rules for one action leave the rest of the assembly closed. A list rule instead of an empty one makes the shop members-only, with no Move code. Visitors must also be able to dock, and `Dock` has the same default, so a shop open to everyone also needs an empty `Dock` rule.
 {% endhint %}
 
 ---
@@ -105,7 +104,7 @@ A new owner keeps the manifest and rules until they change them. The owner can a
 
 The detail is in builder-scaffold: the [access reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/access.md) has the permission types, how to meet a permission, the calls that edit a policy or a manifest, the ownership calls, the world SDK helpers and the events. It also shows how to [open a shop](https://github.com/evefrontier/builder-scaffold/blob/main/docs/access.md#example-opening-a-shop).
 
-The design and its reasoning are in [ADR-0007: Access Control for Social Play](https://github.com/evefrontier/world-contracts/blob/v1.1.27/docs/adr/0007-access-control.md).
+The design and its reasoning are in [ADR-0007: Access Control for Social Play](https://github.com/evefrontier/world-contracts/blob/v1.1.31/docs/adr/0007-access-control.md).
 
 ---
 

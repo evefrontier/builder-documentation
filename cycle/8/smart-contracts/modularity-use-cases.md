@@ -1,7 +1,7 @@
 # What You Can Build
 
 {% hint style="warning" %}
-This page describes the Cycle 8 world contracts (world-contracts [`v1.1.27`](https://github.com/evefrontier/world-contracts/tree/v1.1.27), the version Stillness runs), which are still in development, so details may still change. Where this page disagrees with the code, the code is correct.
+This page describes the Cycle 8 world contracts (world-contracts [`v1.1.31`](https://github.com/evefrontier/world-contracts/tree/v1.1.31), the version Stillness runs), which are still in development, so details may still change. Where this page disagrees with the code, the code is correct.
 {% endhint %}
 
 In Cycle 8, every ship and structure is made of **modules**, such as an inventory or a power grid. Each module offers **actions**, such as taking an item out of storage. An action is a list of **rules** that must all be met. As the owner, you can make new actions for your own structures from these rules, and you can write rules of your own.
@@ -32,7 +32,7 @@ You build it from the game's own rules, with no code: *the player puts in 10 of 
 
 Good to know:
 
-- **The ship must be docked.** Players dock in the game, and the game records it on-chain.
+- **The ship must be docked.** Players dock in the game, and the game records it on-chain. By default only you and your main manifest may dock at your structure, so a shop open to everyone also lets anyone dock.
 - **The storage must be powered.** An unpowered inventory refuses every trade.
 - **It's all or nothing.** The whole trade is one transaction: if any part fails, nothing moves.
 - **Open the counter.** By default only you and your main manifest can move cargo in or out, so you also set a rule that lets anyone move cargo through your trade action. Point that rule at a manifest instead, and only characters on it can trade. See [Access Control and Manifests](access-control-and-manifests.md#who-may-act).
