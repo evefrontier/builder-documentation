@@ -14,7 +14,7 @@ To write a rule of your own, follow [Writing Your Own Rules](https://github.com/
 
 Every entity's object ID is worked out from its in-game ID and its tenant, the game server it belongs to. The two together make an `EntityKey`. One shared `ObjectRegistry` uses Sui's [derived objects](https://docs.sui.io/guides/developer/objects/derived-objects) to turn a key into an ID, so each in-game ID maps to exactly one on-chain object.
 
-From [`entity_key.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.27/contracts/core/sources/entity_key.move) and [`entity.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.27/contracts/core/sources/entity.move):
+From [`entity_key.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.31/contracts/core/sources/entity_key.move) and [`entity.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.31/contracts/core/sources/entity.move):
 
 ```move
 public struct EntityKey has copy, drop, store {
@@ -49,7 +49,7 @@ assert!(identity::owner(character) == ctx.sender(), ENotYourCharacter);
 
 A **hot potato** is a struct with no abilities: it can't be stored, copied or dropped. A transaction that gets one must pass it to a function that consumes it, or the whole transaction fails. The world contracts use this to make sure multi-step flows finish.
 
-**`Request`** is the main one. From [`request.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.27/contracts/core/sources/request.move):
+**`Request`** is the main one. From [`request.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.31/contracts/core/sources/request.move):
 
 ```move
 public struct Request {
@@ -136,7 +136,7 @@ So the game can install new kinds of components, and add new actions, without ch
 
 An object can own another object. Sui's [transfer to object](https://docs.sui.io/guides/developer/objects/transfers/transfer-to-object) lets a transaction take it back out, using a `Receiving` ticket.
 
-The game keeps each assembly's `AccessCap` on its owner's character, not in their wallet. To act as owner, a transaction borrows the cap from the character with the character's own `AccessCap`, uses it, and puts it back. From [`entity.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.27/contracts/core/sources/entity.move):
+The game keeps each assembly's `AccessCap` on its owner's character, not in their wallet. To act as owner, a transaction borrows the cap from the character with the character's own `AccessCap`, uses it, and puts it back. From [`entity.move`](https://github.com/evefrontier/world-contracts/blob/v1.1.31/contracts/core/sources/entity.move):
 
 ```move
 public fun borrow_access(
@@ -158,5 +158,5 @@ More: [Move book: transfer to object](https://move-book.com/storage/transfer-to-
 
 - [Modular Architecture](modular-architecture.md)
 - [Writing Your Own Rules](https://github.com/evefrontier/builder-scaffold/blob/main/docs/writing-rules.md) and the [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md) in builder-scaffold
-- [`CONTEXT.md`: the contracts' vocabulary](https://github.com/evefrontier/world-contracts/blob/v1.1.27/CONTEXT.md)
+- [`CONTEXT.md`: the contracts' vocabulary](https://github.com/evefrontier/world-contracts/blob/v1.1.31/CONTEXT.md)
 - [Move book](https://move-book.com/)

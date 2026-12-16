@@ -6,7 +6,7 @@ Cycle 8's world contracts are live on Stillness. They are still in development, 
 
 [builder-scaffold](https://github.com/evefrontier/builder-scaffold) has two places to start a dApp:
 
-- **The dApp template**, in [`dapps/`](https://github.com/evefrontier/builder-scaffold/tree/main/dapps). It connects to EVE Vault and shows one world entity, such as a storage structure, with its owner, power and inventories. Use it as the start of your own dApp. It uses dapp-kit 0.2.1 with the world SDK at 1.1.27, the version Stillness runs. It reads Stillness, but hasn't yet been tried with an assembly there.
+- **The dApp template**, in [`dapps/`](https://github.com/evefrontier/builder-scaffold/tree/main/dapps). It connects to EVE Vault and shows one world entity, such as a storage structure, with its owner, power and inventories. Use it as the start of your own dApp. It uses dapp-kit 0.2.1 with the world SDK at 1.1.32, the closest version to the contracts Stillness runs. It reads Stillness, but hasn't yet been tried with an assembly there.
 - **The trading post's dApp**, in [`examples/trading-post/dapp/`](https://github.com/evefrontier/builder-scaffold/tree/main/examples/trading-post/dapp). It's part of a full example that runs on a local network. [Tutorial: Trade at a Trading Post](../smart-contracts/tutorial-trading-post.md) walks through it.
 
 Both use React, Vite and the [Mysten dApp Kit](https://sdk.mystenlabs.com/dapp-kit). The template also uses [`@evefrontier/dapp-kit`](../tools/dapp-kit.md) 0.2, the Cycle 8 version, and the trading post's dApp uses the world SDK.

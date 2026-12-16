@@ -18,11 +18,11 @@ pnpm add "@evefrontier/dapp-kit@^0.2.1" @tanstack/react-query @mysten/dapp-kit-r
 
 Use dapp-kit 0.2, the version for Cycle 8. 0.1 only works with Cycle 7. Keep the quotes around the version: without them, Command Prompt drops the `^`.
 
-dapp-kit 0.2.1 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.27 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it to that version with a pnpm override, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
+dapp-kit 0.2.1 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.27 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it with a pnpm override to the version [Interfacing with the World](interfacing-with-the-eve-frontier-world.md#the-world-sdk) recommends, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
 
 ```yaml
 overrides:
-  '@evefrontier/world-sdk': 1.1.27
+  '@evefrontier/world-sdk': 1.1.32
 ```
 
 Keep `react`, `@tanstack/react-query`, `@mysten/dapp-kit-react` and `@mysten/sui` on the same major versions as dapp-kit's own dependencies (React 19, dApp Kit React 3, Sui SDK 3), or you can get type and runtime mismatches. dapp-kit also has `@wallet-standard/ui` as a peer dependency, which pnpm installs for you.

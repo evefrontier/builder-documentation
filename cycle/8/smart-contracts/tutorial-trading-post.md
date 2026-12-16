@@ -1,7 +1,7 @@
 # Tutorial: Trade at a Trading Post
 
 {% hint style="warning" %}
-This tutorial uses the Cycle 8 world contracts (world-contracts [`v1.1.27`](https://github.com/evefrontier/world-contracts/tree/v1.1.27), the version Stillness runs), which are still in development, so details may still change. It runs on a **local Sui network**.
+This tutorial uses the Cycle 8 world contracts (world-contracts [`v1.1.31`](https://github.com/evefrontier/world-contracts/tree/v1.1.31), the version Stillness runs), which are still in development, so details may still change. It runs on a **local Sui network**.
 {% endhint %}
 
 The trading post tutorial shows you how to turn a storage structure into a **trading post**: a place other players trade with when they dock. It is a complete, working example, with Move contracts, scripts, tests and a dApp.
