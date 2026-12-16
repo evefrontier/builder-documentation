@@ -15,7 +15,7 @@ Common problems when you build for Cycle 8, and how to fix them. To check your t
 
 | What you see | What to do |
 | --- | --- |
-| `env "live" is not deployed yet` from the world SDK | Your SDK version doesn't include Stillness. See [Pointing the SDK at Stillness](../cycle/8/tools/interfacing-with-the-eve-frontier-world.md#the-world-sdk). |
+| `env "live" is not deployed yet` from the world SDK | Your SDK version doesn't include Stillness. Install world-sdk 1.1.32 or later. See [The world SDK](../cycle/8/tools/interfacing-with-the-eve-frontier-world.md#the-world-sdk). |
 | An event query returns an empty list | There may be no events of that type yet. Try `ItemMinted`, which is emitted when items move from the game into on-chain storage. |
 | A dApp shows "Object not found or not an entity" | Check that `itemId` is the assembly's own ID, not the ID of one of its modules, and that `tenant` is the right server. |
 
