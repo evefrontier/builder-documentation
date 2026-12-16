@@ -32,7 +32,7 @@ You build it from the game's own rules, with no code: *the player puts in 10 of 
 
 Good to know:
 
-- **The ship must be docked.** Players dock in the game, and the game records it on-chain.
+- **The ship must be docked.** Players dock in the game, and the game records it on-chain. By default only you and your main manifest may dock at your structure, so a shop open to everyone also lets anyone dock.
 - **The storage must be powered.** An unpowered inventory refuses every trade.
 - **It's all or nothing.** The whole trade is one transaction: if any part fails, nothing moves.
 - **Open the counter.** By default only you and your main manifest can move cargo in or out, so you also set a rule that lets anyone move cargo through your trade action. Point that rule at a manifest instead, and only characters on it can trade. See [Access Control and Manifests](access-control-and-manifests.md#who-may-act).

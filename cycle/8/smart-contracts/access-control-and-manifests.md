@@ -45,7 +45,7 @@ Whoever holds a manifest's capability can delete the manifest. After that, nobod
 | `CargoIn`, `CargoOut` | Move items into or out of storage, between ships and structures | Any app |
 | `Refuel` | Put fuel in | The game client |
 | `GameCargoIn`, `GameCargoOut` | Move items between the game and on-chain storage | The game client |
-| `Dock` | Dock a ship at the structure. Not used yet: currently the game docks ships itself, so sharing it has no effect. | The game client |
+| `Dock` | Dock a ship at the structure. Docking at your own structure needs no permission. | The game client |
 
 The game client sends its own actions and pays their gas, so those can be shared with a manifest or with anyone, but not with a rule you've written yourself.
 
@@ -71,7 +71,7 @@ A rule can be:
 The owner always passes, whatever the rules say, and only the owner can change the policy. The open switch never lets anyone claim the assembly or change its settings.
 
 {% hint style="info" %}
-**Opening a shop.** Cargo defaults to the owner and the main manifest, so a shop needs a rule that lets anyone move cargo through its trade action, for example an empty `CargoOut` rule for the action `mytribe_vend`. Rules for one action leave the rest of the assembly closed. A list rule instead of an empty one makes the shop members-only, with no Move code.
+**Opening a shop.** Cargo defaults to the owner and the main manifest, so a shop needs a rule that lets anyone move cargo through its trade action, for example an empty `CargoOut` rule for the action `mytribe_vend`. Rules for one action leave the rest of the assembly closed. A list rule instead of an empty one makes the shop members-only, with no Move code. Visitors must also be able to dock, and `Dock` has the same default, so a shop open to everyone also needs an empty `Dock` rule.
 {% endhint %}
 
 ---
