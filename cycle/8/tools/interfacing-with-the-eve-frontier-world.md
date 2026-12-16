@@ -25,6 +25,28 @@ pnpm add @evefrontier/world-sdk@1.1.27 @mysten/sui
 
 Install the version that matches the contracts on the server you build for. Stillness runs world-contracts 1.1.27, and a newer SDK can build calls those contracts don't have yet.
 
+#### Pointing the SDK at Stillness
+
+SDK versions up to 1.1.30 were published before Stillness was deployed, so they don't include its details: `getWorldConfig("live")` fails with `env "live" is not deployed yet`. Until you use a version that has them, load them from world-contracts. Download [`deployments/live/world.json`](https://github.com/evefrontier/world-contracts/blob/main/deployments/live/world.json):
+
+```bash
+curl -o world.live.json https://raw.githubusercontent.com/evefrontier/world-contracts/main/deployments/live/world.json
+```
+
+Then load it, and set `env` to `live`:
+
+```typescript
+import { createWorldClient, deriveObjectId, loadWorldConfig } from "@evefrontier/world-sdk";
+
+const world = { ...loadWorldConfig("world.live.json"), env: "live" as const };
+const client = createWorldClient({ config: world });
+
+// The object ID of an assembly, from its in-game ID.
+const entityId = deriveObjectId(world, { id: 1000000012345n, tenant: "stillness" });
+```
+
+Don't leave out `env: "live"`. `loadWorldConfig` marks every file it loads as a local network, so without it the client connects to `127.0.0.1:9000` instead of Sui testnet. `loadWorldConfig` reads a file, so it works in Node.js scripts, not in a browser.
+
 Each SDK function adds one or more calls to a Sui `Transaction`. It names the world packages by their [MVR](https://www.moveregistry.com/) names, such as `@evefrontier/world-core`, so you don't set package IDs. The SDK's `createWorldClient` gives you a Sui gRPC client that resolves those names. See [World upgrades](world-upgrades.md) for the names and how they follow upgrades.
 
 You can also call the contracts from any other Sui SDK, such as [Rust](https://docs.sui.io/references/rust-sdk), by building the same calls yourself.
@@ -56,7 +78,7 @@ const request = interact(tx, world, entity, "mytribe_exchange");
 completeRequest(tx, world, entity, request);
 ```
 
-`world` is the SDK's `WorldConfig`. The scaffold's examples load it from their local network's `world.json` with `loadWorldConfig`.
+`world` is the SDK's `WorldConfig`. For Stillness, see [Pointing the SDK at Stillness](#pointing-the-sdk-at-stillness). The scaffold's examples load it from their local network's `world.json` with `loadWorldConfig`.
 
 To see the flow in full, read the trading post's [`world.ts`](https://github.com/evefrontier/builder-scaffold/blob/main/examples/trading-post/scripts/src/lib/world.ts). Its `buildTrade` makes one transaction with three requests: take items out of the player's ship, run the trading post's trade action, and put the new items into the ship. [Tutorial: Trade at a Trading Post](../smart-contracts/tutorial-trading-post.md) walks through it.
 
@@ -198,8 +220,8 @@ Transactions leave events, such as items deposited, power switched or a killmail
 ```graphql
 {
   events(
-    first: 20
-    filter: { type: "0x08f6ccd3c9759f6982d9275d4300315f4d3daf58db106435efb344498b5da53d::item::ItemDeposited" }
+    last: 20
+    filter: { type: "0x08f6ccd3c9759f6982d9275d4300315f4d3daf58db106435efb344498b5da53d::item::ItemMinted" }
   ) {
     nodes {
       timestamp
@@ -211,7 +233,7 @@ Transactions leave events, such as items deposited, power switched or a killmail
 }
 ```
 
-That's the `ItemDeposited` event of `@evefrontier/world-inventory` on Stillness. Every Cycle 8 event, with its fields and units, is in builder-scaffold's [events reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/events.md). Store events off-chain, or subscribe to them, for dashboards, alerts and bots. The scaffold's [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/main/examples/dashboard) is one.
+That's the 20 latest `ItemMinted` events of `@evefrontier/world-inventory` on Stillness: items moved from the game into on-chain storage. `ItemBurned` is the way back. `ItemDeposited` and `ItemWithdrawn` are for items that move between on-chain inventories, as in a trade. A query for a type that has no events yet returns an empty list, not an error. Every Cycle 8 event, with its fields and units, is in builder-scaffold's [events reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/events.md). Store events off-chain, or subscribe to them, for dashboards, alerts and bots. The scaffold's [dashboard example](https://github.com/evefrontier/builder-scaffold/tree/main/examples/dashboard) is one.
 
 ---
 

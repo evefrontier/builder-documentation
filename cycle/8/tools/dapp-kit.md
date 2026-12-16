@@ -213,7 +213,7 @@ function CallMyContract() {
 }
 ```
 
-To build calls to the world contracts, use `@evefrontier/world-sdk`. The [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md) shows how.
+To build calls to the world contracts, use `@evefrontier/world-sdk`. For Stillness, it needs [one extra step](interfacing-with-the-eve-frontier-world.md#pointing-the-sdk-at-stillness). The [architecture reference](https://github.com/evefrontier/builder-scaffold/blob/main/docs/architecture.md) shows how.
 
 ---
 
