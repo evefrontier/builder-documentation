@@ -34,14 +34,14 @@ The first time you try to send tokens or sign a transaction, EVE Vault opens the
 
 ![Personal access key setup](./images/key-setup.png)
 
-1. On **Set up your personal access key**, click **Generate personal access key**. EVE Vault creates a fresh keypair **on your device only** — it is never sent to or stored by the app.
-2. On the reveal screen, save all three values shown, each with a **Copy** button:
+1. On **Set up your personal access key**, read the warning and click **I understand — continue**. EVE Vault creates a fresh keypair **on your device only** — it is never sent to or stored by the app.
+2. The next screen shows three values, each with a **Copy** button. The recovery phrase and private key are hidden until you reveal them. Save at least the recovery phrase or the private key: either one alone can restore the key.
    - **Recovery phrase** (24 words)
    - **Private key**
    - **Alias address**
 3. Store them somewhere safe and private (offline). **They are shown only once.**
-4. Check **I've saved my recovery phrase and private key somewhere safe**. The **Register personal access alias** button stays disabled until you do.
-5. Click **Register personal access alias**, then confirm in the **Register personal access alias?** dialog.
+4. Tick the checkbox that says the key co-owns your account and won't be shown again. The **Set up personal access key** button stays disabled until you do.
+5. Click **Set up personal access key**.
 
 EVE Vault then registers the personal access address as an alias. If aliasing wasn't enabled yet, this runs two on-chain transactions in sequence (enable, then add), so you may approve more than one. On success you'll see **Recovery alias registered**; click **Continue** to return to what you were doing — your original send or signing action can now proceed.
 

@@ -8,7 +8,7 @@ Getting started in EVE Frontier begins with securing your wallet and establishin
 
 ## EVE Vault: Your Wallet and Identity
 
-**EVE Vault** is the official wallet and inventory manager for all EVE Frontier experiences on Sui. It's available as a web app and as a Chrome browser extension. EVE Vault does more than hold your tokens and assets—it serves as your digital passport, letting you connect securely to both the main game and the wider EVE Frontier dApp ecosystem.
+**EVE Vault** is the official wallet and inventory manager for all EVE Frontier experiences on Sui. It's available as a [web app](https://evevault.evefrontier.com/) and as a [browser extension](browser-extension.md) for Chrome and Firefox. EVE Vault does more than hold your tokens and assets—it serves as your digital passport, letting you connect securely to both the main game and the wider EVE Frontier dApp ecosystem.
 
 - **Wallet:** Secure storage for your Sui-based assets—including currencies, NFTs, and game items.
 - **Identity:** The EVE Vault extension functions as your authentication hub for dApps, making it easy (and private) to prove who you are without exposing sensitive keys or details.
@@ -20,7 +20,7 @@ Getting started in EVE Frontier begins with securing your wallet and establishin
 
 EVE Vault leverages **zkLogin**—a zero-knowledge login protocol native to Sui—to give you effortless, privacy-preserving authentication:
 
-- **No Seed Phrases Needed:** Create your EVE Vault wallet using your EVE Frontier SSO account.
+- **No Seed Phrase to Sign In:** Create your EVE Vault wallet using your EVE Frontier SSO account. Before your first transaction, you set up a [personal access key](address-aliases-and-recovery.md) as a backup. It has a recovery phrase, which you must keep safe.
 - **Zero-Knowledge Proof:** zkLogin lets you prove ownership of your account to dApps and the EVE Vault, without the OAuth provider or anyone else learning your blockchain address or secrets.
 - **Fast & Private:** You get a secure Sui wallet, instantly ready for game and dApp use, with complete privacy and full control.
 
@@ -36,16 +36,18 @@ EVE Vault leverages **zkLogin**—a zero-knowledge login protocol native to Sui�
 ## High-Level Flow
 
 1. **Install EVE Vault extension** from [EVE Vault Releases](https://github.com/evefrontier/evevault/releases)
-2. **Create your wallet** with a single sign on login — no secret phrases or manual backups.
-3. **Authorize dApps** and the EVE Frontier game client to interact with your wallet and identity as needed.
-4. **Transact, play, and participate** using EVE Vault as your only identity, both in and out of game.
+2. **Create your wallet** by signing in with your EVE Frontier account.
+3. **Set up your [personal access key](address-aliases-and-recovery.md)** before your first transaction, and store its recovery phrase offline.
+4. **Authorize dApps** and the EVE Frontier game client to interact with your wallet and identity as needed.
+5. **Transact, play, and participate** using EVE Vault as your only identity, both in and out of game.
 
 ---
 
 ## Summary
 
 - **EVE Vault** is your one wallet and identity for EVE Frontier on Sui.
-- **zkLogin** provides secure, private onboarding—no seed phrase required.
+- **zkLogin** provides secure, private onboarding: you sign in with your EVE Frontier account, not a seed phrase.
+- A **personal access key** is your backup if you lose access to that login.
 - The **browser extension** acts as your decentralized ID for all dApps and integrations.
 - Your assets, character, and reputation travel with you, wherever you explore in the EVE Frontier ecosystem.
 
