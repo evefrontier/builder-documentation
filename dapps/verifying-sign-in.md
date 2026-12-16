@@ -6,8 +6,8 @@ Verifying a sign-in works by having the user sign a personal message with EVE Va
 
 ## Prerequisites
 
-- [`@mysten/sui`](https://sdk.mystenlabs.com/typescript) installed on your server.
-- A `SuiClient` for the network your users are on.
+- [`@mysten/sui`](https://sdk.mystenlabs.com/typescript) version 3 installed on your server.
+- A Sui client for the network your users are on, such as `SuiGrpcClient`. Stillness runs on Sui **testnet**.
 - Somewhere to store a pending nonce per session (cache, DB, signed cookie).
 
 EVE Vault addresses are [zkLogin](https://docs.sui.io/concepts/cryptography/zklogin) addresses, so the verifier needs a `client` to check the zkLogin proof against the current epoch. An offline verify will not work.
@@ -28,9 +28,13 @@ EVE Vault addresses are [zkLogin](https://docs.sui.io/concepts/cryptography/zklo
 
 ```ts copy
 import { verifyPersonalMessageSignature } from '@mysten/sui/verify'
-import { SuiClient, getFullnodeUrl } from '@mysten/sui/client'
+import { SuiGrpcClient } from '@mysten/sui/grpc'
 
-const client = new SuiClient({ url: getFullnodeUrl('mainnet') })
+// Use the network your users' accounts are on. Stillness runs on Sui testnet.
+const client = new SuiGrpcClient({
+  network: 'testnet',
+  baseUrl: 'https://fullnode.testnet.sui.io:443',
+})
 
 // Agree this format with your client and build it the SAME way on both sides.
 function buildLoginMessage(nonce: string): Uint8Array {
@@ -53,6 +57,8 @@ async function verifySignIn(req: { signature: string; address: string }) {
       address: req.address,
     })
   } catch {
+    // Also reached if the Sui node can't be reached, so log the error if you
+    // need to tell an outage from a bad signature.
     throw new Error('Invalid sign-in')
   }
 
@@ -62,6 +68,10 @@ async function verifySignIn(req: { signature: string; address: string }) {
 ```
 
 The `address` option makes the verifier reject a signature that is valid but was produced by a different wallet, so a signature over your challenge from one account cannot be claimed by another.
+
+The signature can also come from one of the account's [address aliases](../eve-vault/address-aliases-and-recovery.md), such as its personal access key, because an alias can sign for the account. So use `address` as the player's identity, not the address of the public key that the verifier returns.
+
+`loadNonceForSession` and `consumeNonce` stand for your own session storage.
 
 ## Summary
 
