@@ -57,6 +57,7 @@
 ## dApps
 
 * [Verifying a Sign-In Server-Side](dapps/verifying-sign-in.md)
+* [Handling EVE Vault Errors](dapps/handling-wallet-errors.md)
 
 ## EVE Vault
 
