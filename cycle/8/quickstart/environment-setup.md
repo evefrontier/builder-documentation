@@ -34,7 +34,7 @@ Install each tool by following the instructions on its own site:
 | pnpm | 12 or later | [pnpm.io](https://pnpm.io/installation), or run `npm install -g pnpm` once Node.js is installed |
 
 - **Node.js:** many people install Node with a version manager, such as [fnm](https://github.com/Schniz/fnm) or [nvm](https://github.com/nvm-sh/nvm), so they can switch between versions. The nodejs.org download page offers this. If you use fnm, also follow its [shell setup](https://github.com/Schniz/fnm#shell-setup) for your terminal, so `node` works in every new terminal window.
-- **On Ubuntu**, including a new WSL distro, Node.js needs a system library that Ubuntu 22.04 and 24.04 don't include. Install it before Node.js: `sudo apt install libatomic1`. Without it, `node --version` fails with "libatomic.so.1: cannot open shared object file".
+- **On Ubuntu**, including a new WSL distro, Node.js needs a system library that Ubuntu 22.04 and 24.04 don't include. Install it before Node.js: `sudo apt update && sudo apt install libatomic1`. Without it, `node --version` fails with "libatomic.so.1: cannot open shared object file".
 - **Package managers:** if you already use one, such as winget, Scoop or Homebrew, tools installed with it work too, as long as the versions match the table.
 
 ### On Windows
