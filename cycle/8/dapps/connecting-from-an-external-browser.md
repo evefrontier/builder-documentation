@@ -8,7 +8,7 @@ A dApp doesn't have to run inside the game. You can open it in an ordinary web b
 
 ## Before you begin
 
-- Install [EVE Vault](../../../eve-vault/browser-extension.md) in your browser and sign in. EVE Vault is the wallet EVE Frontier dApps connect to.
+- Install [EVE Vault](../../../eve-vault/browser-extension.md) in your browser and sign in. EVE Vault is the wallet EVE Frontier dApps connect to. Without the extension, on a phone for example, you can still connect through EVE Vault on the web: see [Connect without the extension](#connect-without-the-extension).
 - Have a dApp to open: your own, such as the [dApp template](builder-dapps-quick-start.md) running on your computer, or one another builder has published.
 
 ## Say which assembly to show
@@ -38,6 +38,18 @@ When you develop, you can set `VITE_OBJECT_ID` in the dApp's `.env` to an assemb
 4. Approve the connection in EVE Vault.
 
 The dApp now shows your wallet address. When you come back later in the same browser, it reconnects without asking.
+
+## Connect without the extension
+
+If EVE Vault isn't installed in the browser, as on a phone, a dApp built with dapp-kit connects through EVE Vault on the web:
+
+1. Click the dApp's connect button. A popup opens on EVE Vault's site.
+2. Sign in to EVE Vault in the popup, if you aren't already.
+3. Approve the connection. The popup closes and the dApp shows your wallet address.
+
+When the dApp asks you to sign a message, for example to sign in to its server, the popup opens again for you to approve. If your browser blocks the popup, allow popups for the dApp's site and click again.
+
+EVE Vault on the web connects and signs messages only. It can't sign transactions, so actions that change an assembly need the extension or the game. The connection lasts until its session expires; then the dApp asks you to connect again. Builders: see [EVE Vault on the web](../tools/dapp-kit.md#eve-vault-on-the-web) in dApp Kit.
 
 ## What you can do from a browser
 
