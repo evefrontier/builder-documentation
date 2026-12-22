@@ -8,7 +8,7 @@ A dApp doesn't have to run inside the game. You can open it in an ordinary web b
 
 ## Before you begin
 
-- Install [EVE Vault](../../../eve-vault/browser-extension.md) in your browser and sign in. EVE Vault is the wallet EVE Frontier dApps connect to. Without the extension, on a phone for example, you can still connect through EVE Vault on the web: see [Connect without the extension](#connect-without-the-extension).
+- Install [EVE Vault](../../../eve-vault/browser-extension.md) in your browser and sign in. EVE Vault is the wallet EVE Frontier dApps connect to. On some servers you can connect without the extension, on a phone for example: see [Connect without the extension](#connect-without-the-extension).
 - Have a dApp to open: your own, such as the [dApp template](builder-dapps-quick-start.md) running on your computer, or one another builder has published.
 
 ## Say which assembly to show
@@ -41,7 +41,11 @@ The dApp now shows your wallet address. When you come back later in the same bro
 
 ## Connect without the extension
 
-If EVE Vault isn't installed in the browser, as on a phone, a dApp built with dapp-kit connects through EVE Vault on the web:
+{% hint style="info" %}
+This is available on the PTU servers, Liminality and Penumbra, and the UAT servers, Utopia and Umbra. Signing in on UAT only works from Fenris Creations' own network. It isn't on Stillness yet: there you need the extension or the game.
+{% endhint %}
+
+If EVE Vault isn't installed in the browser, as on a phone, a dApp built with dapp-kit 0.2.2 connects through EVE Vault on the web:
 
 1. Click the dApp's connect button. A popup opens on EVE Vault's site.
 2. Sign in to EVE Vault in the popup, if you aren't already.

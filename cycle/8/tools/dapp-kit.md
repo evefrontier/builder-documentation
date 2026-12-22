@@ -13,12 +13,12 @@ The [dApp template in builder-scaffold](https://github.com/evefrontier/builder-s
 ## Install
 
 ```bash
-pnpm add "@evefrontier/dapp-kit@^0.2.2" @tanstack/react-query @mysten/dapp-kit-react @mysten/sui react react-dom
+pnpm add "@evefrontier/dapp-kit@^0.2.1" @tanstack/react-query @mysten/dapp-kit-react @mysten/sui react react-dom
 ```
 
 Use dapp-kit 0.2, the version for Cycle 8. 0.1 only works with Cycle 7. Keep the quotes around the version: without them, Command Prompt drops the `^`.
 
-dapp-kit 0.2.2 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.30 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it with a pnpm override to the version [Interfacing with the World](interfacing-with-the-eve-frontier-world.md#the-world-sdk) recommends, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
+dapp-kit 0.2.1 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.27 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it with a pnpm override to the version [Interfacing with the World](interfacing-with-the-eve-frontier-world.md#the-world-sdk) recommends, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
 
 ```yaml
 overrides:
@@ -90,12 +90,31 @@ The wallet connection.
 | `walletAddress` | `string \| undefined` | The connected address. |
 | `isConnecting` | `boolean` | A connection, or the restore of an earlier one, is in progress. |
 | `currentAccount` | `WalletAccount \| null` | The connected account. |
-| `hasEveVault` | `boolean` | EVE Vault or the game's own wallet is available. True on every world tier that has [EVE Vault on the web](#eve-vault-on-the-web), extension or not. |
-| `handleConnect` | `() => void` | Connect the EVE Frontier Client Wallet or the EVE Vault extension. If neither is installed, it connects [EVE Vault on the web](#eve-vault-on-the-web) instead. It never connects other wallets. With no EVE Vault at all, as on `dev`, it opens the EVE Vault download page. |
-| `connectError` | `Error \| null` | Why the last connect failed, until the next one starts. An error from EVE Vault is a `DappError` with a `code`. |
+| `hasEveVault` | `boolean` | EVE Vault or the game's own wallet is available. From 0.2.2, also true without the extension, through [EVE Vault on the web](#eve-vault-on-the-web). |
+| `handleConnect` | `() => void` | Connect the EVE Frontier Client Wallet or the EVE Vault extension. It never connects other wallets. If neither is installed, 0.2.1 opens the EVE Vault download page, and 0.2.2 connects [EVE Vault on the web](#eve-vault-on-the-web). |
+| `connectError` | `Error \| null` | From 0.2.2. Why the last connect failed, until the next one starts. An error from EVE Vault is a `DappError` with a `code`. |
 | `handleDisconnect` | `() => void` | Disconnect it. |
 
 ### EVE Vault on the web
+
+{% hint style="info" %}
+Signing from a mobile browser is available on the PTU and UAT servers. It isn't on Stillness yet: players there still need the extension or the game.
+{% endhint %}
+
+| Tier | Servers | `?tenant=` | Vault |
+| --- | --- | --- | --- |
+| PTU | Liminality, Penumbra | `liminality`, `penumbra` | `https://ptu.evevault.evefrontier.com` |
+| UAT | Utopia, Umbra | `utopia`, `umbra` | `https://uat.evevault.evefrontier.com` |
+
+Use a PTU server to try it. Signing in on UAT only works from Fenris Creations' own network.
+
+It needs dapp-kit 0.2.2, which needs the world SDK at 1.1.30 or later:
+
+```bash
+pnpm add "@evefrontier/dapp-kit@0.2.2"
+```
+
+Stay on 0.2.1 for a dApp that players use on Stillness. With 0.2.2, a player there without the extension gets a popup that can't connect, instead of the download page.
 
 Players without the EVE Vault extension, on a phone for example, can still connect. dapp-kit registers EVE Vault's web app as a wallet, `Eve Vault Web`, and `handleConnect` uses it when neither the game's wallet nor the extension is there. Each request opens a popup on the vault's site, at `/dapp-request`, where the player signs in and approves. If the extension is installed, it is used instead.
 
@@ -118,18 +137,9 @@ function SignIn({ nonce }: { nonce: string }) {
 ```
 
 - **Call it straight from a click.** The connect or sign call opens the popup itself. Browsers, on phones especially, block a popup that opens later, for example after an `await`.
-- **Which vault.** The popup is on the vault for the page's world tier:
-
-  | World tier | Vault |
-  | --- | --- |
-  | `live` | `https://evevault.evefrontier.com` |
-  | `ptu` | `https://ptu.evevault.evefrontier.com` |
-  | `uat` | `https://uat.evevault.evefrontier.com` |
-  | `test` | `https://test.evevault.evefrontier.com` |
-
-  `dev` has no web vault, so there is no web wallet there. Set `VITE_EVE_VAULT_WEB_ORIGIN` to use another vault, such as `http://localhost:3005` for one running on your computer. `getVaultWebOrigin()` returns the one in use.
+- **Which vault.** The popup is on the vault for the page's `?tenant=`, as in the table above. Set `VITE_EVE_VAULT_WEB_ORIGIN` to use another vault, such as `http://localhost:3005` for one running on your computer. `getVaultWebOrigin()` returns the one in use.
 - **Sessions end.** The web wallet disconnects itself when its session expires, or when the vault answers that the site is no longer connected (`not_connected`). Show a connect button again when `isConnected` turns false.
-- **Errors.** A refusal rejects with a `DappError` whose `code` is a `DappErrorCode`, such as `user_rejected` or `invalid_request`: the same codes the extension uses.
+- **Errors.** A refusal rejects with a `DappError` whose `code` is a `DappErrorCode`, such as `user_rejected` or `invalid_request`: the same codes the extension uses. [Handling EVE Vault Errors](../../../dapps/handling-wallet-errors.md) lists them.
 
 A dApp that doesn't use `EveFrontierProvider` can register the same wallet:
 
@@ -137,7 +147,7 @@ A dApp that doesn't use `EveFrontierProvider` can register the same wallet:
 import { registerEveVaultWebWallet } from "@evefrontier/dapp-kit/wallet";
 
 registerEveVaultWebWallet({
-  origin: "https://evevault.evefrontier.com",
+  origin: "https://ptu.evevault.evefrontier.com",
   appName: "My dApp",
 });
 ```
