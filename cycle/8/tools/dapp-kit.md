@@ -18,7 +18,7 @@ pnpm add "@evefrontier/dapp-kit@^0.2.2" @tanstack/react-query @mysten/dapp-kit-r
 
 Use dapp-kit 0.2, the version for Cycle 8. 0.1 only works with Cycle 7. Keep the quotes around the version: without them, Command Prompt drops the `^`.
 
-dapp-kit 0.2.2 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.27 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it with a pnpm override to the version [Interfacing with the World](interfacing-with-the-eve-frontier-world.md#the-world-sdk) recommends, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
+dapp-kit 0.2.2 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.30 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it with a pnpm override to the version [Interfacing with the World](interfacing-with-the-eve-frontier-world.md#the-world-sdk) recommends, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
 
 ```yaml
 overrides:
