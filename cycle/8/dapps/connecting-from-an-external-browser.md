@@ -42,7 +42,7 @@ The dApp now shows your wallet address. When you come back later in the same bro
 ## Connect without the extension
 
 {% hint style="info" %}
-This is available on the PTU servers, Liminality and Penumbra, and the UAT servers, Utopia and Umbra. Signing in on UAT only works from Fenris Creations' own network. It isn't on Stillness yet: there you need the extension or the game.
+This is available on the PTU servers, Liminality and Penumbra. It isn't on Stillness yet: there you need the extension or the game.
 {% endhint %}
 
 If EVE Vault isn't installed in the browser, as on a phone, a dApp built with dapp-kit 0.2.2 connects through EVE Vault on the web:

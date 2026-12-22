@@ -98,15 +98,10 @@ The wallet connection.
 ### EVE Vault on the web
 
 {% hint style="info" %}
-Signing from a mobile browser is available on the PTU and UAT servers. It isn't on Stillness yet: players there still need the extension or the game.
+Signing from a mobile browser is available on the PTU servers, Liminality and Penumbra. It isn't on Stillness yet: players there still need the extension or the game.
 {% endhint %}
 
-| Tier | Servers | `?tenant=` | Vault |
-| --- | --- | --- | --- |
-| PTU | Liminality, Penumbra | `liminality`, `penumbra` | `https://ptu.evevault.evefrontier.com` |
-| UAT | Utopia, Umbra | `utopia`, `umbra` | `https://uat.evevault.evefrontier.com` |
-
-Use a PTU server to try it. Signing in on UAT only works from Fenris Creations' own network.
+To try it, open your dApp with `?tenant=liminality` or `?tenant=penumbra`.
 
 It needs dapp-kit 0.2.2, which needs the world SDK at 1.1.30 or later:
 
@@ -137,7 +132,7 @@ function SignIn({ nonce }: { nonce: string }) {
 ```
 
 - **Call it straight from a click.** The connect or sign call opens the popup itself. Browsers, on phones especially, block a popup that opens later, for example after an `await`.
-- **Which vault.** The popup is on the vault for the page's `?tenant=`, as in the table above. Set `VITE_EVE_VAULT_WEB_ORIGIN` to use another vault, such as `http://localhost:3005` for one running on your computer. `getVaultWebOrigin()` returns the one in use.
+- **Which vault.** The popup is on the vault for the page's `?tenant=`: `https://ptu.evevault.evefrontier.com` for the PTU servers. Set `VITE_EVE_VAULT_WEB_ORIGIN` to use another vault, such as `http://localhost:3005` for one running on your computer. `getVaultWebOrigin()` returns the one in use.
 - **Sessions end.** The web wallet disconnects itself when its session expires, or when the vault answers that the site is no longer connected (`not_connected`). Show a connect button again when `isConnected` turns false.
 - **Errors.** A refusal rejects with a `DappError` whose `code` is a `DappErrorCode`, such as `user_rejected` or `invalid_request`: the same codes the extension uses. [Handling EVE Vault Errors](../../../dapps/handling-wallet-errors.md) lists them.
 
