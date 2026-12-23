@@ -53,7 +53,7 @@ If EVE Vault isn't installed in the browser, as on a phone, a dApp built with da
 
 When the dApp asks you to sign a message, for example to sign in to its server, the popup opens again for you to approve. If your browser blocks the popup, allow popups for the dApp's site and click again.
 
-EVE Vault on the web connects and signs messages only. It can't sign transactions, so actions that change an assembly need the extension or the game. The connection lasts until its session expires; then the dApp asks you to connect again. Builders: see [EVE Vault on the web](../tools/dapp-kit.md#eve-vault-on-the-web) in dApp Kit.
+For now, EVE Vault on the web connects and signs messages only. It can't sign transactions, so actions that change an assembly need the extension or the game. The connection lasts until its session expires; then the dApp asks you to connect again. Builders: see [EVE Vault on the web](../tools/dapp-kit.md#eve-vault-on-the-web) in dApp Kit.
 
 ## What you can do from a browser
 

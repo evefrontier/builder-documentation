@@ -113,7 +113,7 @@ Stay on 0.2.1 for a dApp that players use on Stillness. With 0.2.2, a player the
 
 Players without the EVE Vault extension, on a phone for example, can still connect. dapp-kit registers EVE Vault's web app as a wallet, `Eve Vault Web`, and `handleConnect` uses it when neither the game's wallet nor the extension is there. Each request opens a popup on the vault's site, at `/dapp-request`, where the player signs in and approves. If the extension is installed, it is used instead.
 
-The web wallet **connects and signs personal messages only**. It can't sign transactions, so sponsored transactions and `useDAppKit().signAndExecuteTransaction` need the extension or the game's wallet. Signing in to your server, as in [Verifying a Sign-In](../../../dapps/verifying-sign-in.md), works on a phone:
+In dapp-kit 0.2.2, the web wallet **connects and signs personal messages only**. It can't sign transactions, so sponsored transactions and `useDAppKit().signAndExecuteTransaction` need the extension or the game's wallet. Transaction signing is on its way: see [Transactions in the web popup](#transactions-in-the-web-popup). Signing in to your server, as in [Verifying a Sign-In](../../../dapps/verifying-sign-in.md), works on a phone:
 
 ```tsx
 import { useDAppKit } from "@mysten/dapp-kit-react";
@@ -148,6 +148,34 @@ registerEveVaultWebWallet({
 ```
 
 Before it shows a request, the popup checks that the page that opened it is on the site the request names. `EveVaultWebWallet` answers that check for you. If you talk to the popup yourself, through `@mysten/window-wallet-core`, see "The origin handshake" in the [dapp-kit README](https://github.com/evefrontier/dapps/blob/main/packages/libs/dapp-kit/README.md#the-origin-handshake).
+
+#### Transactions in the web popup
+
+{% hint style="warning" %}
+This isn't on any server yet, and dapp-kit 0.2.2 can't use it. Until both are updated, transactions need the extension or the game's wallet.
+{% endhint %}
+
+EVE Vault's web popup is gaining support for transactions your dApp builds itself. The player reviews the transaction in the popup and approves it. The player pays the gas: sponsored transactions aren't supported in the popup.
+
+If you talk to the popup yourself, there are two new requests in the `@mysten/window-wallet-core` protocol. The player must have connected your site first.
+
+| Request `type` | What it does | Reply |
+| --- | --- | --- |
+| `sign-transaction` | Signs the transaction. Your dApp submits it. | `bytes`, `signature` |
+| `sign-and-execute-transaction` | Signs the transaction and submits it. | `bytes`, `signature`, `digest`, `effects` |
+
+Both take:
+
+| Field | What it is |
+| --- | --- |
+| `transaction` | The transaction as a string: the JSON from `await tx.toJSON()`, or its built bytes in base64. |
+| `chain` | The chain to sign for, such as `sui:testnet`. It must be the one EVE Vault is on, or the request is refused with `wrong_network`. |
+| `address` | The connected address. |
+| `session` | The session from the `connect` reply. |
+
+`bytes`, `signature` and `effects` are base64.
+
+Don't resend a `sign-and-execute-transaction` request after `outcome_unknown`, or if the popup closes without a reply: the transaction may already have run. Check the chain first. [Handling EVE Vault Errors](../../../dapps/handling-wallet-errors.md) lists the other codes.
 
 ### `useSmartObject()`
 
