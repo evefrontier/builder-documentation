@@ -13,12 +13,12 @@ The [dApp template in builder-scaffold](https://github.com/evefrontier/builder-s
 ## Install
 
 ```bash
-pnpm add "@evefrontier/dapp-kit@^0.2.1" @tanstack/react-query @mysten/dapp-kit-react @mysten/sui react react-dom
+pnpm add "@evefrontier/dapp-kit@^0.2.3" @tanstack/react-query @mysten/dapp-kit-react @mysten/sui react react-dom
 ```
 
 Use dapp-kit 0.2, the version for Cycle 8. 0.1 only works with Cycle 7. Keep the quotes around the version: without them, Command Prompt drops the `^`.
 
-dapp-kit 0.2.1 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.27 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it with a pnpm override to the version [Interfacing with the World](interfacing-with-the-eve-frontier-world.md#the-world-sdk) recommends, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
+dapp-kit 0.2.3 needs the world SDK, `@evefrontier/world-sdk`, at 1.1.30 or later, and installs the newest one. To keep it in step with the contracts Stillness runs, pin it with a pnpm override to the version [Interfacing with the World](interfacing-with-the-eve-frontier-world.md#the-world-sdk) recommends, as the [dApp template](https://github.com/evefrontier/builder-scaffold/tree/main/dapps) does in its `pnpm-workspace.yaml`:
 
 ```yaml
 overrides:
@@ -90,30 +90,18 @@ The wallet connection.
 | `walletAddress` | `string \| undefined` | The connected address. |
 | `isConnecting` | `boolean` | A connection, or the restore of an earlier one, is in progress. |
 | `currentAccount` | `WalletAccount \| null` | The connected account. |
-| `hasEveVault` | `boolean` | EVE Vault or the game's own wallet is available. From 0.2.2, also true without the extension, through [EVE Vault on the web](#eve-vault-on-the-web). |
-| `handleConnect` | `() => void` | Connect the EVE Frontier Client Wallet or the EVE Vault extension. It never connects other wallets. If neither is installed, 0.2.1 opens the EVE Vault download page, and 0.2.2 connects [EVE Vault on the web](#eve-vault-on-the-web). |
-| `connectError` | `Error \| null` | From 0.2.2. Why the last connect failed, until the next one starts. An error from EVE Vault is a `DappError` with a `code`. |
+| `hasEveVault` | `boolean` | EVE Vault or the game's own wallet is available. Also true without the extension, through [EVE Vault on the web](#eve-vault-on-the-web). |
+| `handleConnect` | `() => void` | Connect the EVE Frontier Client Wallet or the EVE Vault extension. It never connects other wallets. If neither is installed, it connects [EVE Vault on the web](#eve-vault-on-the-web). |
+| `connectError` | `Error \| null` | Why the last connect failed, until the next one starts. An error from EVE Vault is a `DappError` with a `code`. |
 | `handleDisconnect` | `() => void` | Disconnect it. |
 
 ### EVE Vault on the web
 
-{% hint style="info" %}
-Signing from a mobile browser is available on the PTU servers, Liminality and Penumbra. It isn't on Stillness yet: players there still need the extension or the game.
-{% endhint %}
-
-To try it, open your dApp with `?tenant=liminality` or `?tenant=penumbra`.
-
-It needs dapp-kit 0.2.2, which needs the world SDK at 1.1.30 or later:
-
-```bash
-pnpm add "@evefrontier/dapp-kit@0.2.2"
-```
-
-Stay on 0.2.1 for a dApp that players use on Stillness. With 0.2.2, a player there without the extension gets a popup that can't connect, instead of the download page.
-
 Players without the EVE Vault extension, on a phone for example, can still connect. dapp-kit registers EVE Vault's web app as a wallet, `Eve Vault Web`, and `handleConnect` uses it when neither the game's wallet nor the extension is there. Each request opens a popup on the vault's site, at `/dapp-request`, where the player signs in and approves. If the extension is installed, it is used instead.
 
-In dapp-kit 0.2.2, the web wallet **connects and signs personal messages only**. It can't sign transactions, so sponsored transactions and `useDAppKit().signAndExecuteTransaction` need the extension or the game's wallet. Transaction signing is on its way: see [Transactions in the web popup](#transactions-in-the-web-popup). Signing in to your server, as in [Verifying a Sign-In](../../../dapps/verifying-sign-in.md), works on a phone:
+The web wallet connects, signs personal messages, and signs [your own transactions](#your-own-transactions), whose gas the player pays. It **can't send sponsored transactions**: those need the extension or the game's wallet. dapp-kit 0.2.2 has the web wallet too, but without transactions.
+
+Signing in to your server, as in [Verifying a Sign-In](../../../dapps/verifying-sign-in.md), works on a phone:
 
 ```tsx
 import { useDAppKit } from "@mysten/dapp-kit-react";
@@ -131,10 +119,11 @@ function SignIn({ nonce }: { nonce: string }) {
 }
 ```
 
-- **Call it straight from a click.** The connect or sign call opens the popup itself. Browsers, on phones especially, block a popup that opens later, for example after an `await`.
-- **Which vault.** The popup is on the vault for the page's `?tenant=`: `https://ptu.evevault.evefrontier.com` for the PTU servers. Set `VITE_EVE_VAULT_WEB_ORIGIN` to use another vault, such as `http://localhost:3005` for one running on your computer. `getVaultWebOrigin()` returns the one in use.
+- **Call it straight from a click.** The connect, sign or `signAndExecuteTransaction` call opens the popup itself. Browsers, on phones especially, block a popup that opens later, for example after an `await`. Load what a transaction needs before the player clicks.
+- **Which vault.** The popup is on the vault for the page's `?tenant=`: `https://evevault.evefrontier.com` for Stillness, and `https://ptu.evevault.evefrontier.com` for the PTU servers, Liminality and Penumbra. Set `VITE_EVE_VAULT_WEB_ORIGIN` to use another vault, such as `http://localhost:3005` for one running on your computer. `getVaultWebOrigin()` returns the one in use.
 - **Sessions end.** The web wallet disconnects itself when its session expires, or when the vault answers that the site is no longer connected (`not_connected`). Show a connect button again when `isConnected` turns false.
 - **Errors.** A refusal rejects with a `DappError` whose `code` is a `DappErrorCode`, such as `user_rejected` or `invalid_request`: the same codes the extension uses. [Handling EVE Vault Errors](../../../dapps/handling-wallet-errors.md) lists them.
+- **Don't retry `outcome_unknown` blindly.** `signAndExecuteTransaction` rejects with it when the player closes the popup before it replies, because the transaction may already have run. Check the chain first.
 
 A dApp that doesn't use `EveFrontierProvider` can register the same wallet:
 
@@ -142,22 +131,14 @@ A dApp that doesn't use `EveFrontierProvider` can register the same wallet:
 import { registerEveVaultWebWallet } from "@evefrontier/dapp-kit/wallet";
 
 registerEveVaultWebWallet({
-  origin: "https://ptu.evevault.evefrontier.com",
+  origin: "https://evevault.evefrontier.com",
   appName: "My dApp",
 });
 ```
 
 Before it shows a request, the popup checks that the page that opened it is on the site the request names. `EveVaultWebWallet` answers that check for you. If you talk to the popup yourself, through `@mysten/window-wallet-core`, see "The origin handshake" in the [dapp-kit README](https://github.com/evefrontier/dapps/blob/main/packages/libs/dapp-kit/README.md#the-origin-handshake).
 
-#### Transactions in the web popup
-
-{% hint style="warning" %}
-This isn't on any server yet, and dapp-kit 0.2.2 can't use it. Until both are updated, transactions need the extension or the game's wallet.
-{% endhint %}
-
-EVE Vault's web popup is gaining support for transactions your dApp builds itself. The player reviews the transaction in the popup and approves it. The player pays the gas: sponsored transactions aren't supported in the popup.
-
-If you talk to the popup yourself, there are two new requests in the `@mysten/window-wallet-core` protocol. The player must have connected your site first.
+The popup also takes transactions from a dApp that talks to it directly. The player must have connected your site first.
 
 | Request `type` | What it does | Reply |
 | --- | --- | --- |
@@ -174,8 +155,6 @@ Both take:
 | `session` | The session from the `connect` reply. |
 
 `bytes`, `signature` and `effects` are base64.
-
-Don't resend a `sign-and-execute-transaction` request after `outcome_unknown`, or if the popup closes without a reply: the transaction may already have run. Check the chain first. [Handling EVE Vault Errors](../../../dapps/handling-wallet-errors.md) lists the other codes.
 
 ### `useSmartObject()`
 
@@ -210,7 +189,7 @@ Numbers that are `u64` or fixed point on-chain are decimal strings, so no precis
 
 ### `useSponsoredTransaction()`
 
-Sends an action that EVE Frontier pays the gas for. It's a React Query mutation: call `mutate` or `mutateAsync`. Only wallets that support EVE Frontier's sponsored transactions, such as EVE Vault, can send them. Any other wallet throws `WalletSponsoredTransactionNotSupportedError`.
+Sends an action that EVE Frontier pays the gas for. It's a React Query mutation: call `mutate` or `mutateAsync`. Only wallets that support EVE Frontier's sponsored transactions, such as the EVE Vault extension, can send them. Any other wallet throws `WalletSponsoredTransactionNotSupportedError`.
 
 Pick the action with `txAction`, from `SponsoredTransactionActions`:
 
@@ -275,7 +254,7 @@ The chain still checks who may act: only the owner, or a character the owner has
 
 ## Your own transactions
 
-For a transaction your dApp builds itself, such as one that calls your own contract, use the Mysten dApp Kit's `useDAppKit()`. The player's wallet signs it and pays the gas.
+For a transaction your dApp builds itself, such as one that calls your own contract, use the Mysten dApp Kit's `useDAppKit()`. The player's wallet signs it and pays the gas. This works with [EVE Vault on the web](#eve-vault-on-the-web) too.
 
 ```tsx
 import { useDAppKit } from "@mysten/dapp-kit-react";
